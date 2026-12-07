@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<!-- saved from url=(0095)file:///C:/Users/user/OneDrive/Desktop/progetto2/Flashcard%20Meccanica%20delle%20Strutture.html -->
+<html lang="it"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}body{margin:0}</style>
+<title>Flashcard Meccanica delle Strutture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link rel="stylesheet" href="./Flashcard Meccanica delle Strutture_files/css2">
+<style>
+/* Layout: nero assoluto, una finestra in vetro scuro con barra titolo stile macOS (semafori),
+   dentro quattro schermate: menu, studio, partita, risultato. Angoli morbidi, neon Apple con alone sfumato. */
+:root{
+  --desk:#000000;
+  --face:#0a0a0b;
+  --face2:rgba(255,255,255,.06);
+  --face3:rgba(255,255,255,.11);
+  --line:rgba(255,255,255,.08);
+  --line2:rgba(255,255,255,.14);
+  --well:rgba(255,255,255,.035);
+  --grid:rgba(255,255,255,.035);
+  --fg:#2bff88;
+  --txt:#f5f5f7;
+  --dim:rgba(235,235,245,.55);
+  --cyan:#00e5ff;
+  --blue:#2979ff;
+  --pink:#ff2d6f;
+  --purple:#c64bff;
+  --yellow:#ffe600;
+  --amber:#ffa000;
+  --red:#ff3b3b;
+  --gray:#8e8e93;
+  --gold:#ffc83d;
+  --gold2:#ff9d00;
+  --title-a:#2979ff;
+  --title-fg:#f5f5f7;
+  --f-pixel:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
+  --f-lcd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;
+  --f-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  --f-mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --r-xl:28px;--r-lg:20px;--r-md:14px;--r-sm:10px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --shadow:0 30px 80px -20px rgba(0,0,0,.9),0 0 0 1px var(--line);
+  --raised:0 0 0 1px var(--line),0 1px 0 rgba(255,255,255,.06) inset;
+  --sunken:0 0 0 1px var(--line) inset;
+  --thin:0 0 0 1px var(--line2) inset;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:#000}
+body{background:var(--desk);color:var(--txt);font-family:var(--f-ui);font-size:15px;line-height:1.5;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:rgba(41,121,255,.45);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:10px;border:3px solid transparent;background-clip:padding-box}::-webkit-scrollbar-track{background:transparent}
+
+.desk{max-width:1240px;margin:0 auto;padding-inline:16px;padding-block:24px 32px}
+.win{background:var(--face);box-shadow:var(--shadow);border-radius:var(--r-xl);display:grid;grid-template-columns:minmax(0,1fr);overflow:clip}
+.titlebar{position:relative;display:flex;align-items:center;gap:12px;padding:0 14px 0 18px;min-height:52px;border-bottom:1px solid var(--line);color:var(--title-fg);font-family:var(--f-pixel);font-weight:600;font-size:.92rem;letter-spacing:-.01em}
+.ico{width:52px;height:12px;flex:none;background:radial-gradient(circle at 6px 6px,#ff5f57 5.5px,transparent 6px),radial-gradient(circle at 26px 6px,#febc2e 5.5px,transparent 6px),radial-gradient(circle at 46px 6px,#28c840 5.5px,transparent 6px)}
+.ttl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:rgba(245,245,247,.85);padding-right:52px}
+.tbtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:var(--face2);box-shadow:var(--raised);color:var(--txt);font-family:var(--f-ui);font-size:.82rem;font-weight:500;padding:4px 14px;min-height:28px;border-radius:999px;cursor:pointer;transition:background .2s var(--ease)}
+.tbtn:hover{background:var(--face3)}
+.tbtn:active{transform:translateY(-50%) scale(.96)}
+.body{padding:clamp(16px,3vw,32px);min-width:0}
+.statusbar{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px;border-top:1px solid var(--line)}
+.sb{flex:1 1 auto;padding:2px 4px;font-size:.78rem;color:var(--dim);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb.clock{flex:0 0 auto;font-variant-numeric:tabular-nums}
+
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--face2);box-shadow:var(--raised);color:var(--txt);padding:10px 20px;min-height:44px;border-radius:var(--r-md);cursor:pointer;font-size:.95rem;font-weight:500;letter-spacing:-.01em;transition:background .25s var(--ease),transform .2s var(--ease),box-shadow .25s var(--ease)}
+.btn:hover:not(:disabled){background:var(--face3)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:focus-visible,.tbtn:focus-visible,.tile:focus-visible,.topic:focus-visible,.cover:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.btn:disabled{color:var(--gray);opacity:.6;cursor:default}
+.btn.small{min-height:36px;padding:6px 14px;font-size:.86rem;border-radius:var(--r-sm)}
+.btn.primary{background:linear-gradient(135deg,#00c8ff,#2979ff 55%,#7b3bff);color:#fff;box-shadow:0 8px 28px -6px rgba(41,121,255,.85),0 0 0 1px rgba(255,255,255,.15) inset}
+.btn.primary:hover:not(:disabled){background:linear-gradient(135deg,#33d6ff,#4a8dff 55%,#9155ff);box-shadow:0 10px 36px -6px rgba(41,121,255,1),0 0 0 1px rgba(255,255,255,.22) inset}
+.btn.bad{color:var(--red);background:rgba(255,59,59,.12);box-shadow:0 0 0 1px rgba(255,59,59,.25) inset}
+.btn.bad:hover:not(:disabled){background:rgba(255,59,59,.2);box-shadow:0 0 0 1px rgba(255,59,59,.4) inset,0 8px 28px -8px rgba(255,59,59,.7)}
+.btn.good{color:var(--fg);background:rgba(43,255,136,.12);box-shadow:0 0 0 1px rgba(43,255,136,.25) inset}
+.btn.good:hover:not(:disabled){background:rgba(43,255,136,.2);box-shadow:0 0 0 1px rgba(43,255,136,.4) inset,0 8px 28px -8px rgba(43,255,136,.7)}
+.btn.rep{color:var(--amber);background:rgba(255,160,0,.12);box-shadow:0 0 0 1px rgba(255,160,0,.25) inset}
+.btn.rep:hover:not(:disabled){background:rgba(255,160,0,.2);box-shadow:0 0 0 1px rgba(255,160,0,.4) inset,0 8px 28px -8px rgba(255,160,0,.7)}
+.btn.armed{color:var(--yellow);box-shadow:0 0 0 1px var(--yellow) inset,0 0 24px -4px rgba(255,230,0,.6)}
+kbd{font-family:var(--f-ui);font-size:.72rem;font-weight:500;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.1);color:inherit;opacity:.7}
+.btn.primary kbd{background:rgba(255,255,255,.2);opacity:.9}
+@media (hover:none){kbd{display:none}}
+.field{display:grid;gap:5px;font-size:.78rem;color:var(--dim);font-weight:500}
+.field select,.field input{background:var(--face2);color:var(--txt);border:0;box-shadow:var(--raised);padding:8px 12px;min-height:38px;font-size:.92rem;border-radius:var(--r-sm);outline:none;transition:box-shadow .2s var(--ease)}
+.field select:focus,.field input:focus{box-shadow:0 0 0 1px var(--blue) inset,0 0 0 4px rgba(41,121,255,.25)}
+.field select option{background:#1c1c1e}
+.field.grow{flex:1 1 220px;min-width:0}
+.field.grow input{width:100%}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:38px;cursor:pointer;user-select:none;color:var(--txt);font-size:.92rem}
+.check input{width:18px;height:18px;accent-color:var(--blue)}
+fieldset.group{border:0;margin:0;padding:20px 20px 20px;min-width:0;display:grid;gap:12px;align-content:start;background:rgba(255,255,255,.035);border-radius:var(--r-lg);box-shadow:0 0 0 1px var(--line) inset;position:relative}
+fieldset.group legend{float:left;width:100%;padding:0;margin:0 0 2px;color:var(--txt);font-family:var(--f-pixel);font-weight:700;font-size:1.05rem;letter-spacing:-.02em}
+fieldset.group legend+*{clear:both}
+.lcd{font-family:var(--f-lcd);font-weight:700;letter-spacing:-.03em;color:var(--fg);background:var(--well);box-shadow:var(--sunken);border-radius:var(--r-md);padding:4px 14px;text-shadow:0 0 18px rgba(43,255,136,.55);font-variant-numeric:tabular-nums;line-height:1.1}
+.hint{margin:0;font-size:.8rem;color:var(--dim)}
+
+/* progress */
+.pbar{display:flex;gap:2px;height:10px;padding:0;background:rgba(255,255,255,.07);border-radius:999px;overflow:hidden}
+.pbar i{display:block;height:100%;background:currentColor;border-radius:999px;box-shadow:0 0 14px currentColor;transition:width .5s var(--ease)}
+.c-good{color:var(--fg)}.c-mid{color:var(--amber)}.c-bad{color:var(--red)}.c-new{color:#48484a}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend b{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block;box-shadow:0 0 8px currentColor}
+.today{font-size:.82rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.today b{color:var(--fg);font-weight:600}
+
+/* MENU */
+.menu{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.menu{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.menu-col{display:grid;gap:16px;align-content:start;min-width:0}
+.hello{display:grid;gap:6px;margin-bottom:4px}
+.hello h1{margin:0;font-family:var(--f-pixel);font-weight:800;letter-spacing:-.035em;font-size:clamp(1.7rem,1.2rem + 1.8vw,2.6rem);line-height:1.05;text-wrap:balance;background:linear-gradient(100deg,#00e5ff 0%,#2979ff 35%,#c64bff 68%,#ff2d6f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(41,121,255,.4))}
+.hello p{margin:0;color:var(--dim);font-size:1rem}
+.tile{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 18px;align-items:center;text-align:left;width:100%;border:0;background:rgba(255,255,255,.045);box-shadow:0 0 0 1px var(--line) inset;padding:18px 20px;border-radius:var(--r-lg);cursor:pointer;color:var(--txt);transition:transform .35s var(--ease),background .35s var(--ease),box-shadow .35s var(--ease)}
+.tile:hover{transform:translateY(-2px);background:rgba(255,255,255,.07);box-shadow:0 0 0 1px var(--line2) inset,0 20px 40px -20px rgba(41,121,255,.5)}
+.tile:active{transform:scale(.985)}
+.tile .lcd{grid-row:1/4;font-size:1.9rem;text-align:center;padding:14px 4px;border-radius:var(--r-md)}
+.tile[data-go=study] .lcd{color:var(--cyan);text-shadow:0 0 22px rgba(0,229,255,.85);background:linear-gradient(160deg,rgba(0,229,255,.2),rgba(41,121,255,.07))}
+.tile[data-go=sprint] .lcd{color:var(--purple);text-shadow:0 0 22px rgba(198,75,255,.85);background:linear-gradient(160deg,rgba(198,75,255,.22),rgba(255,45,111,.07))}
+.tile[data-go=ten] .lcd{color:var(--fg);text-shadow:0 0 22px rgba(43,255,136,.85);background:linear-gradient(160deg,rgba(43,255,136,.2),rgba(0,229,255,.06))}
+.tile[data-go=gold]{background:linear-gradient(135deg,rgba(255,200,61,.13),rgba(255,157,0,.04) 60%);box-shadow:0 0 0 1px rgba(255,200,61,.35) inset,0 0 40px -18px rgba(255,180,0,.8)}
+.tile[data-go=gold]:hover{box-shadow:0 0 0 1px rgba(255,200,61,.6) inset,0 20px 44px -18px rgba(255,170,0,.9)}
+.tile[data-go=gold] .lcd{color:var(--gold);text-shadow:0 0 24px rgba(255,190,40,.95);background:linear-gradient(160deg,rgba(255,200,61,.25),rgba(255,120,0,.08))}
+.tile[data-go=gold] .t-name{background:linear-gradient(90deg,#fff1b8,#ffc83d 45%,#ff9d00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile[data-go=gold] .t-rec{color:var(--gold)}
+.t-name{font-family:var(--f-pixel);font-weight:700;font-size:1.12rem;letter-spacing:-.02em;color:var(--txt)}
+.t-desc{font-size:.88rem;line-height:1.45;color:var(--dim)}
+.t-rec{font-size:.82rem;font-weight:600;color:var(--pink);font-variant-numeric:tabular-nums}
+@media (max-width:420px){.tile{grid-template-columns:72px minmax(0,1fr);gap:4px 12px;padding:14px}.tile .lcd{font-size:1.5rem}}
+.rec-tbl{width:100%;border-collapse:collapse;font-size:.9rem}
+.rec-tbl th{text-align:left;font-weight:500;color:var(--dim);font-size:.74rem;padding:4px 8px;border-bottom:1px solid var(--line)}
+.rec-tbl td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.rec-tbl tr:last-child td{border-bottom:0}
+.rec-tbl td.v{font-family:var(--f-lcd);font-weight:700;font-size:1.1rem;color:var(--fg);line-height:1}
+.rec-tbl tr.top td.v{color:var(--pink);text-shadow:0 0 14px rgba(255,45,111,.7)}
+.rec-tbl tr.me td{background:rgba(255,45,111,.1)}
+.rec-tbl tr.me td:first-child{border-radius:8px 0 0 8px}.rec-tbl tr.me td:last-child{border-radius:0 8px 8px 0}
+.rec-tbl td.n{color:var(--dim);width:2.2em}
+.rec-tbl td.d{color:var(--dim);font-size:.78rem;white-space:nowrap}
+.empty{color:var(--dim);font-size:.88rem;margin:0}
+.recs{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:560px){.recs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.recs h3{margin:0 0 6px;font-size:.78rem;font-weight:600;color:var(--cyan)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.save-st{display:flex;align-items:center;gap:10px;font-size:.88rem;line-height:1.35}
+.save-st i{width:9px;height:9px;flex:none;border-radius:50%;background:var(--gray)}
+.save-st.ok i{background:var(--fg);box-shadow:0 0 10px var(--fg)}.save-st.warn i{background:var(--amber);box-shadow:0 0 10px var(--amber)}.save-st.err i{background:var(--red);box-shadow:0 0 10px var(--red)}
+
+/* STUDY */
+.study{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:960px){.study{grid-template-columns:290px minmax(0,1fr)}}
+.side{display:grid;gap:14px;align-content:start;min-width:0}
+@media (min-width:960px){.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);max-height:calc(100vh - 32px);overflow:auto}}
+details.topics{background:rgba(255,255,255,.035);box-shadow:0 0 0 1px var(--line) inset;border-radius:var(--r-lg);padding:6px}
+details.topics summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;color:var(--txt);font-family:var(--f-pixel);font-weight:700;letter-spacing:-.02em}
+details.topics summary::-webkit-details-marker{display:none}
+details.topics summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);transform:rotate(45deg) translateY(-2px);transition:transform .3s var(--ease)}
+details.topics:not([open]) summary::after{transform:rotate(-45deg)}
+details.topics summary .cur{font-family:var(--f-ui);font-weight:400;color:var(--dim);font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1;text-align:right}
+@media (min-width:960px){details.topics summary{pointer-events:none}details.topics summary::after,details.topics summary .cur{display:none}}
+nav.list{display:grid;gap:2px;padding:0 0 4px}
+.part{margin-top:10px;padding:8px 10px 4px;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);border-top:1px solid var(--line)}
+.topic{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:var(--r-sm);cursor:pointer;color:var(--txt);transition:background .2s var(--ease)}
+.topic:hover{background:rgba(255,255,255,.06)}
+.topic[aria-current="true"]{background:linear-gradient(180deg,rgba(41,121,255,.9),rgba(41,100,255,.85));color:#fff;box-shadow:0 6px 20px -8px rgba(41,121,255,.9)}
+.topic .name{font-size:.88rem;line-height:1.3;min-width:0}
+.topic .count{font-family:var(--f-ui);font-size:.78rem;font-weight:500;color:var(--dim);line-height:1;font-variant-numeric:tabular-nums}
+.topic[aria-current="true"] .count{color:rgba(255,255,255,.8)}
+.topic .mini{grid-column:1/-1;height:3px;background:rgba(255,255,255,.08);border-radius:999px;display:flex;overflow:hidden}
+.topic .mini i{display:block;height:100%;background:currentColor}
+.topic.part-btn .name{font-weight:700}
+.tools{display:grid;gap:8px}
+.tools textarea{width:100%;height:110px;font-family:var(--f-mono);font-size:.72rem;border:0;box-shadow:var(--sunken);border-radius:var(--r-md);background:var(--well);color:var(--txt);padding:10px}
+.main{display:grid;gap:14px;align-content:start;min-width:0}
+.meter{display:grid;gap:8px}
+.meter-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.scope{font-family:var(--f-pixel);font-weight:700;letter-spacing:-.02em;font-size:1.05rem;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.counter{font-family:var(--f-lcd);font-weight:600;font-size:1rem;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+
+/* CARD (shared) */
+.card{position:relative;background:#121214;box-shadow:0 0 0 1px var(--line2) inset,0 30px 60px -30px rgba(0,0,0,.8);border-radius:var(--r-xl);padding:clamp(20px,3vw,34px);display:grid;gap:16px;min-width:0;min-height:280px;align-content:start;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--cyan) 20%,var(--purple) 50%,var(--pink) 80%,transparent);opacity:.8}
+.card>*{position:relative}
+/* carte dorate: definizioni d'esame */
+.card.gold{background:linear-gradient(180deg,#1a1406,#121214 55%);box-shadow:0 0 0 1px rgba(255,200,61,.45) inset,0 0 60px -20px rgba(255,170,0,.7),0 30px 60px -30px rgba(0,0,0,.8)}
+.card.gold::before{background:linear-gradient(90deg,transparent,#fff1b8 20%,var(--gold) 50%,var(--gold2) 80%,transparent);height:3px;opacity:1}
+.card.gold .front{background:linear-gradient(90deg,#fff1b8,#ffc83d 40%,#ff9d00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,180,0,.35))}
+.card.gold .eyebrow b{color:var(--gold)}
+.card.gold .retro{border-top-color:rgba(255,200,61,.3)}
+.card.gold .retro li::marker{color:var(--gold)}
+.card.gold .fx{color:#ffe08a;background:rgba(255,200,61,.07);box-shadow:0 0 0 1px rgba(255,200,61,.25) inset}
+.card.gold .cover:hover{background:rgba(255,200,61,.08);box-shadow:0 0 0 1px rgba(255,200,61,.55) inset,0 0 40px -10px rgba(255,170,0,.7)}
+.part.gold{color:var(--gold)}
+.topic.gold .name{color:#ffe08a}
+.topic.gold[aria-current="true"]{background:linear-gradient(180deg,#ffc83d,#ff9d00);box-shadow:0 6px 20px -8px rgba(255,170,0,.9)}
+.topic.gold[aria-current="true"] .name,.topic.gold[aria-current="true"] .count{color:#1a1000}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.eyebrow{font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);min-width:0}
+.eyebrow b{color:var(--cyan);font-weight:700}
+.pill{font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;background:currentColor;white-space:nowrap;position:relative;isolation:isolate}
+.pill{background:none;box-shadow:0 0 0 1px currentColor inset;opacity:.95}
+.pill.st-new{color:var(--gray)}.pill.st-bad{color:var(--red);box-shadow:0 0 0 1px currentColor inset,0 0 16px -4px var(--red)}.pill.st-mid{color:var(--amber);box-shadow:0 0 0 1px currentColor inset,0 0 16px -4px var(--amber)}.pill.st-good{color:var(--fg);box-shadow:0 0 0 1px currentColor inset,0 0 16px -4px var(--fg)}
+.front{margin:0;font-family:var(--f-pixel);font-weight:700;letter-spacing:-.025em;color:var(--txt);font-size:clamp(1.3rem,1.05rem + 1.1vw,1.9rem);line-height:1.2;text-wrap:balance;max-width:42ch}
+.cover{display:grid;place-items:center;min-height:190px;width:100%;border:0;border-radius:var(--r-lg);cursor:pointer;color:var(--dim);font-size:.95rem;background:rgba(255,255,255,.03);box-shadow:0 0 0 1px var(--line) inset;transition:all .35s var(--ease)}
+.cover:hover{color:var(--txt);background:rgba(41,121,255,.08);box-shadow:0 0 0 1px rgba(41,121,255,.5) inset,0 0 40px -10px rgba(41,121,255,.6)}
+.cover span{padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.06)}
+.retro{display:grid;gap:12px;max-width:70ch;font-size:1.02rem;line-height:1.6;color:rgba(245,245,247,.92);border-top:1px solid var(--line);padding-top:18px}
+@media (prefers-reduced-motion:no-preference){.retro{animation:rise .5s var(--ease)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.retro p{margin:0}
+.retro ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.retro li::marker{color:var(--cyan)}
+.fx{font-family:var(--f-mono);font-size:.88rem;line-height:1.65;color:var(--cyan);padding:12px 16px;overflow-x:auto;white-space:pre-wrap;border-radius:var(--r-md);background:rgba(0,229,255,.06);box-shadow:0 0 0 1px rgba(0,229,255,.18) inset}
+.fix{padding:12px 16px;border-radius:var(--r-md);color:var(--yellow);background:rgba(255,230,0,.08);box-shadow:0 0 0 1px rgba(255,230,0,.25) inset;font-size:.95rem}
+.fix b{margin-right:6px}
+.tbl{overflow-x:auto;border-radius:var(--r-md);box-shadow:0 0 0 1px var(--line2) inset}
+.tbl table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:420px}
+.tbl th,.tbl td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl th{background:rgba(0,229,255,.08);color:var(--cyan);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{color:var(--dim)}
+.actions{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:var(--r-lg);background:rgba(28,28,30,.72);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);box-shadow:0 0 0 1px var(--line2) inset,0 20px 40px -12px rgba(0,0,0,.8)}
+.actions .mid{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.actions .mid .btn{flex:1 1 140px;max-width:260px}
+.nav{width:48px;padding:0;font-size:1rem}
+.panel{display:grid;gap:14px;justify-items:start}
+.panel h2{margin:0;font-family:var(--f-pixel);font-weight:800;letter-spacing:-.03em;color:var(--txt);font-size:1.6rem}
+.panel p{margin:0;max-width:60ch;color:var(--dim)}
+.panel .row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* GAME */
+.hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:12px;align-items:stretch}
+.hud .box{display:grid;gap:4px;min-width:0;padding:14px 16px;border-radius:var(--r-lg);background:rgba(255,255,255,.04);box-shadow:0 0 0 1px var(--line) inset}
+.hud .lbl{font-size:.7rem;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.hud .lcd{font-size:clamp(2.2rem,1.5rem + 2.8vw,3.6rem);padding:0;background:none;box-shadow:none}
+.hud .box:first-child .lcd{color:var(--cyan);text-shadow:0 0 24px rgba(0,229,255,.6)}
+.hud .box:first-child .lcd.warn{color:var(--red);text-shadow:0 0 24px rgba(255,59,59,.7)}
+.hud .sub{font-size:.78rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.hud .side-b{display:grid;gap:8px;align-content:space-between;justify-items:end}
+.mode-tag{font-family:var(--f-pixel);font-weight:700;letter-spacing:-.02em;color:var(--purple);white-space:nowrap;text-shadow:0 0 16px rgba(198,75,255,.5)}
+.lcd.warn{color:var(--red);text-shadow:0 0 20px rgba(255,59,59,.7)}
+@media (max-width:560px){.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.hud .side-b{grid-column:1/-1;grid-template-columns:1fr auto;align-items:center;justify-items:stretch}}
+.game{display:grid;gap:14px}
+.game .actions{grid-template-columns:minmax(0,1fr)}
+
+/* SETUP */
+.setup{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.setup{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.pick{display:block;background:rgba(0,0,0,.25);box-shadow:var(--sunken);border-radius:var(--r-md);padding:6px;min-width:0}
+@media (min-width:900px){.pick.scroll{max-height:min(62vh,600px);overflow:auto}}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 10px;border-radius:var(--r-sm);cursor:pointer;color:var(--txt);user-select:none;min-height:38px;transition:background .2s var(--ease)}
+.opt:hover{background:rgba(255,255,255,.05)}
+.opt input{width:18px;height:18px;margin:0;accent-color:var(--blue)}
+.opt .name{font-size:.9rem;line-height:1.3;min-width:0}
+.opt .count{font-family:var(--f-ui);font-size:.8rem;font-weight:500;color:var(--dim);line-height:1;font-variant-numeric:tabular-nums}
+.opt.partopt{margin-top:6px;border-top:1px solid var(--line);border-radius:0;padding-top:11px}
+.opt.partopt:first-child{margin-top:0;border-top:0}
+.opt.partopt .name{font-weight:700;color:var(--cyan)}
+.opt.sub{padding-left:26px}
+.opt .sw{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;margin-right:10px;vertical-align:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .btn{border-radius:999px}
+.su-count{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.su-count .lcd{font-size:2.8rem;padding:4px 18px;color:var(--cyan);text-shadow:0 0 22px rgba(0,229,255,.6)}
+.su-count span:last-child{color:var(--dim);font-size:.9rem;max-width:30ch}
+.missed .tag{font-size:.7rem;font-weight:600;padding:1px 8px;border-radius:999px;box-shadow:0 0 0 1px currentColor inset;margin-left:6px}
+
+/* END */
+.end{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.end{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.end-hero{display:grid;gap:12px;justify-items:start;align-content:start}
+.end-hero h2{margin:0;font-family:var(--f-pixel);font-weight:800;letter-spacing:-.035em;font-size:clamp(1.8rem,1.3rem + 1.6vw,2.6rem);background:linear-gradient(100deg,#00e5ff,#2979ff 40%,#c64bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.end-hero .lcd{font-size:clamp(3.4rem,2.2rem + 4.4vw,5.4rem);padding:8px 24px;border-radius:var(--r-lg)}
+.end-hero p{margin:0}
+.newrec{font-family:var(--f-pixel);font-weight:800;letter-spacing:-.02em;font-size:1.2rem;background:linear-gradient(90deg,#ff2d6f,#c64bff,#00e5ff,#ff2d6f);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,45,111,.55))}
+@media (prefers-reduced-motion:no-preference){.newrec{animation:shine 3s linear infinite}}
+@keyframes shine{to{background-position:300% 0}}
+.missed{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:.9rem}
+.missed span{color:var(--dim);font-size:.8rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* APPROFONDIMENTO: tasto sotto la risposta, pannello a schede Formule / Approfondimento / Collegamenti */
+.deep-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-top:16px;border-top:1px solid var(--line)}
+.btn.deep-btn{color:#e3ccff;background:rgba(198,75,255,.12);box-shadow:0 0 0 1px rgba(198,75,255,.35) inset}
+.btn.deep-btn:hover:not(:disabled){background:rgba(198,75,255,.2);box-shadow:0 0 0 1px rgba(198,75,255,.55) inset,0 8px 28px -8px rgba(198,75,255,.7)}
+.card.gold .btn.deep-btn{color:#ffe08a;background:rgba(255,200,61,.1);box-shadow:0 0 0 1px rgba(255,200,61,.42) inset}
+.card.gold .btn.deep-btn:hover:not(:disabled){background:rgba(255,200,61,.18);box-shadow:0 0 0 1px rgba(255,200,61,.7) inset,0 8px 28px -8px rgba(255,170,0,.75)}
+.btn.deep-btn[aria-expanded="true"]{opacity:.85}
+.deep-sum{font-size:.8rem;color:var(--dim)}
+.deep{display:grid;gap:16px;min-width:0}
+@media (prefers-reduced-motion:no-preference){.deep{animation:rise .45s var(--ease)}}
+.seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1px var(--line) inset;justify-self:start;max-width:100%}
+.seg button{border:0;background:transparent;color:var(--dim);font-size:.86rem;font-weight:600;padding:7px 16px;border-radius:999px;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease)}
+.seg button:hover{color:var(--txt)}
+.seg button[aria-selected="true"]{background:rgba(255,255,255,.12);color:var(--txt);box-shadow:0 0 0 1px var(--line2) inset}
+.card.gold .seg button[aria-selected="true"]{background:linear-gradient(180deg,#ffc83d,#ff9d00);color:#1a1000;box-shadow:0 6px 18px -8px rgba(255,170,0,.9)}
+.seg button .n{font-weight:500;opacity:.65;margin-left:6px;font-variant-numeric:tabular-nums}
+.seg button:focus-visible,.lnk:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.deep-body{display:grid;gap:12px;min-width:0}
+.deep-h{margin:8px 0 0;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+.deep-h:first-child{margin-top:0}
+.card.gold .deep-h{color:var(--gold)}
+.fx-list{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1180px){.fx-list.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fxi{display:grid;gap:6px;align-content:start;min-width:0;padding:12px 16px;border-radius:var(--r-md);background:rgba(255,255,255,.03);box-shadow:0 0 0 1px var(--line) inset}
+.fxi.key{background:rgba(255,200,61,.06);box-shadow:0 0 0 1px rgba(255,200,61,.32) inset}
+.fxi-t{font-size:.78rem;font-weight:600;color:var(--dim);letter-spacing:.01em}
+.fxi .math,.deep .retro .fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;font-size:1.08rem;line-height:1.6;white-space:pre-wrap;overflow-x:auto}
+.fxi .math{color:var(--txt)}
+.fxi.key .math{color:#ffe08a;font-size:1.16rem}
+.fxi-n{font-size:.84rem;line-height:1.45;color:var(--dim)}
+.ap-sec{display:grid;gap:8px}
+.ap-sec+.ap-sec{margin-top:10px}
+.card.gold .tbl{box-shadow:0 0 0 1px rgba(255,200,61,.25) inset}
+.card.gold .tbl th{background:rgba(255,200,61,.08);color:var(--gold)}
+.retro.flat{border-top:0;padding-top:0;animation:none;font-size:.97rem;gap:10px}
+.links{display:grid;gap:8px}
+.lnk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:baseline;text-align:left;width:100%;border:0;padding:10px 14px;border-radius:var(--r-md);background:rgba(255,255,255,.04);box-shadow:0 0 0 1px var(--line) inset;color:var(--txt);font-size:.95rem;cursor:pointer;transition:background .2s var(--ease),box-shadow .2s var(--ease),transform .2s var(--ease)}
+button.lnk:hover{background:rgba(255,200,61,.08);box-shadow:0 0 0 1px rgba(255,200,61,.45) inset}
+button.lnk:active{transform:scale(.99)}
+.lnk .arr{color:var(--gold);font-weight:700}
+.lnk .to{font-weight:600}
+.lnk .why{grid-column:2;font-size:.86rem;color:var(--dim);line-height:1.45}
+.lnk.ext{cursor:default;background:transparent}
+.lnk.ext .arr{color:var(--dim)}
+</style>
+
+
+<div class="desk">
+<div class="win">
+  <div class="titlebar"><span class="ico" aria-hidden="true"></span><span class="ttl" id="ttl">Flashcard MdS — Studio libero</span><button class="tbtn" id="toMenu" type="button">Menu</button></div>
+  <div class="body">
+
+    <!-- MENU -->
+    <section id="scrMenu" class="menu" aria-label="Menu" hidden="">
+      <div class="menu-col">
+        <div class="hello">
+          <h1>Flashcard Meccanica delle Strutture</h1>
+          <p id="helloSub">23 definizioni d'esame. Scegli come studiare.</p>
+        </div>
+        <button class="tile" type="button" data-go="study">
+          <span class="lcd">★</span>
+          <span class="t-name">Definizioni d'esame</span>
+          <span class="t-desc">Ripassa enunciati e spiegazioni, scegliendo gli argomenti. Girata la carta, «Approfondisci» apre formule, approfondimenti e collegamenti.</span>
+          <span class="t-rec" id="recGold">8 definizioni su 23 segnate "La so"</span>
+        </button>
+        <button class="tile" type="button" data-go="exam">
+          <span class="lcd">?</span><span class="t-name">Simulazione orale</span>
+          <span class="t-desc">Tre definizioni estratte a sorte. Per ciascuna, esponi l’enunciato e rispondi a una domanda del docente.</span>
+        </button>
+        <button class="tile" type="button" data-go="sprint">
+          <span class="lcd">5:00</span>
+          <span class="t-name">Sprint 5 minuti</span>
+          <span class="t-desc">Scegli argomenti e quali carte (es. solo Non la so + Da ripetere), poi 5 minuti. Punteggio = carte "La so".</span>
+          <span class="t-rec" id="recSprint">Record: 4 carte</span>
+        </button>
+        <button class="tile" type="button" data-go="ten">
+          <span class="lcd">5×</span>
+          <span class="t-name">5 carte a cronometro</span>
+          <span class="t-desc">Scegli argomenti e carte, poi 5 casuali nel minor tempo. Ogni "Non la so" aggiunge 15 secondi.</span>
+          <span class="t-rec" id="recTen">Nessun record ancora</span>
+        </button>
+        <p class="hint">Tasti: Spazio gira · A approfondisci · 1 Non la so · 2 Da ripetere · 3 La so · Esc torna al menu</p>
+      </div>
+      <div class="menu-col">
+        <fieldset class="group"><legend>Record</legend>
+          <div class="recs">
+            <div><h3>Sprint 5:00 · carte "La so"</h3><div id="tblSprint"><table class="rec-tbl"><thead><tr><th>#</th><th>La so</th><th>Fatte</th><th>Mazzo</th><th>Data</th></tr></thead><tbody><tr class="top "><td class="n">1</td><td class="v">4</td><td>4</td><td>—</td><td class="d">13/10 10:24</td></tr><tr class=" "><td class="n">2</td><td class="v">2</td><td>2</td><td>—</td><td class="d">12/10 10:34</td></tr><tr class=" "><td class="n">3</td><td class="v">2</td><td>2</td><td>—</td><td class="d">13/10 10:19</td></tr><tr class=" "><td class="n">4</td><td class="v">2</td><td>3</td><td>—</td><td class="d">15/10 17:24</td></tr><tr class=" "><td class="n">5</td><td class="v">2</td><td>4</td><td>109</td><td class="d">19/10 14:54</td></tr></tbody></table></div></div>
+            <div><h3>5 carte · tempo</h3><div id="tblTen"><p class="empty">Nessuna partita ancora.</p></div></div>
+          </div>
+        </fieldset>
+        <fieldset class="group"><legend>Progressi</legend>
+          <div class="pbar" id="mBar"><i class="c-good" style="width:13.13%"></i><i class="c-mid" style="width:5.02%"></i><i class="c-bad" style="width:4.25%"></i><i class="c-new" style="width:77.61%"></i></div>
+          <div class="legend" id="mLegend"><span class="c-good"><b></b><span style="color:var(--dim)">La so 34</span></span><span class="c-mid"><b></b><span style="color:var(--dim)">Da ripetere 13</span></span><span class="c-bad"><b></b><span style="color:var(--dim)">Non la so 11</span></span><span class="c-new"><b></b><span style="color:var(--dim)">Nuove 201</span></span></div>
+          <div class="today" id="mToday">Oggi <b>0</b> risposte · Totale <b>66</b>, <b>59%</b> La so</div>
+        </fieldset>
+        <fieldset class="group" id="saveBox"><legend>Salvataggio</legend>
+          <div class="save-st ok" id="saveSt"><i></i><span id="saveTxt">Progressi e record salvati in questo browser</span></div>
+          <button class="btn small primary" id="linkFile" type="button" hidden="">Salva progressi nella cartella</button>
+          <button class="btn small primary" id="resume" type="button" hidden="">Riprendi progressi dal file</button>
+          <div class="row2" id="xferRow">
+            <button class="btn small" id="exportBtn" type="button">Esporta</button>
+            <button class="btn small" id="importBtn" type="button">Importa</button>
+          </div>
+          <input type="file" id="importFile" accept=".json,application/json" hidden="">
+          <button class="btn small" id="reset" type="button">Azzera progressi e record</button>
+        </fieldset>
+      </div>
+    </section>
+
+    <!-- STUDY -->
+    <section id="scrStudy" class="study" aria-label="Studio libero">
+      <div class="side">
+        <details class="topics" id="topicsBox" open="">
+          <summary>Argomenti <span class="cur" id="scopeSide">Definizioni d'esame</span></summary>
+          <nav class="list" id="topics"></nav>
+        </details>
+        <div class="tools">
+          <button class="btn small" id="anki" type="button">Copia per Anki</button>
+          <textarea id="ankiOut" readonly="" hidden="" aria-label="Testo per Anki"></textarea>
+          <p class="hint">"Copia per Anki" copia le carte filtrate, separate da tab.</p>
+        </div>
+      </div>
+      <div class="main">
+        <div class="meter">
+          <div class="meter-head"><span class="scope" id="scopeTop">Definizioni d'esame</span><span class="counter"><span id="pos">1</span>/<span id="tot">15</span></span></div>
+          <div class="pbar" id="sBar"><i class="c-good" style="width:34.78%"></i><i class="c-new" style="width:65.22%"></i></div>
+          <div class="legend" id="sLegend"><span class="c-good"><b></b><span style="color:var(--dim)">La so 8</span></span><span class="c-mid"><b></b><span style="color:var(--dim)">Da ripetere 0</span></span><span class="c-bad"><b></b><span style="color:var(--dim)">Non la so 0</span></span><span class="c-new"><b></b><span style="color:var(--dim)">Nuove 15</span></span></div>
+        </div>
+        <div class="toolbar">
+          <label class="field"><span>Ordine</span>
+            <select id="order">
+              <option value="pdf">Ordine del mazzo</option>
+              <option value="shuffle">Mescolate</option>
+              <option value="hard">Prima quelle che non so</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="onlyReview"><span>Nascondi quelle che so</span></label>
+          <label class="field grow"><span>Cerca</span><input id="q" type="search" placeholder="es. Menabrea, Correzione, ∇⁴" autocomplete="off"></label>
+          <button class="btn small" id="reshuffle" type="button">Rimescola</button>
+        </div>
+        <article class="card gold" id="card" aria-live="polite"><div class="card-top"><span class="eyebrow"><b>★ Definizioni d'esame</b> · Teoremi energetici</span><span class="pill st-new">Nuova</span></div>
+      <h2 class="front">Definizione — Teorema di Clapeyron</h2>
+      <button type="button" class="cover" data-act="flip"><span>Rispondi a voce, poi gira la carta</span></button></article>
+        <div class="actions">
+          <button class="btn nav" id="prev" type="button" aria-label="Carta precedente" disabled="">◄</button>
+          <div class="mid">
+            <button class="btn primary" id="flip" type="button">Gira <kbd>Spazio</kbd></button>
+            <button class="btn bad" id="bad" type="button" hidden="">Non la so <kbd>1</kbd></button>
+            <button class="btn rep" id="rep" type="button" hidden="">La so, da ripetere <kbd>2</kbd></button>
+            <button class="btn good" id="good" type="button" hidden="">La so <kbd>3</kbd></button>
+          </div>
+          <button class="btn nav" id="next" type="button" aria-label="Carta successiva">►</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETUP -->
+    <section id="scrSetup" class="setup" aria-label="Scegli le carte" hidden="">
+      <div class="menu-col">
+        <div class="hello"><h1 id="suTitle">Sprint 5 minuti</h1><p>Spunta argomenti e tipo di carte. La scelta resta salvata per la prossima volta.</p></div>
+        <fieldset class="group"><legend>Argomenti / capitoli</legend>
+          <div class="chips"><button class="btn small" type="button" data-su="allT">Tutti</button><button class="btn small" type="button" data-su="noneT">Nessuno</button></div>
+          <div class="pick scroll" id="suTopics"></div>
+          <p class="hint">Il numero a destra: carte del tipo scelto / carte totali dell'argomento.</p>
+        </fieldset>
+      </div>
+      <div class="menu-col">
+        <fieldset class="group"><legend>Quali carte</legend>
+          <div class="pick" id="suStates"></div>
+          <div class="chips"><button class="btn small" type="button" data-su="weak">Solo Non la so + Da ripetere</button><button class="btn small" type="button" data-su="allS">Tutte</button></div>
+        </fieldset>
+        <fieldset class="group"><legend>Partita</legend>
+          <div class="su-count"><span class="lcd" id="suN">0</span><span id="suNtxt"></span></div>
+          <p class="hint" id="suHint"></p>
+          <div class="row2"><button class="btn primary" id="suGo" type="button">Via! <kbd>Invio</kbd></button><button class="btn" type="button" data-go="menu">Menu <kbd>Esc</kbd></button></div>
+        </fieldset>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section id="scrGame" class="game" aria-label="Partita" hidden="">
+      <div class="hud">
+        <div class="box"><span class="lbl" id="hTimeLbl">Tempo</span><span class="lcd" id="lcdTime">5:00</span><span class="sub" id="hTimeSub"></span></div>
+        <div class="box"><span class="lbl" id="hScoreLbl">La so</span><span class="lcd" id="lcdScore">0</span><span class="sub" id="hScoreSub"></span></div>
+        <div class="side-b"><span class="mode-tag" id="modeTag"></span><button class="btn small" id="quit" type="button">Abbandona</button></div>
+      </div>
+      <div class="pbar" id="gBar"></div>
+      <article class="card" id="gCard" aria-live="polite"></article>
+      <div class="actions">
+        <div class="mid">
+          <button class="btn primary" id="gFlip" type="button">Gira <kbd>Spazio</kbd></button>
+          <button class="btn bad" id="gBad" type="button" hidden="">Non la so <kbd>1</kbd></button>
+          <button class="btn rep" id="gRep" type="button" hidden="">La so, da ripetere <kbd>2</kbd></button>
+          <button class="btn good" id="gGood" type="button" hidden="">La so <kbd>3</kbd></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="scrExam" class="main" aria-label="Simulazione orale" hidden>
+      <article class="panel" aria-live="polite" id="examBody"></article>
+      <div class="row" id="examActions"></div>
+    </section>
+    <!-- END -->
+    <section id="scrEnd" class="end" aria-label="Risultato" hidden="">
+      <div class="end-hero" id="endHero"></div>
+      <div class="menu-col">
+        <fieldset class="group"><legend id="endRecLegend">Record</legend><div id="endTbl"></div></fieldset>
+        <fieldset class="group"><legend>Da ripassare</legend><div id="endMissed"></div></fieldset>
+      </div>
+    </section>
+
+  </div>
+  <div class="statusbar"><span class="sb" id="sbLeft">Spazio gira · A approfondisci · 1 Non la so · 2 Da ripetere · 3 La so · Esc menu</span><span class="sb" id="sbSave">Progressi e record salvati in questo browser</span><span class="sb clock" id="sbClock">13:05</span></div>
+</div>
+</div>
+
+<script type="application/json" id="deck">[{"p":"Definizioni d'esame","a":"Teoremi energetici","f":"Definizione — Teorema di Menabrea","r":"In una struttura iperstatica, i valori effettivi delle incognite iperstatiche X₁…Xₙ sono quelli che rendono minima l'energia di deformazione U, scritta in funzione dei carichi e delle X:\n∂U/∂Xⱼ = 0 (j = 1…n)\nIn parole povere: togliendo i vincoli in più ottieni infinite soluzioni equilibrate, una per ogni valore di X. Quella vera è quella che costa meno energia. ∂U/∂X = 0 è la congruenza: dove c'era il vincolo lo spostamento è nullo.\nIpotesi: elastico lineare, piccoli spostamenti, vincoli fissi (con cedimento noto η: ∂U/∂X = η).","g":1},{"p":"Definizioni d'esame","a":"Teoremi energetici","f":"Definizione — Teorema di Castigliano","r":"In una struttura elastica lineare, la derivata dell'energia di deformazione rispetto a una forza Fᵢ è lo spostamento del suo punto di applicazione, misurato nella direzione e nel verso della forza (se Fᵢ è una coppia, è la rotazione):\n∂U/∂Fᵢ = δᵢ\nIn parole povere: per trovare uno spostamento derivi l'energia rispetto alla forza che sta lì. Se lì non c'è nessuna forza, ne metti una fittizia, derivi e poi la poni uguale a zero.\nPrimo teorema (meno usato): ∂U/∂δᵢ = Fᵢ.\nIpotesi: elastico lineare, piccoli spostamenti, vincoli lisci e fissi. Con materiale elastico non lineare vale con l'energia complementare U* (Crotti-Engesser).","g":1},{"p":"Definizioni d'esame","a":"Teoremi energetici","f":"Definizione — Teorema di Betti","r":"Data una struttura elastica lineare e due sistemi di forze (1) e (2), il lavoro delle forze del sistema 1 per gli spostamenti prodotti dal sistema 2 è uguale al lavoro delle forze del sistema 2 per gli spostamenti prodotti dal sistema 1:\nΣ F⁽¹⁾·δ⁽²⁾ = Σ F⁽²⁾·δ⁽¹⁾\nIn parole povere: il lavoro mutuo è reciproco. Non c'è il ½ perché ogni forza lavora per spostamenti che non ha prodotto lei, quindi è già al valore pieno.\nIpotesi: stessa struttura e stessi vincoli, elastico lineare, piccoli spostamenti.","g":1},{"p":"Definizioni d'esame","a":"Teoremi energetici","f":"Definizione — Teorema di Maxwell","r":"Corollario di Betti. Lo spostamento nel punto i dovuto a una forza unitaria applicata in j è uguale allo spostamento nel punto j dovuto a una forza unitaria applicata in i:\nδᵢⱼ = δⱼᵢ\nIn parole povere: spingere in A e misurare in B dà lo stesso numero che spingere in B e misurare in A. Per questo le matrici di flessibilità e di rigidezza sono simmetriche.","g":1},{"p":"Definizioni d'esame","a":"Teoremi energetici","f":"Definizione — Teorema di Clapeyron","r":"In un corpo elastico lineare caricato lentamente, da zero al valore finale, l'energia di deformazione è uguale a metà del lavoro dei carichi esterni per i loro spostamenti:\nU = ½∫σ:ε dV = ½(∫b·u dV + ∫p·u dS)\nIn parole povere: energia interna = ½ × forza × spostamento. Il ½ c'è perché la forza cresce insieme allo spostamento: nel grafico forza-spostamento l'area è un triangolo, non un rettangolo.","g":1},{"p":"Definizioni d'esame","a":"Teoremi energetici","f":"Definizione — Principio dei Lavori Virtuali (PLV)","r":"Dati un sistema di forze e tensioni equilibrato (statico) e un sistema di spostamenti e deformazioni congruente (cinematico), anche del tutto indipendenti tra loro, il lavoro virtuale esterno è uguale al lavoro virtuale interno:\n∫b·s dV + ∫p·s dS = ∫σ:ε dV\nIn parole povere: forze equilibrate per spostamenti congruenti, e i conti tornano sempre. Non serve nessun legame costitutivo: vale per qualunque materiale (in piccoli spostamenti).\nUso tipico: metodo del carico unitario, 1·δ = ∫M'·M/EI ds.","g":1},{"p":"Definizioni d'esame","a":"Teoremi energetici","f":"Definizione — Principio di minimo dell'energia potenziale totale","r":"Tra tutti i campi di spostamento cinematicamente ammissibili (continui e rispettosi dei vincoli), quello effettivo rende minima l'energia potenziale totale:\nΠ = U − Lₑ = minimo\nIn parole povere: imponi la congruenza, cerchi il minimo, e l'equilibrio esce da solo. È la base del metodo di Ritz e del FEM in spostamenti.\nIpotesi: materiale elastico (iperelastico), piccoli spostamenti.","g":1},{"p":"Definizioni d'esame","a":"Teoremi energetici","f":"Definizione — Principio di minimo dell'energia complementare","r":"Tra tutti i campi di tensione staticamente ammissibili (equilibrati e rispettosi dei carichi al contorno), quello effettivo rende minima l'energia complementare totale:\nΠ* = U* − Lc* = minimo\nIn parole povere: è il duale del precedente. Imponi l'equilibrio, cerchi il minimo, e la congruenza esce da sola. Menabrea ne è il caso discreto.\nLc* è il lavoro delle reazioni per i cedimenti imposti: con vincoli fissi è zero.","g":1},{"p":"Definizioni d'esame","a":"Elasticità e strutture","f":"Definizione — Teorema di unicità di Kirchhoff","r":"Il problema dell'equilibrio elastico lineare (piccoli spostamenti, tensore elastico definito positivo, condizioni al contorno assegnate) ha una sola soluzione in tensioni e deformazioni; gli spostamenti sono unici a meno di un moto rigido, se i vincoli lo permettono.\nIn parole povere: se trovi una soluzione che soddisfa tutte le equazioni, comunque tu l'abbia trovata, è LA soluzione.\nPerché vale: la differenza di due soluzioni ha carichi nulli, quindi ∫Φ dV = 0; con Φ definita positiva ne segue ε = 0.\nConseguenza: dà valore al metodo semi-inverso.","g":1},{"p":"Definizioni d'esame","a":"Elasticità e strutture","f":"Definizione — Principio di De Saint-Venant","r":"Se un sistema di forze applicato su una piccola porzione del corpo viene sostituito con un altro staticamente equivalente (stessa risultante e stesso momento risultante), le tensioni cambiano sensibilmente solo vicino alla zona di applicazione. A una distanza dell'ordine della dimensione della sezione le differenze diventano trascurabili.\nIn parole povere: lontano dal carico il materiale sente solo la risultante, non come è distribuita. Per questo le formule della trave (Navier, Jourawski…) valgono ovunque tranne vicino a vincoli e carichi concentrati.","g":1},{"p":"Definizioni d'esame","a":"Elasticità e strutture","f":"Definizione — Teorema di Lévy","r":"Nel problema piano (tensione o deformazione piana), se il dominio è semplicemente connesso, le forze di volume sono nulle o costanti e al contorno sono assegnati solo carichi, il campo di tensioni non dipende dalle costanti elastiche E e ν.\nIn parole povere: acciaio o resina, a parità di forma e di carichi le tensioni sono identiche; cambiano solo deformazioni e spostamenti.\nConseguenza: la fotoelasticità, cioè misurare le tensioni su un modellino trasparente.","g":1},{"p":"Definizioni d'esame","a":"Elasticità e strutture","f":"Definizione — Equazioni di compatibilità","r":"Sono le condizioni che un campo di deformazioni deve soddisfare perché esista un campo di spostamenti continuo e a un solo valore da cui derivi. Nel piano sono una sola:\n∂²εx/∂y² + ∂²εy/∂x² = ∂²γxy/∂x∂y\nNello spazio sono 6 (equazioni di Saint-Venant).\nIn parole povere: 6 deformazioni vengono da soli 3 spostamenti, quindi non possono essere scelte a caso. Servono quando l'incognita sono le tensioni. Sono necessarie e sufficienti solo nei domini senza fori.","g":1},{"p":"Definizioni d'esame","a":"Elasticità e strutture","f":"Definizione — Equazioni di Beltrami-Michell","r":"Sono le equazioni di compatibilità scritte in termini di tensioni, usando il legame di Hooke e l'equilibrio, per un materiale elastico lineare, omogeneo e isotropo. Senza forze di volume:\n(1+ν)∇²σij + ∂²I₁/∂xi∂xj = 0\nIn parole povere: garantiscono che un campo di tensioni equilibrato corrisponda a deformazioni possibili, cioè derivabili da spostamenti continui. Sono il collaudo del metodo delle tensioni e del semi-inverso.","g":1},{"p":"Definizioni d'esame","a":"Elasticità e strutture","f":"Definizione — Funzione di Airy","r":"Nel problema piano senza forze di volume, la funzione di Airy φ(x,y) è una funzione scalare da cui si ricavano le tensioni:\nσx = ∂²φ/∂y², σy = ∂²φ/∂x², τxy = −∂²φ/∂x∂y\nCosì l'equilibrio è soddisfatto automaticamente, e la compatibilità diventa l'equazione biarmonica:\n∇⁴φ = 0\nIn parole povere: una sola funzione al posto di tre tensioni. È un artificio matematico che genera tensioni già equilibrate.","g":1},{"p":"Definizioni d'esame","a":"Elasticità e strutture","f":"Definizione — Equazione di Navier","r":"È l'equazione dell'equilibrio elastico scritta nei soli spostamenti, per un materiale elastico lineare, omogeneo e isotropo:\n(λ+μ)∇(div u) + μ∇²u + b = 0\nSi ottiene mettendo la congruenza (ε da u) dentro il legame di Hooke (σ da ε), e il risultato dentro l'equilibrio.\nIn parole povere: tre equazioni in tre incognite (le componenti di u). È comoda quando al contorno conosci gli spostamenti, ed è quello che risolve il FEM.","g":1},{"p":"Definizioni d'esame","a":"Elasticità e strutture","f":"Definizione — Materiale iperelastico","r":"Un materiale è iperelastico se esiste una funzione scalare Φ(ε), la densità di energia di deformazione, da cui le tensioni si ottengono per derivazione:\nσij = ∂Φ/∂εij\nIn parole povere: le tensioni vengono da un potenziale, come una forza conservativa. Il lavoro per deformarlo non dipende dal percorso e non si perde energia.\nNel caso lineare Φ = ½ ε:ℂ:ε, da cui la simmetria Cijkl = Cklij: 21 costanti indipendenti.","g":1},{"p":"Definizioni d'esame","a":"Elasticità e strutture","f":"Definizione — Equazione di Germain-Lagrange","r":"È l'equazione della piastra sottile inflessa (ipotesi di Kirchhoff) per l'abbassamento w(x,y) del piano medio:\nB·∇⁴w = p, con B = Eh³/[12(1−ν²)]\nIn parole povere: è la linea elastica della trave (EI·v'''' = q) estesa a due direzioni, con in più il termine misto che rappresenta la torsione. Servono 2 condizioni per ogni bordo.","g":1},{"p":"Definizioni d'esame","a":"Elasticità e strutture","f":"Definizione — Stato piano di tensione","r":"È lo stato di un corpo sottile (lastra) caricato nel proprio piano medio, con le due facce scariche, in cui le componenti di tensione fuori piano sono nulle:\nσz = τxz = τyz = 0\nRestano σx, σy, τxy, funzioni solo di x e y.\nIn parole povere: la lastra è libera in z, quindi lì non nasce tensione. Però si assottiglia o si ingrossa per Poisson: εz = −ν(σx+σy)/E ≠ 0.\nIn senso stretto è esatto solo in casi particolari; Filon lo rende esatto lavorando con i valori medi sullo spessore (stato piano di tensione generalizzato).\nEsempi: travi-parete, lastre forate tese, dischi sottili.","g":1},{"p":"Definizioni d'esame","a":"Elasticità e strutture","f":"Definizione — Stato piano di deformazione","r":"È lo stato di un corpo prismatico molto lungo in direzione z, caricato in modo uniforme lungo z e con le basi impedite di spostarsi assialmente, in cui le componenti di deformazione fuori piano sono nulle:\nεz = γxz = γyz = 0\nRestano εx, εy, γxy, funzioni solo di x e y.\nIn parole povere: ogni sezione si deforma allo stesso modo e nessuna può allungarsi o accorciarsi. Il materiale vorrebbe contrarsi per Poisson ma non può, quindi nasce una tensione: σz = ν(σx+σy) ≠ 0. Lo stato di tensione è triassiale.\nSi passa dalle formule della tensione piana sostituendo E → E/(1−ν²) e ν → ν/(1−ν).\nEsempi: dighe a gravità, gallerie, muri di sostegno, tubi lunghi.","g":1},{"p":"Definizioni d'esame","a":"Elasticità e strutture","f":"Definizione — Ipotesi di Kirchhoff (piastra sottile)","r":"Una piastra sottile (h piccolo rispetto alle dimensioni in pianta), caricata perpendicolarmente al piano medio e con piccoli spostamenti, si studia ammettendo che un segmento rettilineo e perpendicolare al piano medio, dopo la deformazione:\n● resti rettilineo,\n● resti perpendicolare alla superficie media deformata (niente scorrimenti: γxz = γyz = 0),\n● non cambi lunghezza;\ne che la tensione σz sia trascurabile.\nIn parole povere: sono le ipotesi di Eulero-Bernoulli della trave estese a due direzioni. Tutto dipende da una sola incognita, l'abbassamento w(x,y), e si arriva all'equazione di Germain-Lagrange.\nIl modello che tiene conto anche del taglio è Mindlin-Reissner (come Timoshenko per la trave).","g":1},{"p":"Definizioni d'esame","a":"Elasticità e strutture","f":"Definizione — Problema di De Saint-Venant","r":"È il problema dell'equilibrio elastico di un cilindro (trave) a sezione costante, di materiale elastico lineare, omogeneo e isotropo, con:\n● forze di volume nulle,\n● superficie laterale scarica,\n● carichi applicati solo sulle due basi.\nSaint-Venant lo risolve con il metodo semi-inverso, ipotizzando che le fibre longitudinali non si spingano tra loro: σx = σy = τxy = 0.\nIn parole povere: è il modello rigoroso della trave. Da qui escono le formule di sforzo normale, flessione (Navier), taglio e torsione, valide lontano dalle basi per il principio di De Saint-Venant.","g":1},{"p":"Definizioni d'esame","a":"Elasticità e strutture","f":"Definizione — Metodo semi-inverso","r":"Metodo di soluzione del problema elastico in cui si ipotizza a priori una parte della soluzione (per esempio la forma di alcune tensioni o degli spostamenti) e si ricava il resto imponendo che siano soddisfatte tutte le equazioni: equilibrio, compatibilità e condizioni al contorno.\nIn parole povere: indovini la forma, poi verifichi che torni tutto. Non è un'approssimazione: se l'ipotesi soddisfa tutte le equazioni, per il teorema di unicità di Kirchhoff è la soluzione esatta.\nEsempi: Saint-Venant (σx = σy = τxy = 0), la funzione di Airy a polinomio, la piastra ellittica incastrata.","g":1},{"p":"Definizioni d'esame","a":"Elasticità e strutture","f":"Definizione — Taglio efficace di Kirchhoff","r":"Nella piastra di Kirchhoff, sul bordo si possono assegnare solo 2 condizioni ma le grandezze statiche sono 3 (momento flettente, momento torcente, taglio). Il momento torcente lungo il bordo viene allora sostituito da forze verticali staticamente equivalenti e sommato al taglio:\nVn = Tn + ∂Mns/∂s\nIn parole povere: torcente e taglio si fondono in un'unica forza verticale. Così sul bordo libero le condizioni sono Mn = 0 e Vn = 0.\nSottoprodotto: negli spigoli restano forze concentrate R = 2·Mns; nella piastra rettangolare appoggiata sono rivolte verso il basso e impediscono agli angoli di sollevarsi.","g":1}]</script>
+<script type="application/json" id="deep">{"Teorema di Menabrea":{"fx":[{"t":"Condizione di Menabrea (vincoli fissi)","f":"∂U/∂Xⱼ = 0        (j = 1 … n)","k":1,"n":"U scritta in funzione dei carichi e delle n incognite iperstatiche X₁ … Xₙ."},{"t":"Con cedimento vincolare noto","f":"∂U/∂Xⱼ = ηⱼ","k":1,"n":"ηⱼ = cedimento del vincolo soppresso, misurato nel verso di Xⱼ."},{"t":"Il punto stazionario è davvero un minimo","f":"∂²U/∂Xⱼ² = ∫ Mⱼ²/EI ds > 0","k":1,"n":"U è una funzione quadratica convessa delle X."},{"t":"Energia di deformazione di una trave piana","f":"U = ∫ [ N²/(2EA) + M²/(2EI) + χT²/(2GA) ] ds","n":"χ = fattore di taglio (6/5 per la sezione rettangolare). Nelle travi snelle conta quasi solo il termine flessionale."},{"t":"Sovrapposizione sul sistema principale","f":"M(s) = M₀(s) + Σⱼ Xⱼ·Mⱼ(s)","n":"M₀: momento dei carichi sulla struttura resa isostatica; Mⱼ: momento dovuto a Xⱼ = 1."},{"t":"Derivata sotto il segno di integrale","f":"∂U/∂Xⱼ = ∫ M·Mⱼ/EI ds = 0","n":"Conviene derivare prima di integrare: ∂M/∂Xⱼ = Mⱼ."},{"t":"Equazioni di Müller-Breslau (metodo delle forze)","f":"Σₖ δⱼₖ·Xₖ + δⱼ₀ = ηⱼ\nδⱼₖ = ∫ Mⱼ·Mₖ/EI ds        δⱼ₀ = ∫ Mⱼ·M₀/EI ds","n":"È esattamente il sistema che esce da Menabrea: matrice simmetrica (Maxwell) e definita positiva."},{"t":"Vincolo elastico (molla di rigidezza k)","f":"U_tot = U_trave + X²/(2k)   →   ∂U_tot/∂X = 0","n":"Se l'incognita è la forza nella molla, la sua energia va aggiunta a quella della trave."},{"t":"Distorsioni termiche (curvatura termica α·ΔT/h)","f":"∫ Mⱼ·( M/EI + α·ΔT/h ) ds = 0","n":"Con le distorsioni l'energia elastica da sola non basta: la congruenza si scrive in forma di lavori virtuali."}],"ap":[{"h":"Da dove viene","t":"Le incognite iperstatiche X sono forze applicate alla struttura resa isostatica (sistema principale). Per il teorema di Castigliano, ∂U/∂Xⱼ è lo spostamento del punto dove agisce Xⱼ, nella sua direzione.\nIl vincolo vero impone che quello spostamento sia nullo (o uguale al cedimento ηⱼ):\n∂U/∂Xⱼ = spostamento lungo Xⱼ = 0\nMenabrea, quindi, non è altro che la congruenza scritta con l'energia."},{"h":"Procedura d'esame, passo per passo","t":"● Conta il grado di iperstaticità n.\n● Scegli il sistema principale: sopprimi n vincoli e mettici le incognite X₁ … Xₙ.\n● Scrivi le caratteristiche di sollecitazione come M = M₀ + Σ Xⱼ·Mⱼ (idem per N e T se servono).\n● Scrivi U e imponi ∂U/∂Xⱼ = 0 (oppure ηⱼ): ottieni n equazioni lineari in n incognite.\n● Risolvi e ricava tutto il resto per sovrapposizione: reazioni, diagrammi, spostamenti."},{"h":"Perché si parla di «minimo»","t":"La famiglia M₀ + Σ Xⱼ·Mⱼ contiene tutte le soluzioni equilibrate (staticamente ammissibili) della struttura. Tra queste, quella vera è quella che rende minima U.\nÈ il principio di minimo dell'energia complementare ristretto a un numero finito di parametri: nel caso lineare U* = U, e con vincoli fissi il lavoro complementare dei cedimenti è nullo."},{"h":"Cosa si può trascurare","t":"● Travi snelle inflesse: basta il termine M²/2EI; taglio e sforzo normale cambiano il risultato di pochi punti percentuali.\n● Archi ribassati e telai con tiranti: lo sforzo normale non è trascurabile (accorciamento dell'arco, allungamento del tirante).\n● Travature reticolari: conta solo N, con U = Σ N²·L/(2EA)."},{"h":"All'orale: errori tipici","t":"● Sostituire i valori numerici prima di derivare: le X devono restare simboliche fino alla derivata.\n● Dimenticare il cedimento ηⱼ, oppure prenderlo con il verso sbagliato rispetto a Xⱼ.\n● Confondere Menabrea (derivi rispetto a un'incognita iperstatica, risultato zero o cedimento) con Castigliano (derivi rispetto a un carico, risultato uno spostamento).\nCuriosità: Menabrea lo enunciò nel 1858 senza una dimostrazione convincente; la diede Castigliano nella sua tesi di laurea (Torino, 1873)."}],"ln":[{"to":"Teorema di Castigliano","w":"Menabrea è Castigliano applicato alle incognite iperstatiche, dove lo spostamento è imposto (nullo o pari al cedimento)."},{"to":"Principio di minimo dell'energia complementare","w":"Menabrea ne è la versione discreta: le X parametrizzano i campi staticamente ammissibili."},{"to":"Teorema di Maxwell","w":"Garantisce che la matrice δⱼₖ delle equazioni di Müller-Breslau sia simmetrica."},{"to":"Principio dei Lavori Virtuali (PLV)","w":"Il metodo delle forze scritto con il PLV (carico unitario) dà le stesse identiche equazioni."},{"to":"Teorema di Clapeyron","w":"U è metà del lavoro dei carichi: è la grandezza che Menabrea minimizza."},{"x":"Metodo delle forze","w":"Stesse equazioni, scritte con la congruenza invece che con l'energia."},{"x":"Travature reticolari iperstatiche","w":"Applicazione diretta con U = Σ N²L/(2EA): l'incognita tipica è lo sforzo in un'asta sovrabbondante."}]},"Teorema di Castigliano":{"fx":[{"t":"Secondo teorema (il più usato)","f":"∂U/∂Fᵢ = δᵢ","k":1,"n":"U espressa in funzione delle forze. δᵢ è lo spostamento del punto di Fᵢ nella direzione e nel verso di Fᵢ."},{"t":"Primo teorema","f":"∂U/∂δᵢ = Fᵢ","k":1,"n":"U espressa in funzione degli spostamenti. Vale anche per materiale elastico non lineare."},{"t":"Crotti-Engesser (elastico non lineare)","f":"∂U*/∂Fᵢ = δᵢ        U* = ∫ δ dF","k":1,"n":"Con l'energia complementare U* il secondo teorema vale anche senza linearità. Nel caso lineare U* = U."},{"t":"Spostamento in una trave","f":"δᵢ = ∫ [ N·(∂N/∂Fᵢ)/EA + M·(∂M/∂Fᵢ)/EI + χT·(∂T/∂Fᵢ)/GA + Mt·(∂Mt/∂Fᵢ)/GJt ] ds","n":"Si deriva sotto il segno di integrale: è molto più comodo che integrare prima."},{"t":"Rotazione","f":"φᵢ = ∂U/∂Cᵢ","n":"Se la «forza» è una coppia Cᵢ, la derivata dà la rotazione della sezione."},{"t":"Forza fittizia","f":"δ_Q = [ ∂U(F, Q)/∂Q ]  calcolata per Q = 0","n":"Dove non c'è un carico ne metti uno fittizio Q, derivi, poi lo annulli."},{"t":"Spostamento relativo","f":"∂U/∂F = Δδ_AB","n":"Due forze uguali e opposte F in A e in B: la derivata dà l'allontanamento (o l'avvicinamento) relativo di A e B."},{"t":"Legame con il carico unitario","f":"∂M/∂Fᵢ = M'ᵢ   →   δᵢ = ∫ M·M'ᵢ/EI ds","n":"∂M/∂Fᵢ è il momento prodotto da Fᵢ = 1: si ritrova la formula del PLV."},{"t":"Travature reticolari","f":"δᵢ = Σₖ Nₖ·(∂Nₖ/∂Fᵢ)·Lₖ/(EAₖ)"}],"ap":[{"h":"Dimostrazione in tre righe","t":"In una struttura elastica lineare gli spostamenti dipendono linearmente dalle forze attraverso la matrice di flessibilità C, simmetrica per Maxwell:\nδ = C·F\nPer Clapeyron l'energia è metà del lavoro:\nU = ½ Fᵀ·C·F\nDerivando rispetto a Fᵢ e usando la simmetria Cᵢⱼ = Cⱼᵢ:\n∂U/∂Fᵢ = Σⱼ Cᵢⱼ·Fⱼ = δᵢ\nSenza la simmetria di C (cioè senza Betti-Maxwell) il ½ non si semplificherebbe e il teorema sarebbe falso."},{"h":"Energia ed energia complementare","t":"Nel diagramma forza-spostamento l'area sotto la curva è l'energia U, l'area compresa tra la curva e l'asse delle forze è l'energia complementare U*.\n● Materiale lineare: sono due triangoli uguali, U = U*, e i due teoremi di Castigliano sono «gemelli».\n● Materiale elastico non lineare: U ≠ U*. Il primo teorema (∂U/∂δ = F) resta valido, il secondo vale solo con U* (Crotti-Engesser)."},{"h":"Come si usa","t":"● Spostamento dove agisce un carico: derivi U rispetto a quel carico.\n● Spostamento dove non c'è nessun carico: aggiungi una forza (o una coppia) fittizia, derivi e poi la poni uguale a zero.\n● Struttura iperstatica: grazie a Menabrea (∂U/∂X = 0) nella derivata puoi trattare le X come costanti. Basta quindi derivare il momento calcolato su un qualunque sistema principale isostatico (teorema di riduzione)."},{"h":"All'orale: errori tipici","t":"● Sostituire il valore numerico della forza prima di derivare: la derivata va fatta con la forza ancora simbolica.\n● Usare la stessa lettera P per due forze diverse: ∂U/∂P dà la somma dei due spostamenti, non uno solo. Dai nomi diversi alle forze, deriva, poi poni P₁ = P₂.\n● Dimenticare il verso: il risultato è positivo se lo spostamento è concorde con la forza.\n● Applicarlo con distorsioni termiche o cedimenti senza tenerne conto: in quei casi conviene il PLV."}],"ln":[{"to":"Teorema di Menabrea","w":"È Castigliano applicato alle incognite iperstatiche, dove lo spostamento è imposto."},{"to":"Teorema di Maxwell","w":"La simmetria della matrice di flessibilità è il cuore della dimostrazione."},{"to":"Teorema di Clapeyron","w":"Fornisce l'espressione U = ½ΣF·δ da derivare."},{"to":"Principio dei Lavori Virtuali (PLV)","w":"Il metodo del carico unitario dà la stessa formula: ∂M/∂F è il momento da forza unitaria."},{"to":"Materiale iperelastico","w":"Il primo teorema ∂U/∂δ = F è la versione discreta di σ = ∂Φ/∂ε."},{"to":"Principio di minimo dell'energia potenziale totale","w":"Il primo teorema è la condizione di stazionarietà di Π = U − ΣF·δ."}]},"Teorema di Betti":{"fx":[{"t":"Enunciato (forma discreta)","f":"Σ F⁽¹⁾·δ⁽²⁾ = Σ F⁽²⁾·δ⁽¹⁾        (L₁₂ = L₂₁)","k":1,"n":"δ⁽²⁾ = spostamenti prodotti dal sistema 2, misurati nei punti e nelle direzioni delle forze del sistema 1."},{"t":"Forma continua","f":"∫ b⁽¹⁾·u⁽²⁾ dV + ∫ p⁽¹⁾·u⁽²⁾ dS = ∫ b⁽²⁾·u⁽¹⁾ dV + ∫ p⁽²⁾·u⁽¹⁾ dS","k":1,"n":"b forze di volume, p forze di superficie."},{"t":"Forma interna","f":"∫ σ⁽¹⁾:ε⁽²⁾ dV = ∫ σ⁽²⁾:ε⁽¹⁾ dV","k":1,"n":"Vale perché σ⁽¹⁾:ε⁽²⁾ = ε⁽¹⁾:ℂ:ε⁽²⁾ e il tensore elastico è simmetrico (Cijkl = Cklij)."},{"t":"Energia della somma di due sistemi","f":"U(1+2) = U₁ + U₂ + L₁₂","n":"L'energia non si sovrappone: c'è il lavoro mutuo L₁₂, senza il ½."},{"t":"Lavoro mutuo in una trave","f":"L₁₂ = ∫ M⁽¹⁾·M⁽²⁾/EI ds   (+ termini in N e T)","n":"Simmetrico in 1 e 2: è Betti scritto con le caratteristiche di sollecitazione."},{"t":"Con cedimenti vincolari","f":"ΣF⁽¹⁾δ⁽²⁾ + ΣR⁽¹⁾η⁽²⁾ = ΣF⁽²⁾δ⁽¹⁾ + ΣR⁽²⁾η⁽¹⁾","n":"Se i vincoli si spostano (η), anche le reazioni R compiono lavoro mutuo."},{"t":"Variazione di volume di un corpo (applicazione)","f":"ΔV = (1−2ν)/E · [ ∫ p·x dS + ∫ b·x dV ]","n":"Si ottiene scegliendo come sistema 2 una pressione uniforme: basta conoscere i carichi, non le tensioni."}],"ap":[{"h":"Dimostrazione con l'ordine di carico","t":"Applica prima il sistema 1 e poi il sistema 2. Il lavoro totale è:\nL = ½F⁽¹⁾δ⁽¹⁾ + ½F⁽²⁾δ⁽²⁾ + F⁽¹⁾δ⁽²⁾\nL'ultimo termine non ha il ½ perché F⁽¹⁾ è già presente a valore pieno mentre il sistema 2 produce i suoi spostamenti.\nApplicando i carichi nell'ordine inverso:\nL = ½F⁽²⁾δ⁽²⁾ + ½F⁽¹⁾δ⁽¹⁾ + F⁽²⁾δ⁽¹⁾\nIl materiale è elastico, quindi l'energia finale non dipende dall'ordine: i due lavori sono uguali e resta F⁽¹⁾δ⁽²⁾ = F⁽²⁾δ⁽¹⁾."},{"h":"Ipotesi, e perché servono","t":"● Stessa struttura e stessi vincoli per i due sistemi.\n● Elasticità lineare: serve la sovrapposizione degli effetti.\n● Esistenza dell'energia di deformazione (iperelasticità): è ciò che rende il lavoro indipendente dall'ordine di carico.\n● Piccoli spostamenti: la geometria non cambia con il carico."},{"h":"A cosa serve","t":"● Dimostrare Maxwell (forze unitarie) e la simmetria delle matrici di flessibilità e di rigidezza.\n● Linee di influenza: la linea d'influenza di una grandezza coincide con una deformata (principio di Müller-Breslau).\n● Calcolare un effetto globale senza risolvere il problema: per esempio la variazione di volume di un corpo qualunque, usando come sistema ausiliario una pressione uniforme.\n● È la base del metodo degli elementi di contorno (BEM), che usa come sistema 2 la soluzione per una forza concentrata."},{"h":"All'orale: errori tipici","t":"● Mettere il ½ nel lavoro mutuo.\n● Confondere gli spostamenti «prodotti da» un sistema con quelli «nei punti di» un sistema: δ⁽²⁾ va misurato dove agiscono le forze del sistema 1.\n● Usare due strutture diverse (per esempio vincolate diversamente): Betti non vale più."}],"ln":[{"to":"Teorema di Maxwell","w":"È il caso particolare con due forze unitarie."},{"to":"Teorema di Clapeyron","w":"Il ½ dell'energia propria e l'assenza del ½ nel lavoro mutuo vengono dallo stesso ragionamento."},{"to":"Materiale iperelastico","w":"Senza un potenziale Φ (cioè senza Cijkl = Cklij) la reciprocità non vale."},{"to":"Principio dei Lavori Virtuali (PLV)","w":"Si dimostra anche col PLV: usi una volta 1 come sistema statico e 2 come cinematico, poi il contrario."},{"to":"Teorema di Menabrea","w":"La simmetria dei coefficienti δⱼₖ del metodo delle forze viene da qui."},{"x":"Linee di influenza","w":"Principio di Müller-Breslau: per tracciare la linea d'influenza di una grandezza imponi lo spostamento duale unitario e disegni la deformata."}]},"Teorema di Maxwell":{"fx":[{"t":"Enunciato","f":"δᵢⱼ = δⱼᵢ","k":1,"n":"δᵢⱼ = spostamento nel punto i (nella direzione i) dovuto a una forza unitaria in j."},{"t":"Matrice di flessibilità simmetrica","f":"δ = C·F        C = Cᵀ","k":1},{"t":"Matrice di rigidezza simmetrica","f":"F = K·δ        K = C⁻¹ = Kᵀ","k":1,"n":"kᵢⱼ = forza in i necessaria per uno spostamento unitario in j, con tutti gli altri bloccati."},{"t":"Forza e coppia (mensola di luce L)","f":"v_estremo(C = 1) = L²/(2EI) = φ_estremo(F = 1)","n":"Freccia dovuta a una coppia unitaria = rotazione dovuta a una forza unitaria. Stesso numero, stesse unità (1/N)."},{"t":"Trave appoggiata, coppie agli estremi","f":"φ_A(M_B = 1) = φ_B(M_A = 1) = L/(6EI)"},{"t":"Coefficienti del metodo delle forze","f":"δⱼₖ = ∫ Mⱼ·Mₖ/EI ds = δₖⱼ","n":"La simmetria qui è evidente: il prodotto Mⱼ·Mₖ è commutativo."},{"t":"Linea d'influenza di uno spostamento","f":"η_i(x) = v(x) prodotta da F = 1 fissa in i","n":"Al variare della posizione x del carico, lo spostamento in i coincide con la deformata dovuta a un carico unitario fermo in i."}],"ap":[{"h":"Dimostrazione","t":"Applichi Betti con due sistemi molto semplici: sistema 1 = forza unitaria in j, sistema 2 = forza unitaria in i.\n1·δⱼᵢ = 1·δᵢⱼ\nIl lavoro della forza in j per lo spostamento prodotto dalla forza in i è uguale al lavoro della forza in i per lo spostamento prodotto dalla forza in j."},{"h":"Forze e spostamenti generalizzati","t":"La «forza» e lo «spostamento» vanno presi a coppie duali, cioè tali che il loro prodotto sia un lavoro:\n● forza ↔ spostamento nella sua direzione;\n● coppia ↔ rotazione;\n● coppia di forze uguali e opposte ↔ spostamento relativo dei due punti.\nCosì si confrontano anche grandezze di tipo diverso: rotazione per forza unitaria e spostamento per coppia unitaria hanno le stesse unità di misura."},{"h":"Perché è importante","t":"● Nel metodo delle forze calcoli solo metà dei coefficienti fuori diagonale.\n● Nel metodo degli spostamenti e nel FEM la matrice di rigidezza è simmetrica: si memorizza metà matrice e si usano risolutori efficienti (Cholesky).\n● Prove sperimentali: per la linea d'influenza di uno spostamento basta una sola prova con il carico fermo, invece di spostare il carico lungo la trave."},{"h":"Quando non vale","t":"● Materiale non lineare o plastico.\n● Grandi spostamenti (non linearità geometrica).\n● Vincoli con attrito o unilaterali che cambiano stato durante il carico."}],"ln":[{"to":"Teorema di Betti","w":"Maxwell ne è il corollario con forze unitarie."},{"to":"Teorema di Castigliano","w":"La simmetria di C è indispensabile nella dimostrazione di Castigliano."},{"to":"Teorema di Menabrea","w":"Rende simmetrico il sistema di equazioni nelle incognite iperstatiche."},{"to":"Principio di minimo dell'energia potenziale totale","w":"K simmetrica e definita positiva è l'Hessiana di Π: per questo il minimo esiste ed è unico."},{"to":"Materiale iperelastico","w":"La simmetria Cijkl = Cklij del materiale è la versione «locale» di Maxwell."},{"x":"Linee di influenza","w":"Maxwell trasforma la linea d'influenza di uno spostamento in una semplice deformata."}]},"Teorema di Clapeyron":{"fx":[{"t":"Sistema discreto","f":"U = ½ Σ Fᵢ·δᵢ","k":1},{"t":"Corpo continuo","f":"U = ½∫σ:ε dV = ½( ∫b·u dV + ∫p·u dS )","k":1},{"t":"Densità di energia di deformazione","f":"Φ = ½ σ:ε = ½ ε:ℂ:ε","k":1},{"t":"Materiale isotropo","f":"Φ = ½λ(tr ε)² + μ ε:ε","n":"λ, μ costanti di Lamé (μ = G)."},{"t":"Parte volumetrica + parte deviatorica","f":"Φ = ½K(tr ε)² + μ e:e        K = E/[3(1−2ν)]","n":"e = parte deviatorica di ε. Entrambe le parti devono essere positive: K > 0, μ > 0."},{"t":"Trave","f":"U = ½∫ ( N²/EA + M²/EI + χT²/GA + Mt²/GJt ) ds"},{"t":"Forma matriciale","f":"U = ½ Fᵀ·C·F = ½ δᵀ·K·δ"},{"t":"Energia di distorsione (criterio di von Mises)","f":"Φ_d = (1+ν)/(3E) · σ_id²","n":"La parte deviatorica dell'energia è proporzionale al quadrato della tensione ideale di von Mises."},{"t":"Con cedimenti vincolari","f":"U = ½( ΣF·δ + ΣR·η )","n":"Se i vincoli hanno spostamenti imposti η, anche le reazioni compiono lavoro."}],"ap":[{"h":"Dimostrazione","t":"Carichi le forze in modo proporzionale e lentissimo: F(t) = t·F, con t che va da 0 a 1. Per la linearità anche gli spostamenti crescono proporzionalmente: δ(t) = t·δ.\nL = ∫ F(t)·dδ(t) = ∫₀¹ t·F·δ dt = ½ F·δ\nIl carico è lento (niente energia cinetica) e il materiale elastico (niente dissipazione): tutto il lavoro diventa energia di deformazione, U = L."},{"h":"Carico improvviso: il fattore 2","t":"Se la forza F è applicata di colpo a valore pieno, il suo lavoro fino allo spostamento δ è F·δ, non ½F·δ. La differenza diventa energia cinetica: la struttura oscilla e raggiunge uno spostamento massimo doppio di quello statico.\nδ_max = 2·δ_statico\nÈ il coefficiente di amplificazione dinamica dei carichi applicati istantaneamente."},{"h":"L'energia non si sovrappone","t":"U è quadratica nei carichi: raddoppi il carico, l'energia quadruplica. Per due sistemi di carico U(1+2) ≠ U₁ + U₂: manca il lavoro mutuo, che porta direttamente al teorema di Betti.\nSi sovrappongono invece tensioni, deformazioni e spostamenti."},{"h":"Perché conta così tanto","t":"● Φ definita positiva (Φ > 0 per ogni ε ≠ 0) è la proprietà su cui si regge il teorema di unicità di Kirchhoff.\n● U è la funzione che si deriva in Castigliano e si minimizza in Menabrea.\n● All'equilibrio il lavoro dei carichi è 2U, quindi l'energia potenziale totale vale Π = U − 2U = −U."}],"ln":[{"to":"Teorema di Betti","w":"Dove Clapeyron ha il ½ (lavoro proprio), Betti non lo ha (lavoro mutuo)."},{"to":"Teorema di Castigliano","w":"Castigliano deriva l'energia che Clapeyron permette di calcolare."},{"to":"Teorema di unicità di Kirchhoff","w":"La dimostrazione applica Clapeyron alla differenza di due soluzioni."},{"to":"Materiale iperelastico","w":"Clapeyron presuppone che esista l'energia Φ(ε)."},{"to":"Principio di minimo dell'energia potenziale totale","w":"All'equilibrio il lavoro dei carichi è 2U, quindi Π_min = −U."},{"x":"Criteri di resistenza","w":"Il criterio di von Mises confronta l'energia di distorsione Φ_d con il suo valore al limite elastico monoassiale."}]},"Principio dei Lavori Virtuali (PLV)":{"fx":[{"t":"Enunciato (corpo continuo)","f":"∫ b·s dV + ∫ p·s dS = ∫ σ:ε dV","k":1,"n":"(b, p, σ) equilibrato; (s, ε) congruente. I due sistemi possono essere del tutto indipendenti."},{"t":"Travi piane","f":"Σ F·s + Σ C·φ = ∫ ( N·ε + M·κ + T·γ ) ds","k":1,"n":"ε, κ, γ: dilatazione, curvatura e scorrimento congruenti con gli spostamenti s."},{"t":"Metodo del carico unitario","f":"1·δ = ∫ ( N'·N/EA + M'·M/EI + χT'·T/GA + Mt'·Mt/GJt ) ds","k":1,"n":"Sistema statico fittizio (apice ') = forza unitaria nel punto e nella direzione di δ; sistema cinematico = quello vero."},{"t":"Con distorsioni termiche","f":"1·δ = ∫ M'·( M/EI + α·ΔT/h ) ds + ∫ N'·( N/EA + α·Tₘ ) ds","n":"ΔT = differenza di temperatura tra le due facce, h = altezza della sezione, Tₘ = variazione termica media."},{"t":"Con cedimenti vincolari","f":"1·δ + Σ R'·η = ∫ M'·M/EI ds","n":"R' = reazioni del sistema unitario, η = cedimenti veri. I vincoli che si muovono lavorano."},{"t":"Travature reticolari","f":"1·δ = Σ N'ᵢ·Nᵢ·Lᵢ/(EAᵢ)"},{"t":"Spostamenti virtuali rigidi","f":"Σ F·s_rigido = 0","n":"Con un moto rigido il lavoro interno è nullo: ritrovi le equazioni cardinali della statica. È il metodo cinematico per calcolare le reazioni."},{"t":"Forma debole (base del FEM)","f":"∫ σ(u):ε(v) dV = ∫ b·v dV + ∫ p·v dS    per ogni v ammissibile","n":"Il PLV con σ = ℂ:ε(u) è l'equilibrio scritto «in media»: discretizzando u e v ottieni K·u = F."}],"ap":[{"h":"Perché vale (dimostrazione in sintesi)","t":"Il PLV usa solo equilibrio, congruenza e il teorema della divergenza: nessun legame costitutivo.\n∫ σ:ε dV = ∫ σ:∇s dV = ∫ div(σ·s) dV − ∫ div σ·s dV\nIl primo integrale diventa un integrale di contorno, ∫ (σn)·s dS = ∫ p·s dS. Nel secondo, per l'equilibrio, div σ = −b. Si ottiene proprio il lavoro esterno."},{"h":"Le due facce del principio","t":"| Uso | Sistema vero | Sistema fittizio | Cosa ottieni\n| Forze virtuali | cinematico (spostamenti veri) | statico (carico unitario) | spostamenti, rotazioni, equazioni di congruenza\n| Spostamenti virtuali | statico (forze vere) | cinematico (moto virtuale) | reazioni, equilibrio, linee di influenza, FEM"},{"h":"Vale per qualunque materiale","t":"Poiché non usa il legame costitutivo, il PLV vale anche per materiali non lineari e plastici, purché in piccoli spostamenti. Per questo è lo strumento di base anche dell'analisi limite: il teorema cinematico del collasso è un PLV scritto con un meccanismo di cerniere plastiche."},{"h":"All'orale: errori tipici","t":"● Il sistema statico deve essere equilibrato comprese le reazioni vincolari.\n● Il sistema cinematico deve rispettare i vincoli: un incastro non può ruotare, un appoggio non può abbassarsi (salvo cedimenti, che allora entrano nel lavoro esterno).\n● Segno della distorsione termica: la curvatura termica allunga le fibre più calde, quindi è concorde con un momento che tende la faccia calda.\n● Nelle strutture iperstatiche il sistema unitario si può applicare su un qualunque sistema principale isostatico (teorema di riduzione)."}],"ln":[{"to":"Teorema di Castigliano","w":"Il metodo del carico unitario e Castigliano danno la stessa formula."},{"to":"Teorema di Betti","w":"Betti si dimostra applicando due volte il PLV e scambiando i ruoli dei due sistemi."},{"to":"Teorema di Menabrea","w":"Il metodo delle forze scritto col PLV dà le stesse equazioni di Menabrea."},{"to":"Principio di minimo dell'energia potenziale totale","w":"Con materiale elastico, il PLV con spostamenti virtuali è la condizione di stazionarietà di Π."},{"to":"Principio di minimo dell'energia complementare","w":"Il PLV con forze virtuali è la condizione di stazionarietà di Π*."},{"to":"Equazione di Navier","w":"Navier è la forma «forte» dell'equilibrio in spostamenti; il PLV ne è la forma «debole»."},{"x":"Analisi limite","w":"Il teorema cinematico del collasso è un PLV con un meccanismo di cerniere plastiche."},{"x":"Metodo degli elementi finiti","w":"La forma debole del PLV discretizzata dà il sistema K·u = F."}]},"Principio di minimo dell'energia potenziale totale":{"fx":[{"t":"Energia potenziale totale","f":"Π(u) = ∫ Φ(ε(u)) dV − ∫ b·u dV − ∫ p·u dS","k":1,"n":"U meno il lavoro dei carichi (a valore pieno, senza ½: i carichi sono fissati)."},{"t":"Principio di minimo","f":"Π(u_vero) ≤ Π(û)    per ogni û cinematicamente ammissibile","k":1,"n":"Cinematicamente ammissibile = continuo, regolare e rispettoso dei vincoli."},{"t":"Stazionarietà","f":"δΠ = 0   ⟺   PLV con σ = ℂ:ε(u)","k":1,"n":"L'equazione di Eulero-Lagrange del funzionale è l'equilibrio (Navier); le condizioni «naturali» sono le trazioni al contorno."},{"t":"Forma discreta (Ritz, FEM)","f":"Π(q) = ½ qᵀ·K·q − qᵀ·F   →   K·q = F","n":"u ≈ Σ qᵢ·φᵢ(x), con φᵢ che rispettano i vincoli cinematici."},{"t":"Trave di Eulero-Bernoulli","f":"Π = ∫ [ ½EI(v'')² − q·v ] dx   →   EI·v'''' = q"},{"t":"Piastra di Kirchhoff","f":"Π = ∫ { ½B[ (∇²w)² − 2(1−ν)(w,xx·w,yy − w,xy²) ] − p·w } dA","n":"Da qui escono Germain-Lagrange e, come condizioni naturali, il taglio efficace di Kirchhoff."},{"t":"Valore al minimo","f":"Π_min = U − Lₑ = U − 2U = −U","n":"Per Clapeyron all'equilibrio Lₑ = 2U."},{"t":"Stabilità (asta compressa appoggiata)","f":"Π = ½∫EI(v'')² dx − ½P∫(v')² dx   →   P_cr = π²EI/L²","n":"Il carico critico è quello per cui Π smette di essere definita positiva (deformata v = a·sin(πx/L))."}],"ap":[{"h":"Perché è un minimo","t":"Prendi la soluzione vera u e un qualunque altro campo ammissibile u + v (con v nullo sui vincoli). Sviluppando la forma quadratica:\nΠ(u+v) − Π(u) = δΠ(u; v) + ∫ Φ(ε(v)) dV\nIl primo termine è nullo per il PLV (u è in equilibrio). Il secondo è positivo perché Φ è definita positiva. Quindi ogni altro campo ammissibile ha energia potenziale maggiore."},{"h":"Esempio di Ritz: trave appoggiata con carico q uniforme","t":"Scegli una deformata di prova che rispetta i vincoli: v = a·sin(πx/L).\nΠ(a) = EI·a²·π⁴/(4L³) − 2qL·a/π\ndΠ/da = 0   ⟹   a = 4qL⁴/(π⁵EI) ≈ qL⁴/(76,5·EI)\nLa soluzione esatta in mezzeria è 5qL⁴/(384EI) = qL⁴/(76,8·EI): con un solo parametro l'errore è di circa lo 0,4%."},{"h":"Il metodo di Ritz è «troppo rigido»","t":"Limitare la deformata a una famiglia di funzioni equivale a imporre vincoli in più: la struttura approssimata è più rigida di quella vera. L'energia di deformazione (e il lavoro dei carichi) risulta approssimata per difetto, e migliora aggiungendo funzioni.\nAttenzione: la stima è per difetto in senso energetico, non per forza punto per punto. Nell'esempio la freccia in mezzeria è persino un po' più grande di quella esatta, mentre l'integrale della deformata è più piccolo."},{"h":"Il legame con il FEM e con la stabilità","t":"● Il metodo degli elementi finiti in spostamenti è un metodo di Ritz con funzioni definite a pezzi sugli elementi.\n● Se ci sono carichi di compressione, Π contiene un termine negativo: quando l'Hessiana di Π perde la definitezza positiva l'equilibrio diventa instabile (criterio energetico di stabilità)."}],"ln":[{"to":"Principio di minimo dell'energia complementare","w":"È il principio duale: lì si impone l'equilibrio e la congruenza esce dal minimo."},{"to":"Principio dei Lavori Virtuali (PLV)","w":"La stazionarietà di Π è il PLV con spostamenti virtuali."},{"to":"Equazione di Navier","w":"È l'equazione di Eulero-Lagrange di Π per il solido elastico."},{"to":"Equazione di Germain-Lagrange","w":"Minimizzando l'energia della piastra si ottiene l'equazione di Germain-Lagrange."},{"to":"Teorema di unicità di Kirchhoff","w":"Una funzione strettamente convessa ha un solo minimo: è un'altra strada per l'unicità."},{"to":"Teorema di Clapeyron","w":"Al minimo Π = −U."},{"x":"Metodo degli elementi finiti","w":"FEM in spostamenti = Ritz con funzioni di forma locali."},{"x":"Stabilità dell'equilibrio","w":"Carico critico euleriano con il metodo energetico."}]},"Principio di minimo dell'energia complementare":{"fx":[{"t":"Energia complementare totale","f":"Π*(σ) = ∫ Φ*(σ) dV − ∫ (σn)·ū dS_u","k":1,"n":"ū = spostamenti imposti sulla parte vincolata del contorno. Con vincoli fissi l'ultimo termine è nullo."},{"t":"Campo staticamente ammissibile","f":"div σ + b = 0 in V        σn = p̄ su S_p","k":1,"n":"Equilibrio interno E condizioni sulle trazioni assegnate."},{"t":"Principio di minimo","f":"Π*(σ_vero) ≤ Π*(σ̂)    per ogni σ̂ staticamente ammissibile","k":1},{"t":"Energia complementare (materiale lineare)","f":"Φ*(σ) = ½ σ:𝕊:σ        𝕊 = ℂ⁻¹","n":"Nel caso lineare Φ*(σ) = Φ(ε): stesso valore, variabile diversa."},{"t":"Materiale isotropo","f":"Φ* = (1+ν)/(2E)·σ:σ − ν/(2E)·(tr σ)²"},{"t":"Stazionarietà","f":"δΠ* = 0   ⟺   ε = 𝕊:σ compatibile","n":"Le equazioni di Eulero-Lagrange sono le equazioni di compatibilità (in tensioni: Beltrami-Michell)."},{"t":"Caso discreto: Menabrea","f":"σ = σ₀ + Σ Xⱼ·σⱼ   →   ∂Π*/∂Xⱼ = 0","n":"σ₀ equilibra i carichi, le σⱼ sono autoequilibrate: le X sono le incognite iperstatiche."},{"t":"Limiti energetici","f":"−Π*(σ̂) ≤ Π(u) = −Π*(σ) ≤ Π(û)","n":"Un campo di tensioni ammissibile e un campo di spostamenti ammissibile «stringono» il valore vero da sotto e da sopra."}],"ap":[{"h":"Il confronto tra i due principi","t":"| | Energia potenziale totale | Energia complementare\n| Incognita | spostamenti u | tensioni σ\n| Si impone a priori | congruenza e vincoli | equilibrio e carichi al contorno\n| Esce dal minimo | equilibrio | congruenza\n| Metodo che ne deriva | spostamenti (Ritz, FEM) | forze (Menabrea, Müller-Breslau)\n| Soluzione approssimata | troppo rigida | troppo deformabile"},{"h":"Perché è un minimo","t":"Se σ è la soluzione vera e σ + τ un altro campo staticamente ammissibile, la differenza τ è autoequilibrata (div τ = 0 e τn = 0 dove le trazioni sono assegnate). Allora:\nΠ*(σ+τ) − Π*(σ) = δΠ*(σ; τ) + ∫ Φ*(τ) dV ≥ 0\nIl primo termine è nullo perché la soluzione vera è congruente; il secondo è positivo."},{"h":"Applicazioni","t":"● Menabrea: le incognite iperstatiche parametrizzano i campi equilibrati di una struttura a telaio.\n● Torsione: scegliendo una funzione di Prandtl approssimata e minimizzando Π* si ottiene una stima per difetto della rigidezza torsionale (con funzioni di ingobbamento approssimate si ottiene invece una stima per eccesso).\n● Problemi piani: una funzione di Airy con coefficienti liberi genera tensioni già equilibrate; la congruenza si impone minimizzando Π*."},{"h":"All'orale: attenzione","t":"● «Staticamente ammissibile» non vuol dire solo equilibrato all'interno: anche le trazioni sul contorno caricato devono essere quelle assegnate.\n● Con cedimenti imposti il termine ∫(σn)·ū dS non è nullo: è quello che in Menabrea porta a ∂U/∂X = η."}],"ln":[{"to":"Teorema di Menabrea","w":"Ne è il caso discreto per le strutture iperstatiche."},{"to":"Principio di minimo dell'energia potenziale totale","w":"Il principio duale: i ruoli di equilibrio e congruenza si scambiano."},{"to":"Equazioni di Beltrami-Michell","w":"Sono le equazioni di Eulero-Lagrange di Π* per il materiale isotropo."},{"to":"Equazioni di compatibilità","w":"La congruenza è ciò che il minimo «fa uscire da solo»."},{"to":"Funzione di Airy","w":"Genera campi di tensione già equilibrati, cioè i candidati del principio."},{"to":"Teorema di Castigliano","w":"Con materiale non lineare entra U*: è il teorema di Crotti-Engesser."},{"x":"Torsione (funzione di Prandtl)","w":"Stima per difetto della rigidezza torsionale con funzioni di tensione approssimate."}]},"Teorema di unicità di Kirchhoff":{"fx":[{"t":"Problema per la differenza di due soluzioni","f":"div σ* = 0 in V,    σ*n = 0 su S_p,    u* = 0 su S_u","k":1,"n":"σ* = σ₁ − σ₂, u* = u₁ − u₂: la differenza ha carichi e spostamenti imposti nulli."},{"t":"Passo chiave (Clapeyron applicato alla differenza)","f":"∫ 2Φ(ε*) dV = ∫ σ*:ε* dV = ∫ (σ*n)·u* dS = 0","k":1,"n":"In ogni punto del contorno è nulla o la trazione o lo spostamento."},{"t":"Conclusione","f":"Φ definita positiva  ⟹  ε* = 0  ⟹  σ* = 0,   u* = moto rigido","k":1,"n":"Moto rigido: u* = c + ω × x, che i vincoli possono eliminare."},{"t":"Φ definita positiva (materiale isotropo)","f":"G > 0  e  K > 0   ⟺   E > 0  e  −1 \u003c ν \u003c ½","n":"K = E/[3(1−2ν)] modulo di compressibilità."},{"t":"Condizioni al contorno ben poste","f":"S = S_u ∪ S_p,     S_u ∩ S_p = ∅","n":"In ogni punto e per ogni direzione si assegna o lo spostamento o la trazione: mai entrambi, mai nessuno dei due."},{"t":"Corpo libero (S_u vuoto): carichi equilibrati","f":"∫ b dV + ∫ p dS = 0,     ∫ x × b dV + ∫ x × p dS = 0","n":"Condizione necessaria perché la soluzione esista; gli spostamenti restano definiti a meno di un moto rigido."},{"t":"Sovrapposizione degli effetti","f":"u(F₁ + F₂) = u(F₁) + u(F₂)","n":"La somma delle due soluzioni soddisfa tutte le equazioni con il carico somma: per l'unicità è LA soluzione."}],"ap":[{"h":"La dimostrazione, a parole","t":"Supponi che esistano due soluzioni diverse per gli stessi carichi e vincoli. La loro differenza risolve il problema «a carichi nulli»: nessuna forza di volume, nessuna trazione, nessuno spostamento imposto.\nPer Clapeyron l'energia di deformazione della differenza è metà del lavoro dei suoi carichi, cioè zero. Ma con Φ definita positiva l'energia è nulla solo se le deformazioni sono nulle ovunque. Quindi le due soluzioni hanno le stesse deformazioni e le stesse tensioni, e spostamenti che differiscono al più per un moto rigido."},{"h":"Unicità, non esistenza","t":"Il teorema dice che le soluzioni, se esistono, sono una sola. Che esista almeno una soluzione è un risultato diverso, di analisi matematica: nei problemi d'esame si dà per scontato."},{"h":"Quando l'unicità si perde","t":"● Grandi spostamenti: un'asta di Eulero compressa oltre il carico critico ha più configurazioni di equilibrio (rettilinea e inflessa). È la biforcazione, ed è fuori dalle ipotesi del teorema.\n● Materiale con Φ non definita positiva (per esempio ν > ½ in un modello isotropo): non fisico.\n● Vincoli unilaterali o con attrito: il problema diventa non lineare."},{"h":"Le conseguenze pratiche","t":"● Sovrapposizione degli effetti: la somma delle soluzioni è la soluzione della somma dei carichi.\n● Metodo semi-inverso: se una soluzione «indovinata» soddisfa tutte le equazioni, è quella vera.\n● Simmetrie: in un problema simmetrico anche la soluzione è simmetrica, altrimenti la sua immagine speculare sarebbe una seconda soluzione."}],"ln":[{"to":"Metodo semi-inverso","w":"È il teorema di unicità che rende esatta una soluzione indovinata."},{"to":"Teorema di Clapeyron","w":"La dimostrazione applica Clapeyron alla differenza di due soluzioni."},{"to":"Materiale iperelastico","w":"Serve l'esistenza di Φ e la sua definitezza positiva."},{"to":"Problema di De Saint-Venant","w":"La soluzione semi-inversa di Saint-Venant è esatta proprio per l'unicità."},{"to":"Teorema di Lévy","w":"Le tensioni non dipendono da E e ν perché il problema in tensioni non le contiene e la soluzione è unica."},{"to":"Principio di minimo dell'energia potenziale totale","w":"Un funzionale strettamente convesso ha un solo minimo: altra via per l'unicità."},{"x":"Stabilità dell'equilibrio","w":"Fuori dai piccoli spostamenti l'unicità cade: biforcazione dell'asta di Eulero."}]},"Principio di De Saint-Venant":{"fx":[{"t":"Equivalenza statica di due distribuzioni di carico","f":"∫ p⁽¹⁾ dA = ∫ p⁽²⁾ dA        ∫ x × p⁽¹⁾ dA = ∫ x × p⁽²⁾ dA","k":1,"n":"Stessa risultante e stesso momento risultante rispetto allo stesso polo."},{"t":"Differenza autoequilibrata","f":"Δp = p⁽¹⁾ − p⁽²⁾:    ∫ Δp dA = 0,    ∫ x × Δp dA = 0","k":1,"n":"Il principio dice che l'effetto di Δp si smorza allontanandosi dalla zona di applicazione."},{"t":"Distanza di estinzione (ordine di grandezza)","f":"z ≈ d","n":"d = dimensione massima della sezione o della zona caricata."},{"t":"Nastro piano di larghezza b","f":"|σ| ∝ e^(−4,2·z/b)","n":"Decadimento di un carico autoequilibrato simmetrico (soluzione di Papkovich-Fadle): a distanza b resta circa l'1,5%."},{"t":"Foro circolare in lastra tesa (Kirsch)","f":"σθ(r, 90°) = σ/2 · ( 2 + a²/r² + 3a⁴/r⁴ )","n":"Al bordo del foro vale 3σ; già a r = 3a si scende a circa 1,07σ."},{"t":"Eccezione: profili sottili aperti","f":"ℓ = √( E·Iω / (G·Jt) )","n":"Lunghezza di smorzamento dell'ingobbamento impedito (torsione non uniforme): può essere molto più grande dell'altezza della sezione."}],"ap":[{"h":"Principio, non teorema","t":"De Saint-Venant lo enunciò (1855) come osservazione fisica, per giustificare la sua soluzione della trave. Una formulazione rigorosa è arrivata molto più tardi: Toupin (1965) ha dimostrato che l'energia prodotta da un carico autoequilibrato decade esponenzialmente con la distanza."},{"h":"Dove si usa","t":"● Problema di De Saint-Venant: la soluzione vale «lontano dalle basi», dove conta solo la risultante dei carichi.\n● Formule della trave (Navier, Jourawski): valgono ovunque tranne vicino a vincoli, carichi concentrati e variazioni brusche di sezione.\n● Cemento armato: le regioni D (di diffusione, vicino a carichi e appoggi) si estendono per circa un'altezza h; fuori ci sono le regioni B, dove valgono le ipotesi di Bernoulli.\n● Funzione di Airy e metodo semi-inverso: sulle estremità corte le condizioni al contorno si impongono solo in termini di risultanti.\n● Piastre: sostituire il momento torcente con il taglio efficace di Kirchhoff modifica le tensioni solo in una fascia larga circa h vicino al bordo."},{"h":"Quando funziona male","t":"● Profili sottili aperti (C, I, Z): l'ingobbamento impedito da un incastro si smorza lentamente, lungo una distanza ℓ che può essere molte volte l'altezza. Lì la teoria di Saint-Venant non basta e serve la torsione non uniforme (Vlasov).\n● Carichi non autoequilibrati: se cambiano risultante o momento, l'effetto non si smorza affatto."},{"h":"All'orale: attenzione","t":"● «Staticamente equivalente» richiede stessa risultante E stesso momento risultante: due carichi con la stessa risultante ma momenti diversi non sono equivalenti.\n● Il principio non dice che vicino al carico le tensioni siano piccole: dice che lontano non si vede la differenza tra due distribuzioni equivalenti."}],"ln":[{"to":"Problema di De Saint-Venant","w":"Il principio giustifica l'uso della soluzione lontano dalle basi."},{"to":"Metodo semi-inverso","w":"Permette di imporre le condizioni sulle estremità solo come risultanti."},{"to":"Funzione di Airy","w":"Nella trave-parete risolta con Airy le estremità sono soddisfatte «alla Saint-Venant»."},{"to":"Taglio efficace di Kirchhoff","w":"La sostituzione del momento torcente con forze verticali equivalenti è giustificata da Saint-Venant."},{"to":"Stato piano di tensione","w":"Lastre forate e travi-parete: concentrazioni di tensione che si smorzano entro qualche diametro."},{"x":"Torsione non uniforme (Vlasov)","w":"Il caso in cui l'effetto delle estremità si propaga lontano."},{"x":"Regioni D e B nel cemento armato","w":"Applicazione progettuale diretta del principio (modelli a puntoni e tiranti)."}]},"Teorema di Lévy":{"fx":[{"t":"Equilibrio (senza forze di volume)","f":"∂σx/∂x + ∂τxy/∂y = 0\n∂τxy/∂x + ∂σy/∂y = 0","k":1},{"t":"Compatibilità scritta in tensioni","f":"∇²(σx + σy) = 0","k":1,"n":"Vale sia in tensione piana sia in deformazione piana: E e ν si semplificano."},{"t":"Conclusione","f":"σ = σ(forma, carichi)        ε, u = f(forma, carichi, E, ν)","k":1,"n":"Le tensioni non contengono le costanti elastiche; deformazioni e spostamenti sì."},{"t":"Con la funzione di Airy","f":"∇⁴φ = 0","n":"Nessuna costante elastica nell'equazione né nelle condizioni al contorno sulle trazioni."},{"t":"Forze di volume conservative (b = −∇V), tensione piana","f":"∇⁴φ = −(1−ν)·∇²V","n":"Se ∇²V ≠ 0 entra ν. Il peso proprio (V lineare) ha ∇²V = 0, quindi il teorema resta valido."},{"t":"Esempio in cui non vale: disco rotante","f":"σ_max = (3+ν)/8 · ρω²R²","n":"La forza centrifuga non è costante (∇²V ≠ 0): le tensioni dipendono da ν."},{"t":"Domini con fori: condizione di Michell","f":"∮ p ds = 0   su ogni foro","n":"Se la risultante delle forze su ciascun contorno interno è nulla, l'indipendenza dalle costanti elastiche vale anche con i fori."},{"t":"Fotoelasticità: legge ottica delle tensioni","f":"σ₁ − σ₂ = N·f_σ / t","n":"N = ordine di frangia, f_σ = costante ottica del materiale, t = spessore del modello."}],"ap":[{"h":"Perché le costanti elastiche spariscono","t":"Nel problema piano le incognite sono tre tensioni: due equazioni di equilibrio più una di compatibilità. La compatibilità nasce in deformazioni e contiene E e ν; ma sostituendo il legame di Hooke e usando l'equilibrio si riduce a ∇²(σx + σy) = 0, dove E e ν non compaiono più.\nAnche le condizioni al contorno, se sono solo trazioni, non contengono il materiale. Il problema per le tensioni è quindi identico per ogni materiale e, per il teorema di unicità, ha la stessa soluzione."},{"h":"Le ipotesi una per una","t":"● Problema piano (tensione o deformazione piana).\n● Dominio semplicemente connesso, oppure con fori a risultante nulla (Michell).\n● Forze di volume nulle o costanti (più in generale: a potenziale armonico).\n● Solo carichi assegnati al contorno: spostamenti imposti si tradurrebbero in tensioni attraverso E.\n● Materiale elastico lineare, omogeneo e isotropo."},{"h":"Perché servono domini senza fori","t":"Con i fori le equazioni di compatibilità sono necessarie ma non sufficienti: bisogna anche verificare che, girando attorno a ogni foro, spostamenti e rotazioni tornino al valore di partenza. Queste condizioni aggiuntive contengono E e ν, a meno che la risultante dei carichi su ogni foro sia nulla."},{"h":"Conseguenze","t":"● Fotoelasticità: modelli in resina trasparente, osservati in luce polarizzata, mostrano frange proporzionali a σ₁ − σ₂. Le tensioni misurate valgono anche per il pezzo vero in acciaio.\n● Tensione piana e deformazione piana hanno le stesse σx, σy, τxy (in deformazione piana in più c'è σz = ν(σx + σy)).\n● Attenzione all'omonimia: il «metodo di Lévy» per le piastre rettangolari (soluzione in serie semplice) è un'altra cosa."}],"ln":[{"to":"Funzione di Airy","w":"L'equazione ∇⁴φ = 0 non contiene E e ν: è Lévy in una riga."},{"to":"Equazioni di compatibilità","w":"È la compatibilità scritta in tensioni che perde le costanti elastiche."},{"to":"Equazioni di Beltrami-Michell","w":"∇²(σx + σy) = 0 è la versione piana di Beltrami-Michell."},{"to":"Stato piano di tensione","w":"Uno dei due problemi piani a cui si applica."},{"to":"Stato piano di deformazione","w":"Stesse tensioni nel piano della tensione piana, più σz."},{"to":"Teorema di unicità di Kirchhoff","w":"Stesso problema in tensioni ⟹ stessa soluzione."},{"x":"Fotoelasticità","w":"La tecnica sperimentale che il teorema rende possibile."}]},"Equazioni di compatibilità":{"fx":[{"t":"Caso piano (una sola equazione)","f":"∂²εx/∂y² + ∂²εy/∂x² = ∂²γxy/∂x∂y","k":1},{"t":"Caso tridimensionale (Saint-Venant): prima terna","f":"∂²εx/∂y² + ∂²εy/∂x² = ∂²γxy/∂x∂y      (e permutazioni cicliche x → y → z)","k":1},{"t":"Seconda terna","f":"2·∂²εx/∂y∂z = ∂/∂x ( −∂γyz/∂x + ∂γzx/∂y + ∂γxy/∂z )      (e permutazioni cicliche)","k":1},{"t":"Congruenza (da cui si ricavano)","f":"εx = ∂u/∂x,    εy = ∂v/∂y,    γxy = ∂u/∂y + ∂v/∂x"},{"t":"Forma compatta","f":"∇ × ε × ∇ = 0      (inc ε = 0)","n":"Sei equazioni, legate però tra loro da tre identità differenziali."},{"t":"Deformazioni termiche libere in una lastra","f":"εx = εy = α·T,   γxy = 0   →   compatibili solo se ∇²T = 0","n":"Un campo di temperatura non armonico genera tensioni anche in una lastra libera."},{"t":"Rotazione infinitesima (piano)","f":"ω = ½ ( ∂v/∂x − ∂u/∂y )","n":"Nei domini con fori anche ω deve tornare al valore di partenza girando attorno al foro."}],"ap":[{"h":"Come si ricava (caso piano)","t":"Deriva εx due volte rispetto a y ed εy due volte rispetto a x:\n∂²εx/∂y² + ∂²εy/∂x² = ∂³u/∂x∂y² + ∂³v/∂y∂x² = ∂²/∂x∂y ( ∂u/∂y + ∂v/∂x )\nL'ultima parentesi è proprio γxy. Una deformazione che non soddisfa questa uguaglianza non può venire da nessuno spostamento."},{"h":"L'immagine fisica","t":"Dividi il corpo in tanti cubetti e deforma ciascuno a piacere: in generale non si riaccostano più, si formano vuoti o sovrapposizioni. Le equazioni di compatibilità sono le condizioni perché i cubetti deformati si incastrino ancora come un puzzle.\nEsempio di campo impossibile: εx = k·y² con εy e γxy nulli. Il primo membro vale 2k, il secondo zero."},{"h":"Quando servono e quando no","t":"● Metodo degli spostamenti (Navier, FEM): parti da u e ricavi ε, quindi la compatibilità è automatica.\n● Metodo delle tensioni (Beltrami-Michell, Airy, semi-inverso): parti da σ, quindi devi imporla esplicitamente.\n● Strutture a telaio: è l'analogo delle equazioni di congruenza del metodo delle forze."},{"h":"Tensioni termiche","t":"Una lastra sottile libera, riscaldata con una temperatura T(x,y), vorrebbe deformarsi con εx = εy = αT. Se ∇²T ≠ 0 questa deformazione non è compatibile: nascono tensioni autoequilibrate anche senza vincoli e senza carichi. Se T è lineare (o armonica, in un dominio senza fori) la lastra si deforma liberamente, senza tensioni."},{"h":"Domini con fori","t":"Nei domini molteplicemente connessi le equazioni sono necessarie ma non sufficienti: servono anche le condizioni di Cesàro (spostamenti e rotazioni a un solo valore attorno a ogni foro). Esempio: un anello tagliato, deformato e risaldato (distorsione di Volterra) ha tensioni pur rispettando localmente la compatibilità."}],"ln":[{"to":"Equazioni di Beltrami-Michell","w":"Sono le stesse equazioni, scritte in tensioni."},{"to":"Funzione di Airy","w":"Con Airy la compatibilità diventa ∇⁴φ = 0."},{"to":"Equazione di Navier","w":"Nel metodo degli spostamenti la compatibilità è soddisfatta in automatico."},{"to":"Teorema di Lévy","w":"Spiega perché il teorema richiede domini senza fori."},{"to":"Principio di minimo dell'energia complementare","w":"La compatibilità esce come condizione di minimo."},{"to":"Metodo semi-inverso","w":"La compatibilità è una delle verifiche obbligatorie della soluzione ipotizzata."},{"x":"Tensioni termiche","w":"Un campo di temperatura non compatibile genera tensioni anche nei corpi liberi."}]},"Equazioni di Beltrami-Michell":{"fx":[{"t":"Senza forze di volume","f":"(1+ν)·∇²σij + ∂²I₁/∂xi∂xj = 0        I₁ = σxx + σyy + σzz","k":1,"n":"Sei equazioni, una per ogni componente di tensione."},{"t":"Con forze di volume","f":"(1+ν)·∇²σij + I₁,ij = −ν(1+ν)/(1−ν)·δij·div b − (1+ν)·(bi,j + bj,i)","k":1},{"t":"Legame di Hooke inverso","f":"εij = [ (1+ν)·σij − ν·δij·I₁ ] / E"},{"t":"Il primo invariante è armonico","f":"∇²I₁ = 0","n":"Si ottiene sommando le tre equazioni con i = j."},{"t":"Le tensioni sono biarmoniche","f":"∇⁴σij = 0","n":"Applicando ∇² alle equazioni e usando ∇²I₁ = 0."},{"t":"Caso piano","f":"∇²(σx + σy) = 0"},{"t":"Torsione di Saint-Venant (funzione di Prandtl)","f":"τzx = ∂Ψ/∂y,    τzy = −∂Ψ/∂x    →    ∇²Ψ = −2Gθ","n":"Beltrami-Michell impone ∇²Ψ = costante; la costante è legata all'angolo unitario di torsione θ."}],"ap":[{"h":"Come si ottengono","t":"● Parti dalle sei equazioni di compatibilità in deformazioni.\n● Sostituisci le deformazioni con il legame di Hooke inverso.\n● Semplifica usando le equazioni di equilibrio (div σ + b = 0).\nSi arriva a sei equazioni nelle sole tensioni. Insieme alle tre di equilibrio e alle condizioni al contorno sulle trazioni definiscono il problema elastico nel «metodo delle tensioni»."},{"h":"Il collaudo di una soluzione in tensioni","t":"Un campo di tensioni che soddisfa equilibrio e condizioni al contorno è la soluzione vera solo se soddisfa anche Beltrami-Michell (in un dominio semplicemente connesso). È la verifica finale del metodo semi-inverso."},{"h":"Un risultato utile: i campi lineari","t":"Ogni campo di tensioni lineare nelle coordinate ha derivate seconde nulle e quindi soddisfa Beltrami-Michell (senza forze di volume). Per questo:\n● la flessione di Navier, σz = M·y/I, è una soluzione esatta del problema di Saint-Venant;\n● lo sforzo normale centrato e la pressione idrostatica sono esatti."},{"h":"Navier o Beltrami-Michell?","t":"● Se al contorno sono assegnati spostamenti, conviene Navier (incognite u, 3 equazioni).\n● Se sono assegnate trazioni, conviene il metodo delle tensioni (incognite σ).\n● Nel piano il metodo delle tensioni diventa elegantissimo con la funzione di Airy: una sola incognita e una sola equazione."}],"ln":[{"to":"Equazioni di compatibilità","w":"Beltrami-Michell è la compatibilità tradotta in tensioni."},{"to":"Metodo semi-inverso","w":"È la verifica che rende esatta una soluzione ipotizzata in tensioni."},{"to":"Problema di De Saint-Venant","w":"Da Beltrami-Michell escono σz lineare e la condizione ∇²Ψ = costante della torsione."},{"to":"Teorema di Lévy","w":"La versione piana ∇²(σx + σy) = 0 non contiene E e ν."},{"to":"Funzione di Airy","w":"Nel piano Beltrami-Michell diventa l'equazione biarmonica ∇⁴φ = 0."},{"to":"Equazione di Navier","w":"Il metodo duale, in spostamenti."},{"to":"Principio di minimo dell'energia complementare","w":"Ne sono le equazioni di Eulero-Lagrange."}]},"Funzione di Airy":{"fx":[{"t":"Tensioni dalla funzione di Airy","f":"σx = ∂²φ/∂y²,      σy = ∂²φ/∂x²,      τxy = −∂²φ/∂x∂y","k":1,"n":"Senza forze di volume l'equilibrio è soddisfatto identicamente."},{"t":"Compatibilità: equazione biarmonica","f":"∇⁴φ = ∂⁴φ/∂x⁴ + 2·∂⁴φ/∂x²∂y² + ∂⁴φ/∂y⁴ = 0","k":1},{"t":"Coordinate polari","f":"σr = (1/r)·∂φ/∂r + (1/r²)·∂²φ/∂θ²\nσθ = ∂²φ/∂r²\nτrθ = −∂/∂r [ (1/r)·∂φ/∂θ ]"},{"t":"Problemi assialsimmetrici","f":"φ = A·ln r + C·r²   →   σr = A/r² + 2C,    σθ = −A/r² + 2C","n":"La soluzione generale avrebbe anche B·r²·ln r, ma in un anello darebbe spostamenti a più valori: B = 0."},{"t":"Tubo spesso di Lamé (pressione interna pᵢ)","f":"σr = pᵢa²/(b²−a²) · (1 − b²/r²)\nσθ = pᵢa²/(b²−a²) · (1 + b²/r²)","n":"Raggio interno a, esterno b. σθ è massima al bordo interno."},{"t":"Foro circolare in lastra tesa (Kirsch)","f":"σθ(a, θ) = σ·(1 − 2·cos 2θ)","n":"θ misurato dalla direzione del carico: 3σ ai lati del foro, −σ in direzione del carico. Fattore di concentrazione 3."},{"t":"Polinomi biarmonici","f":"grado ≤ 3: sempre biarmonici\ngrado 4: a₄x⁴ + b₄x³y + c₄x²y² + d₄xy³ + e₄y⁴  con  3a₄ + c₄ + 3e₄ = 0","n":"φ = c₂y² dà trazione uniforme σx = 2c₂; φ = d₃y³ dà la flessione pura σx = 6d₃y."},{"t":"Con forze di volume conservative (b = −∇V)","f":"σx = φ,yy + V,    σy = φ,xx + V    →    ∇⁴φ = −(1−ν)·∇²V","n":"Tensione piana; in deformazione piana il coefficiente è (1−2ν)/(1−ν)."}],"ap":[{"h":"Perché l'equilibrio è automatico","t":"Sostituendo le definizioni nella prima equazione di equilibrio:\n∂σx/∂x + ∂τxy/∂y = ∂³φ/∂y²∂x − ∂³φ/∂x∂y² = 0\nLe derivate miste si cancellano: qualunque φ regolare genera tensioni equilibrate. Resta da imporre la compatibilità, che diventa:\n∇²(σx + σy) = ∇²(∇²φ) = ∇⁴φ = 0"},{"h":"Il procedimento tipico (semi-inverso)","t":"● Scegli una forma per φ (polinomio, serie di Fourier, funzione in coordinate polari) guidato dalla forma del dominio e dei carichi.\n● Imponi ∇⁴φ = 0: ottieni relazioni tra i coefficienti.\n● Imponi le condizioni al contorno: in modo esatto sui lati lunghi, in termini di risultanti sulle estremità corte (Saint-Venant).\n● Ricava le tensioni, poi deformazioni e spostamenti (che dipendono da E e ν)."},{"h":"Cosa insegna sulla trave","t":"● Mensola con forza all'estremo: un polinomio di 4° grado restituisce esattamente Navier (σx lineare) e Jourawski (τ parabolica).\n● Trave appoggiata con carico uniforme (polinomio di 5° grado): a σx di Navier si aggiunge un termine correttivo dell'ordine di (h/L)² rispetto a quello principale, e compare una σy dovuta al carico. Per le travi snelle è trascurabile, per le travi-parete no."},{"h":"Domini con fori","t":"Nei domini con fori φ deve dare anche spostamenti a un solo valore. È per questo che nel tubo di Lamé il termine r²·ln r va scartato: produrrebbe uno spostamento circonferenziale che non si richiude dopo un giro."}],"ln":[{"to":"Teorema di Lévy","w":"∇⁴φ = 0 non contiene E e ν: tensioni indipendenti dal materiale."},{"to":"Metodo semi-inverso","w":"Scegliere la forma di φ e poi verificarla è un metodo semi-inverso."},{"to":"Equazioni di compatibilità","w":"La biarmonica è la compatibilità piana scritta con φ."},{"to":"Stato piano di tensione","w":"Airy vale identica in tensione piana e in deformazione piana."},{"to":"Principio di De Saint-Venant","w":"Sulle estremità corte si impongono solo le risultanti."},{"to":"Equazione di Germain-Lagrange","w":"Stesso operatore biarmonico: ∇⁴φ = 0 per la lastra, B∇⁴w = p per la piastra."},{"to":"Principio di minimo dell'energia complementare","w":"φ genera tensioni ammissibili: con coefficienti liberi si può minimizzare Π*."},{"x":"Lastre forate e concentrazione delle tensioni","w":"Kirsch: fattore 3 al bordo di un foro circolare."},{"x":"Tubi spessi (Lamé)","w":"Soluzione assialsimmetrica con φ = A·ln r + C·r²."}]},"Equazione di Navier":{"fx":[{"t":"Equazione di Navier","f":"(λ + μ)·∇(div u) + μ·∇²u + b = 0","k":1,"n":"Tre equazioni scalari nelle tre componenti di spostamento."},{"t":"Forma con G e ν","f":"G·∇²u + G/(1−2ν) · ∇(div u) + b = 0","k":1,"n":"Perché λ + μ = G/(1−2ν)."},{"t":"Costanti di Lamé","f":"λ = ν·E / [ (1+ν)(1−2ν) ]        μ = G = E / [ 2(1+ν) ]","k":1},{"t":"Le tre equazioni da cui nasce","f":"ε = ½(∇u + ∇uᵀ)      σ = λ·(tr ε)·I + 2μ·ε      div σ + b = 0","n":"Congruenza, legame di Hooke, equilibrio."},{"t":"Componente x esplicita","f":"μ·∇²u + (λ+μ)·∂/∂x ( ∂u/∂x + ∂v/∂y + ∂w/∂z ) + bx = 0"},{"t":"Senza forze di volume","f":"∇²(div u) = 0        ∇⁴u = 0","n":"La dilatazione di volume è armonica, gli spostamenti biarmonici."},{"t":"Dinamica: onde elastiche","f":"(λ+μ)·∇(div u) + μ·∇²u + b = ρ·ü\nc_P = √[ (λ+2μ)/ρ ]        c_S = √( μ/ρ )","n":"Onde di compressione (P) e di taglio (S), più lente."},{"t":"Problemi assialsimmetrici piani","f":"u_r = A·r + B/r","n":"Soluzione di Navier per tubi e dischi (Lamé): le costanti si trovano dalle pressioni al contorno."},{"t":"Analoghi monodimensionali","f":"EA·u'' + p = 0        EI·v'''' = q","n":"La barra e la trave sono «equazioni di Navier» in una dimensione."}],"ap":[{"h":"Come si ottiene","t":"● Congruenza: dalle tre componenti di u ricavi le sei deformazioni.\n● Legame di Hooke: dalle deformazioni ricavi le sei tensioni.\n● Equilibrio: sostituisci le tensioni nelle tre equazioni di equilibrio.\nLe 15 equazioni del problema elastico (3 di equilibrio, 6 di congruenza, 6 costitutive) si riducono a 3 equazioni in 3 incognite."},{"h":"Spostamenti o tensioni?","t":"| | Navier (spostamenti) | Beltrami-Michell (tensioni)\n| Incognite | u: 3 componenti | σ: 6 componenti\n| Congruenza | automatica | da imporre\n| Equilibrio | è l'equazione stessa | imposto a parte\n| Contorno comodo | spostamenti assegnati | trazioni assegnate"},{"h":"Il legame con il FEM","t":"Il FEM in spostamenti risolve Navier in forma debole: moltiplicando per uno spostamento virtuale e integrando si ottiene il PLV, che discretizzato dà K·u = F. È la stessa equazione che esce dal minimo dell'energia potenziale."},{"h":"Il caso ν → 0,5","t":"Per un materiale quasi incomprimibile 1/(1−2ν) tende all'infinito: il termine in div u domina e impone div u ≈ 0. Negli elementi finiti in soli spostamenti questo produce il «locking volumetrico» (struttura numericamente troppo rigida): servono formulazioni miste in spostamenti e pressione."}],"ln":[{"to":"Equazioni di Beltrami-Michell","w":"Il metodo duale: incognite le tensioni."},{"to":"Principio di minimo dell'energia potenziale totale","w":"Navier è l'equazione di Eulero-Lagrange di Π."},{"to":"Principio dei Lavori Virtuali (PLV)","w":"Il PLV è la forma debole di Navier."},{"to":"Equazioni di compatibilità","w":"Partendo da u la compatibilità è automatica."},{"to":"Materiale iperelastico","w":"Il legame σ = λ(tr ε)I + 2με viene dal potenziale Φ isotropo."},{"to":"Equazione di Germain-Lagrange","w":"Anche la piastra è risolta «in spostamenti», con la sola incognita w."},{"x":"Metodo degli elementi finiti","w":"Risolve Navier in forma debole."},{"x":"Dinamica e onde elastiche","w":"Navier con il termine d'inerzia ρü."}]},"Materiale iperelastico":{"fx":[{"t":"Definizione","f":"σij = ∂Φ/∂εij","k":1,"n":"Φ(ε) = densità di energia di deformazione per unità di volume."},{"t":"Caso lineare","f":"Φ = ½ ε:ℂ:ε = ½ Cijkl·εij·εkl        σ = ℂ:ε","k":1},{"t":"Simmetria maggiore","f":"Cijkl = ∂²Φ/∂εij∂εkl = Cklij","k":1,"n":"Le derivate seconde miste commutano (teorema di Schwarz)."},{"t":"Conteggio delle costanti indipendenti","f":"81  →  36 (simmetrie minori)  →  21 (simmetria maggiore)","n":"Simmetrie minori: Cijkl = Cjikl = Cijlk, dovute alla simmetria di σ e di ε."},{"t":"Simmetrie del materiale","f":"anisotropo 21 · monoclino 13 · ortotropo 9 · trasversalmente isotropo 5 · isotropo 2"},{"t":"Lavoro su un ciclo chiuso","f":"∮ σ:dε = 0","n":"Nessuna energia creata né dissipata: il lavoro di deformazione dipende solo dallo stato iniziale e da quello finale."},{"t":"Energia complementare (trasformata di Legendre)","f":"Φ*(σ) = σ:ε − Φ(ε)        εij = ∂Φ*/∂σij"},{"t":"Isotropo: potenziale e legame","f":"Φ = ½λ(tr ε)² + μ·ε:ε   →   σ = λ(tr ε)·I + 2μ·ε"},{"t":"Conversioni tra costanti","f":"E = μ(3λ+2μ)/(λ+μ)      ν = λ/[2(λ+μ)]      K = λ + 2μ/3"}],"ap":[{"h":"Elastico non vuol dire iperelastico","t":"● Elastico (alla Cauchy): la tensione dipende solo dalla deformazione attuale, non dalla storia.\n● Iperelastico (alla Green): in più esiste un potenziale Φ da cui la tensione deriva.\nUn materiale elastico ma non iperelastico avrebbe Cijkl ≠ Cklij (36 costanti) e, percorrendo un ciclo chiuso di deformazioni, potrebbe restituire più lavoro di quello ricevuto: una specie di moto perpetuo. Per questo in termodinamica si assume l'iperelasticità."},{"h":"È il fondamento dei teoremi energetici","t":"● Clapeyron: serve un'energia di deformazione ben definita.\n● Betti e Maxwell: la reciprocità deriva dalla simmetria Cijkl = Cklij.\n● Castigliano e i principi di minimo: si deriva o si minimizza un potenziale.\n● Kirchhoff: l'unicità richiede Φ definita positiva."},{"h":"Significato termodinamico","t":"Φ coincide con l'energia libera (trasformazioni isoterme) o con l'energia interna (trasformazioni adiabatiche). Per questo le costanti elastiche isoterme e adiabatiche sono leggermente diverse."},{"h":"Oltre il lineare","t":"Gomme ed elastomeri si descrivono con potenziali non quadratici (neo-Hooke, Mooney-Rivlin) in grandi deformazioni. Il concetto è lo stesso: le tensioni sono derivate di un'energia."}],"ln":[{"to":"Teorema di Clapeyron","w":"Presuppone l'esistenza di Φ."},{"to":"Teorema di Betti","w":"La reciprocità è la conseguenza globale di Cijkl = Cklij."},{"to":"Teorema di Maxwell","w":"Simmetria delle matrici di flessibilità e di rigidezza."},{"to":"Teorema di Castigliano","w":"Il primo teorema ∂U/∂δ = F è σ = ∂Φ/∂ε per una struttura discreta."},{"to":"Teorema di unicità di Kirchhoff","w":"Richiede Φ definita positiva."},{"to":"Principio di minimo dell'energia potenziale totale","w":"Π si può scrivere solo se esiste Φ."},{"to":"Principio di minimo dell'energia complementare","w":"Φ* è la trasformata di Legendre di Φ."}]},"Equazione di Germain-Lagrange":{"fx":[{"t":"Equazione della piastra","f":"B·∇⁴w = p        ∇⁴w = ∂⁴w/∂x⁴ + 2·∂⁴w/∂x²∂y² + ∂⁴w/∂y⁴","k":1},{"t":"Rigidezza flessionale","f":"B = E·h³ / [ 12(1−ν²) ]","k":1,"n":"Rispetto a una trave di larghezza unitaria (EI = Eh³/12) c'è in più il fattore 1/(1−ν²): circa +10% con ν = 0,3."},{"t":"Momenti flettenti e torcente","f":"Mx = −B ( w,xx + ν·w,yy )\nMy = −B ( w,yy + ν·w,xx )\nMxy = −B(1−ν)·w,xy","n":"Le convenzioni di segno cambiano da testo a testo: conta la struttura delle formule."},{"t":"Tagli","f":"Tx = −B·∂(∇²w)/∂x        Ty = −B·∂(∇²w)/∂y"},{"t":"Equilibrio alla traslazione verticale, in momenti","f":"∂²Mx/∂x² + 2·∂²Mxy/∂x∂y + ∂²My/∂y² = −p","n":"Sostituendo i momenti in funzione di w si ritrova B∇⁴w = p."},{"t":"Tensioni nello spessore","f":"σx = 12·Mx·z/h³        σx,max = 6·Mx/h²","n":"Lineari in z, come nella trave."},{"t":"Soluzione di Navier (rettangolo a × b appoggiato)","f":"w = Σₘ Σₙ Wₘₙ · sin(mπx/a) · sin(nπy/b)\nWₘₙ = pₘₙ / { Bπ⁴ [ (m/a)² + (n/b)² ]² }","n":"Per carico uniforme p₀: pₘₙ = 16p₀/(π²mn) con m, n dispari."},{"t":"Piastra quadrata appoggiata, carico uniforme (ν = 0,3)","f":"w_max ≈ 0,00406·p₀a⁴/B        M_max ≈ 0,0479·p₀a²"},{"t":"Piastra circolare, carico uniforme","f":"incastrata:  w_max = p₀R⁴/(64B)\nappoggiata:  w_max = (5+ν)/(1+ν) · p₀R⁴/(64B)"}],"ap":[{"h":"Come si arriva all'equazione","t":"● Cinematica di Kirchhoff: u = −z·w,x e v = −z·w,y.\n● Deformazioni lineari nello spessore: εx = −z·w,xx, εy = −z·w,yy, γxy = −2z·w,xy.\n● Ogni strato è in tensione piana, con il modulo E/(1−ν²).\n● Integrando nello spessore si ottengono i momenti Mx, My, Mxy in funzione delle curvature.\n● Le tre equazioni di equilibrio (due alla rotazione, una alla traslazione verticale) eliminano i tagli e danno B∇⁴w = p."},{"h":"Il significato del termine misto","t":"Il termine 2·∂⁴w/∂x²∂y² nasce dal momento torcente Mxy. Una piastra non è una griglia di travi indipendenti nelle due direzioni: le strisce sono collegate e, torcendosi, collaborano a portare il carico. Per questo una piastra è più rigida di un graticcio di travi con la stessa rigidezza flessionale ma senza rigidezza torsionale."},{"h":"Confronto con la trave","t":"Se w dipende solo da x (flessione cilindrica, piastra molto lunga) l'equazione si riduce a B·w'''' = p: è la linea elastica della trave con E sostituito da E/(1−ν²). La striscia non può contrarsi lateralmente per effetto Poisson perché glielo impediscono le strisce vicine, quindi è più rigida."},{"h":"Condizioni al contorno (bordo x = costante)","t":"| Bordo | Condizione 1 | Condizione 2\n| Incastro | w = 0 | ∂w/∂x = 0\n| Appoggio semplice | w = 0 | Mx = 0 (su bordo rettilineo: w,xx = 0)\n| Libero | Mx = 0 | Vx = Tx + ∂Mxy/∂y = 0\nEquazione di quarto ordine: due condizioni per bordo. Sul bordo libero servirebbero tre condizioni statiche (Mx, Mxy, Tx): da qui il taglio efficace di Kirchhoff."},{"h":"Curiosità e omonimie","t":"Sophie Germain propose l'equazione partecipando al concorso dell'Accademia delle Scienze di Parigi (1811–1816); Lagrange, tra i giudici, ne corresse la forma. Il «metodo di Lévy» per le piastre (serie semplice, due bordi opposti appoggiati) non va confuso con il teorema di Lévy del problema piano."}],"ln":[{"to":"Ipotesi di Kirchhoff (piastra sottile)","w":"Sono le ipotesi cinematiche da cui l'equazione discende."},{"to":"Taglio efficace di Kirchhoff","w":"Serve per scrivere le condizioni sul bordo libero."},{"to":"Stato piano di tensione","w":"Ogni strato della piastra è in tensione piana: da qui E/(1−ν²) in B."},{"to":"Funzione di Airy","w":"Stesso operatore biarmonico: la lastra (carichi nel piano) e la piastra (carichi trasversali)."},{"to":"Principio di minimo dell'energia potenziale totale","w":"L'equazione e le condizioni al contorno naturali escono dal minimo di Π."},{"to":"Metodo semi-inverso","w":"La piastra ellittica incastrata si risolve indovinando la forma di w."},{"x":"Solai a piastra in cemento armato","w":"Le tabelle di progetto dei solai derivano dalle soluzioni in serie di Navier e di Lévy."}]},"Stato piano di tensione":{"fx":[{"t":"Definizione","f":"σz = τxz = τyz = 0        σx, σy, τxy = f(x, y)","k":1},{"t":"Legame di Hooke","f":"εx = (σx − ν·σy)/E\nεy = (σy − ν·σx)/E\nγxy = τxy/G\nεz = −ν(σx + σy)/E","k":1},{"t":"Legame inverso","f":"σx = E/(1−ν²) · (εx + ν·εy)\nσy = E/(1−ν²) · (εy + ν·εx)\nτxy = G·γxy"},{"t":"Tensioni principali","f":"σ₁,₂ = (σx + σy)/2 ± √[ ((σx − σy)/2)² + τxy² ]"},{"t":"Direzione principale","f":"tan 2θ = 2τxy / (σx − σy)"},{"t":"Cerchio di Mohr","f":"centro C = (σx + σy)/2        raggio R = √[ ((σx − σy)/2)² + τxy² ]","n":"C'è anche σ₃ = 0: se σ₁ e σ₂ hanno lo stesso segno, la τ massima assoluta è max(|σ₁|, |σ₂|)/2, non R."},{"t":"Tensione ideale di von Mises nel piano","f":"σ_id = √( σx² + σy² − σx·σy + 3τxy² )"},{"t":"Passaggio alla deformazione piana","f":"E → E/(1−ν²)        ν → ν/(1−ν)","n":"Con queste sostituzioni le formule della tensione piana valgono per la deformazione piana."}],"ap":[{"h":"Perché in senso stretto non è esatto","t":"Le equazioni di compatibilità tridimensionali coinvolgono anche la deformazione εz = −ν(σx + σy)/E. Ne segue che le sue derivate seconde rispetto a x e y dovrebbero essere tutte nulle, cioè σx + σy dovrebbe essere lineare in x e y. In generale non lo è, e la soluzione esatta ha piccole correzioni che dipendono da z, dell'ordine di (h/L)².\nFilon risolve il problema lavorando con i valori medi sullo spessore (tensione piana generalizzata): per le medie le equazioni piane valgono esattamente."},{"h":"Dove si usa","t":"● Lastre e travi-parete caricate nel proprio piano.\n● Dischi sottili rotanti.\n● Anime di travi, lamiere, pannelli.\n● Ogni strato di una piastra inflessa (Kirchhoff): è il motivo del fattore 1/(1−ν²) nella rigidezza B."},{"h":"Attenzione al cerchio di Mohr","t":"In tensione piana la terza tensione principale è σ₃ = 0 ed esiste anche se non la si vede nel piano. Se σ₁ e σ₂ sono dello stesso segno, la tensione tangenziale massima agisce su giaciture inclinate fuori dal piano della lastra. Per il criterio di Tresca bisogna considerare tutti e tre i cerchi."},{"h":"Tensione piana o deformazione piana?","t":"| | Tensione piana | Deformazione piana\n| Corpo tipico | sottile in z (lastra) | lungo in z (diga, galleria)\n| Nullo fuori piano | σz, τxz, τyz | εz, γxz, γyz\n| Diverso da zero | εz = −ν(σx+σy)/E | σz = ν(σx+σy)\n| Stato di tensione | biassiale | triassiale"}],"ln":[{"to":"Stato piano di deformazione","w":"Il problema gemello: si passa dall'uno all'altro cambiando E e ν."},{"to":"Funzione di Airy","w":"Il modo classico per risolverlo."},{"to":"Teorema di Lévy","w":"Tensione piana e deformazione piana hanno le stesse tensioni nel piano."},{"to":"Ipotesi di Kirchhoff (piastra sottile)","w":"Ogni strato della piastra è in tensione piana."},{"to":"Equazioni di compatibilità","w":"Spiegano perché il modello non è esatto in senso stretto."},{"to":"Principio di De Saint-Venant","w":"Le concentrazioni di tensione nelle lastre (fori, intagli) si smorzano a breve distanza."},{"x":"Cerchio di Mohr e criteri di resistenza","w":"Tensioni principali, Tresca e von Mises nel caso piano."}]},"Stato piano di deformazione":{"fx":[{"t":"Definizione","f":"εz = γxz = γyz = 0        εx, εy, γxy = f(x, y)","k":1},{"t":"Tensione fuori piano","f":"σz = ν·(σx + σy)","k":1,"n":"Si ricava da εz = [σz − ν(σx + σy)]/E = 0."},{"t":"Legame di Hooke","f":"εx = (1+ν)/E · [ (1−ν)·σx − ν·σy ]\nεy = (1+ν)/E · [ (1−ν)·σy − ν·σx ]\nγxy = τxy/G","k":1},{"t":"Costanti «efficaci»","f":"E' = E/(1−ν²)        ν' = ν/(1−ν)        εx = (σx − ν'·σy)/E'","n":"Con E' e ν' si usano le formule della tensione piana."},{"t":"Con le costanti di Lamé","f":"σx = (λ+2μ)·εx + λ·εy\nσy = (λ+2μ)·εy + λ·εx\nσz = λ·(εx + εy)"},{"t":"Funzione di Airy","f":"∇⁴φ = 0","n":"Uguale alla tensione piana: le tensioni nel piano coincidono (teorema di Lévy)."},{"t":"Con forze di volume conservative (b = −∇V)","f":"∇⁴φ = −(1−2ν)/(1−ν) · ∇²V"},{"t":"Tubo spesso con estremi bloccati","f":"σz = ν(σr + σθ) = 2ν·pᵢa²/(b² − a²)","n":"Costante su tutta la sezione."}],"ap":[{"h":"Il significato fisico","t":"In un corpo molto lungo, caricato allo stesso modo in ogni sezione, nessuna sezione centrale può allungarsi o accorciarsi: per simmetria, o perché le basi sono bloccate. La deformazione longitudinale è impedita e il materiale «spinge» contro questo vincolo: nasce σz."},{"h":"Esattezza","t":"A differenza della tensione piana, la deformazione piana è una soluzione esatta dell'elasticità tridimensionale, purché sulle basi agisca proprio σz = ν(σx + σy) (basi bloccate). Se le basi sono libere si sovrappone una correzione assiale che annulla risultante e momento sulle basi; per il principio di De Saint-Venant l'errore resta confinato vicino alle estremità."},{"h":"Esempi","t":"● Dighe a gravità e muri di sostegno lunghi.\n● Gallerie e condotte interrate.\n● Tubi lunghi in pressione con estremi bloccati.\n● Fondazioni continue: carico lineare sul semispazio (problema di Flamant)."},{"h":"Perché la triassialità conta","t":"Con σz ≠ 0 lo stato di tensione è triassiale: la tensione tangenziale massima può ridursi a parità di σx e σy, e il materiale tende a comportarsi in modo meno duttile. In meccanica della frattura è il motivo per cui la tenacità si misura in deformazione piana, con provini spessi."}],"ln":[{"to":"Stato piano di tensione","w":"Il problema gemello: E → E/(1−ν²), ν → ν/(1−ν)."},{"to":"Funzione di Airy","w":"Stessa equazione biarmonica della tensione piana."},{"to":"Teorema di Lévy","w":"Le tensioni nel piano non dipendono dal tipo di stato piano."},{"to":"Equazione di Navier","w":"In deformazione piana Navier si riduce a due equazioni in u(x,y) e v(x,y)."},{"to":"Principio di De Saint-Venant","w":"Giustifica la correzione sulle basi libere."},{"to":"Equazioni di compatibilità","w":"Nel piano resta una sola equazione, ed è esatta."},{"x":"Meccanica della frattura","w":"La tenacità K_IC si misura in condizioni di deformazione piana."}]},"Ipotesi di Kirchhoff (piastra sottile)":{"fx":[{"t":"Cinematica","f":"u = −z·∂w/∂x        v = −z·∂w/∂y        w = w(x, y)","k":1,"n":"Il segmento normale ruota rigidamente e resta perpendicolare alla superficie media deformata."},{"t":"Deformazioni","f":"εx = −z·w,xx        εy = −z·w,yy        γxy = −2z·w,xy\nγxz = γyz = 0        εz = 0","k":1,"n":"Lineari nello spessore, nulle sul piano medio (nessuno sforzo di membrana)."},{"t":"Curvature","f":"κx = −w,xx        κy = −w,yy        κxy = −2·w,xy"},{"t":"Momenti in funzione delle curvature","f":"Mx = B(κx + ν·κy)        My = B(κy + ν·κx)        Mxy = ½B(1−ν)·κxy"},{"t":"Tensioni nel piano","f":"σx = −E·z/(1−ν²) · (w,xx + ν·w,yy) = 12·Mx·z/h³"},{"t":"Tensioni tangenziali trasversali (dall'equilibrio)","f":"τxz = (3Tx / 2h) · (1 − 4z²/h²)","n":"Parabola come in Jourawski: non vengono dal legame costitutivo (γxz = 0) ma dall'equilibrio."},{"t":"Mindlin-Reissner (piastra spessa)","f":"u = −z·θx(x, y)        γxz = ∂w/∂x − θx ≠ 0        Tx = κ·G·h·γxz,   κ = 5/6","n":"Le rotazioni θ diventano incognite indipendenti da w: è l'analogo della trave di Timoshenko."},{"t":"Campo di validità (indicativo)","f":"h/L ≲ 1/10        w ≲ h/5","n":"Oltre: piastra spessa (Mindlin) o grandi spostamenti con effetto membrana (von Kármán)."}],"ap":[{"h":"Analogia trave-piastra","t":"| | Trave | Piastra\n| Ipotesi | Eulero-Bernoulli | Kirchhoff\n| Incognita | v(x) | w(x, y)\n| Rigidezza | EI | B = Eh³/[12(1−ν²)]\n| Equazione | EI·v'''' = q | B·∇⁴w = p\n| Con deformabilità a taglio | Timoshenko | Mindlin-Reissner"},{"h":"Una contraddizione «controllata»","t":"Le ipotesi non sono del tutto coerenti tra loro:\n● γxz = γyz = 0, eppure nella piastra ci sono tagli Tx, Ty: le τ trasversali si ricavano dall'equilibrio, non dal legame (stesso paradosso della trave e di Jourawski).\n● εz = 0 nella cinematica, ma σz ≈ 0 nel legame: si usa la tensione piana e si ignora la piccola εz da Poisson.\nLe ipotesi servono a semplificare la cinematica; statica e legame vengono poi trattati in modo coerente."},{"h":"La conseguenza sul bordo","t":"Con una sola incognita w l'equazione è di quarto ordine: si possono assegnare solo 2 condizioni per bordo. Ma le grandezze statiche sul bordo sono 3 (Mn, Mns, Tn). Per conciliare i due numeri nasce il taglio efficace di Kirchhoff."},{"h":"Quando abbandonarle","t":"● Piastre spesse (h/L oltre circa 1/10): la deformazione a taglio non è più trascurabile.\n● Pannelli sandwich e compositi, con anima poco rigida a taglio.\n● Vicino a carichi concentrati, fori e bordi, dove gli effetti locali dipendono dal taglio.\n● Abbassamenti dello stesso ordine dello spessore: nascono sforzi di membrana (teoria di von Kármán)."}],"ln":[{"to":"Equazione di Germain-Lagrange","w":"Il punto d'arrivo delle ipotesi di Kirchhoff."},{"to":"Taglio efficace di Kirchhoff","w":"La conseguenza delle ipotesi sulle condizioni al bordo."},{"to":"Stato piano di tensione","w":"Il legame usato strato per strato."},{"to":"Principio di minimo dell'energia potenziale totale","w":"Con la cinematica di Kirchhoff l'energia dipende solo da w."},{"to":"Principio di De Saint-Venant","w":"Le differenze tra Kirchhoff e Mindlin restano confinate in una fascia larga circa h vicino ai bordi."},{"x":"Trave di Eulero-Bernoulli e di Timoshenko","w":"Le ipotesi della piastra sono la loro estensione a due dimensioni."}]},"Problema di De Saint-Venant":{"fx":[{"t":"Ipotesi di Saint-Venant (asse z = asse della trave)","f":"σx = σy = τxy = 0","k":1,"n":"Le fibre longitudinali non si scambiano tensioni nel piano della sezione: incognite solo σz, τzx, τzy."},{"t":"Equilibrio che ne risulta","f":"∂τzx/∂z = 0,      ∂τzy/∂z = 0,      ∂τzx/∂x + ∂τzy/∂y + ∂σz/∂z = 0","k":1},{"t":"Dalla compatibilità (Beltrami-Michell)","f":"σz = (a₀ + a₁x + a₂y) + z·(b₀ + b₁x + b₂y)","k":1,"n":"σz è al più lineare in x, y e in z: il momento flettente varia linearmente, il taglio è costante."},{"t":"Sforzo normale e flessione (Navier)","f":"σz = N/A + Mx·y/Ix − My·x/Iy","n":"x, y assi principali d'inerzia baricentrici; i segni dipendono dalla convenzione sui momenti."},{"t":"Taglio (Jourawski)","f":"τ = T·S* / (I·b)","n":"S* momento statico della parte di sezione separata dalla corda, b lunghezza della corda."},{"t":"Torsione: sezione circolare","f":"τ = Mt·r/Ip        θ = Mt/(G·Ip)        Ip = πR⁴/2"},{"t":"Torsione: ingobbamento e funzione di Prandtl","f":"w = θ·ω(x, y),    ∇²ω = 0\n∇²Ψ = −2Gθ,    Ψ = 0 sul contorno,    Mt = 2∫Ψ dA"},{"t":"Torsione: sezioni sottili","f":"aperta (rettangolo b × t):  Jt ≈ b·t³/3\nchiusa (Bredt):  τ = Mt/(2Ω·t),    Jt = 4Ω²/∮(ds/t)","n":"Ω = area racchiusa dalla linea media. Le sezioni chiuse sono molto più rigide a torsione."}],"ap":[{"h":"Il problema in sintesi","t":"Cilindro a sezione costante, materiale elastico lineare omogeneo e isotropo, forze di volume nulle, superficie laterale scarica, carichi solo sulle basi. Il problema elastico completo è troppo difficile; Saint-Venant ipotizza σx = σy = τxy = 0 e verifica che con questa ipotesi tutte le equazioni si possono soddisfare. Per l'unicità di Kirchhoff la soluzione trovata è quella esatta."},{"h":"I casi elementari","t":"Poiché i carichi stanno solo sulle basi, N, T e Mt sono costanti lungo la trave e il momento flettente varia linearmente. Ogni sollecitazione si ottiene sovrapponendo:\n● sforzo normale centrato;\n● flessione retta (due casi, attorno ai due assi principali);\n● taglio (due casi);\n● torsione."},{"h":"Esatto o approssimato?","t":"● Sforzo normale e flessione di Navier: soluzioni esatte del problema di Saint-Venant (tensioni lineari).\n● Taglio: la formula di Jourawski è un'approssimazione (media sulla corda). La soluzione esatta dipende anche da ν e dalla forma della sezione; per sezioni rettangolari strette le due quasi coincidono.\n● Torsione: esatta se l'ingobbamento è libero. Se è impedito (per esempio da un incastro) servono la torsione non uniforme e il bimomento."},{"h":"Le basi e Saint-Venant","t":"Sulle basi la soluzione soddisfa i carichi solo come risultanti (N, T, M, Mt). Se i carichi reali hanno una distribuzione diversa, la soluzione è esatta solo lontano dalle basi: è il principio di De Saint-Venant. Per questo la teoria della trave non vale vicino a vincoli e carichi concentrati."},{"h":"Il centro di taglio","t":"Una forza di taglio passante per il centro di taglio non produce torsione. Nelle sezioni doppiamente simmetriche coincide con il baricentro; nei profili a C sta fuori dalla sezione, oltre l'anima, dalla parte opposta alle ali."}],"ln":[{"to":"Metodo semi-inverso","w":"È l'esempio più famoso di metodo semi-inverso."},{"to":"Principio di De Saint-Venant","w":"Giustifica la validità della soluzione lontano dalle basi."},{"to":"Teorema di unicità di Kirchhoff","w":"Rende esatta la soluzione ipotizzata."},{"to":"Equazioni di Beltrami-Michell","w":"Danno σz lineare e la condizione ∇²Ψ = costante per la torsione."},{"to":"Funzione di Airy","w":"Con la trave-parete si vede quanto Navier sia preciso nelle travi snelle."},{"to":"Equazioni di compatibilità","w":"La verifica che rende σz al più lineare."},{"x":"Torsione non uniforme","w":"Quando l'ingobbamento è impedito la soluzione di Saint-Venant non basta."},{"x":"Centro di taglio","w":"Punto per cui deve passare il taglio per non generare torsione."}]},"Metodo semi-inverso":{"fx":[{"t":"Schema del metodo","f":"ipotesi su una parte di σ (o di u)\n→  equilibrio + compatibilità + condizioni al contorno\n→  se tutto torna: soluzione esatta","k":1,"n":"Il teorema di unicità di Kirchhoff garantisce che è la soluzione vera."},{"t":"Ipotesi di Saint-Venant","f":"σx = σy = τxy = 0","k":1},{"t":"Torsione: ipotesi sugli spostamenti","f":"u = −θ·z·y        v = θ·z·x        w = θ·ω(x, y)","n":"Le sezioni ruotano rigidamente nel loro piano e si ingobbano tutte allo stesso modo."},{"t":"Torsione: equazioni per l'ingobbamento","f":"∇²ω = 0 nella sezione        ∂ω/∂n = y·nx − x·ny sul contorno","n":"Problema di Neumann: la superficie laterale è scarica."},{"t":"Sezione ellittica (funzione di Prandtl)","f":"Ψ = −Gθ·a²b²/(a²+b²) · (x²/a² + y²/b² − 1)        Jt = π·a³b³/(a²+b²)","n":"Si ipotizza Ψ proporzionale all'equazione del contorno: così è nulla sul bordo per costruzione."},{"t":"Piastra ellittica incastrata, carico uniforme","f":"w = w₀·(1 − x²/a² − y²/b²)²\nw₀ = p / [ B·(24/a⁴ + 16/(a²b²) + 24/b⁴) ]","n":"w e la sua derivata normale si annullano sul bordo per costruzione. Con a = b = R: w₀ = pR⁴/(64B)."},{"t":"Funzione di Airy polinomiale","f":"φ = Σ cₘₙ·xᵐ·yⁿ      con ∇⁴φ = 0","n":"Si sceglie il grado guardando i carichi; i coefficienti si fissano con biarmonicità e condizioni al contorno."}],"ap":[{"h":"Diretto, inverso, semi-inverso","t":"● Metodo diretto: dai carichi e dai vincoli ricavi la soluzione risolvendo le equazioni. Analiticamente è possibile solo in pochi casi.\n● Metodo inverso: scegli una soluzione (per esempio una φ di Airy) e scopri a quale problema corrisponde leggendo i carichi sul contorno.\n● Metodo semi-inverso: fissi solo una parte della soluzione, guidato dall'intuizione fisica, e ricavi il resto imponendo le equazioni."},{"h":"Perché indovinare è lecito","t":"Il problema elastico lineare ha una sola soluzione (Kirchhoff). Non importa quindi come la si trova: se un campo ipotizzato soddisfa equilibrio, compatibilità e tutte le condizioni al contorno, è quello vero. Se invece qualche equazione non torna, l'ipotesi va scartata o arricchita: il metodo non produce mai una soluzione «quasi giusta» spacciandola per esatta."},{"h":"Come si sceglie l'ipotesi","t":"● Simmetrie del problema (assialsimmetria, simmetria rispetto agli assi).\n● Forma del contorno: per l'ellisse si usa l'equazione dell'ellisse, che si annulla sul bordo.\n● Intuizione dalla teoria tecnica: la trave suggerisce tensioni lineari, la torsione suggerisce rotazioni rigide delle sezioni.\n● Analisi dimensionale e tipo di carico (grado del polinomio di Airy)."},{"h":"All'orale: errori tipici","t":"● Dire che è un metodo approssimato: non lo è.\n● Dimenticare una verifica, tipicamente le condizioni sulla superficie laterale o la compatibilità.\n● Dimenticare che le condizioni sulle basi sono spesso soddisfatte solo come risultanti, quindi la soluzione vale lontano dalle basi (Saint-Venant)."}],"ln":[{"to":"Teorema di unicità di Kirchhoff","w":"È ciò che rende esatta la soluzione ipotizzata."},{"to":"Problema di De Saint-Venant","w":"L'applicazione più famosa del metodo."},{"to":"Funzione di Airy","w":"Scegliere un polinomio biarmonico è un metodo semi-inverso (o inverso)."},{"to":"Equazioni di Beltrami-Michell","w":"La verifica di compatibilità in tensioni."},{"to":"Equazione di Germain-Lagrange","w":"La piastra ellittica incastrata si risolve così."},{"to":"Principio di De Saint-Venant","w":"Giustifica le condizioni imposte solo come risultanti."},{"x":"Torsione di Saint-Venant","w":"Ipotesi di rotazione rigida più ingobbamento, poi funzione di Prandtl."}]},"Taglio efficace di Kirchhoff":{"fx":[{"t":"Taglio efficace (bordo x = costante)","f":"Vx = Tx + ∂Mxy/∂y","k":1},{"t":"Bordo generico (normale n, tangente s)","f":"Vn = Tn + ∂Mns/∂s","k":1},{"t":"Forza concentrata negli spigoli","f":"R = 2·Mxy","k":1,"n":"Nello spigolo arrivano i contributi dei due bordi che vi concorrono."},{"t":"In funzione di w","f":"Vx = −B · [ ∂³w/∂x³ + (2−ν)·∂³w/∂x∂y² ]"},{"t":"Bordo libero x = a","f":"∂²w/∂x² + ν·∂²w/∂y² = 0        ∂³w/∂x³ + (2−ν)·∂³w/∂x∂y² = 0","n":"Cioè Mx = 0 e Vx = 0."},{"t":"Spigolo, in funzione di w","f":"|R| = 2B(1−ν) · |∂²w/∂x∂y|"},{"t":"Piastra quadrata appoggiata, carico uniforme (ν = 0,3)","f":"R ≈ 0,065·p₀a²   (verso il basso)\nVx,max ≈ 0,420·p₀a","n":"Le reazioni distribuite sui bordi superano il carico totale di 4R ≈ 0,26·p₀a²: le forze d'angolo le riequilibrano."},{"t":"Equilibrio globale","f":"Σ ∫ Vn ds − Σ R_spigoli = ∫ p dA","n":"Con le forze d'angolo R prese verso il basso."}],"ap":[{"h":"Il problema delle condizioni al contorno","t":"L'equazione di Germain-Lagrange è di quarto ordine: per ogni bordo si possono imporre 2 condizioni. Sul bordo libero, però, le grandezze statiche da annullare sarebbero 3: momento flettente Mn, momento torcente Mns e taglio Tn. Poisson aveva proposto tutte e tre le condizioni, ma il problema risultava sovradeterminato. Kirchhoff (1850) risolse la questione per via variazionale: le condizioni naturali che escono dal minimo dell'energia sono Mn = 0 e Vn = 0."},{"h":"L'interpretazione fisica (Thomson e Tait)","t":"Il momento torcente distribuito lungo il bordo, Mxy·dy, si può pensare come una serie di coppie di forze verticali, ciascuna di valore Mxy, a braccio dy. Coppie adiacenti si elidono quasi del tutto: resta una forza distribuita pari a ∂Mxy/∂y, che si somma al taglio. Agli estremi del bordo la compensazione non c'è e resta una forza concentrata Mxy; nello spigolo si sommano i contributi dei due bordi, da cui R = 2Mxy.\nPer il principio di De Saint-Venant questa sostituzione cambia le tensioni solo in una fascia larga circa h vicino al bordo."},{"h":"Gli spigoli che si sollevano","t":"In una piastra rettangolare appoggiata e caricata verso il basso gli angoli tendono a sollevarsi: le forze R sono dirette verso il basso e devono essere fornite da un ancoraggio. Se gli angoli non sono trattenuti la piastra si stacca agli spigoli e le sollecitazioni cambiano. Nei solai in cemento armato si dispone per questo un'armatura d'angolo, superiore e inferiore, che assorbe i momenti torcenti."},{"h":"Perché è proprio così (via energetica)","t":"Variando l'energia potenziale della piastra e integrando per parti, sul contorno restano termini del tipo Mn·δ(∂w/∂n) e Vn·δw, più termini concentrati negli spigoli del tipo Mns·δw. Annullandoli per ogni variazione ammissibile si ottengono proprio le condizioni naturali di Kirchhoff e le forze d'angolo."}],"ln":[{"to":"Ipotesi di Kirchhoff (piastra sottile)","w":"Sono le ipotesi che lasciano solo 2 condizioni per bordo."},{"to":"Equazione di Germain-Lagrange","w":"Il taglio efficace serve a completare il problema al contorno."},{"to":"Principio di De Saint-Venant","w":"Giustifica la sostituzione del torcente con forze verticali equivalenti."},{"to":"Principio di minimo dell'energia potenziale totale","w":"Le condizioni di Kirchhoff sono le condizioni naturali del funzionale."},{"to":"Principio dei Lavori Virtuali (PLV)","w":"Kirchhoff le ricavò proprio per via variazionale, con i lavori virtuali."},{"x":"Solai a piastra in cemento armato","w":"Armature d'angolo per i momenti torcenti e ancoraggio degli spigoli."}]}}</script>
+<script>
+(function(){
+  const DECK=JSON.parse(document.getElementById('deck').textContent);
+  const $=s=>document.querySelector(s);
+  const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  function hash(s){let h=5381;for(const ch of s){h=(((h<<5)+h)+ch.codePointAt(0))>>>0}return h.toString(36)}
+  DECK.forEach((c,i)=>{c.key=hash(c.p+'|'+c.a+'|'+c.f);c.i=i;c.hay=norm(c.a+' '+c.f+' '+c.r);c.ps=c.p.split(' · ')[0];c.tid=c.p+'|'+c.a});
+  const BYKEY=new Map(DECK.map(c=>[c.key,c]));
+  // approfondimenti: formule, sezioni di approfondimento e collegamenti, indicizzati per nome della carta
+  const DEEP=(()=>{try{return JSON.parse(document.getElementById('deep').textContent)}catch(e){return{}}})();
+  const nameOf=c=>c.f.replace(/^Definizione — /,'');
+  const BYNAME=new Map(DECK.map(c=>[nameOf(c),c]));
+  const PARTS=[...new Set(DECK.map(c=>c.p))];
+  const GOLD_P=(DECK.find(c=>c.g)||{}).p;
+  const TOPICS=[...new Set(DECK.map(c=>c.tid))].map(id=>{const cards=DECK.filter(c=>c.tid===id);return{id,p:cards[0].p,a:cards[0].a,cards}});
+  const ST_ORDER=['bad','mid','new','good'];
+  const IS_LOCAL=location.protocol==='file:';
+
+  // ---------- stato ----------
+  const LS='mds-flashcard-v1';
+  const S={boxes:{},stats:{ok:0,ko:0,rep:0,days:{}},records:{sprint:[],ten:[]},setup:{off:[],states:ST_ORDER.slice()},updated:0,scope:{t:'all'},order:'pdf',onlyReview:false,seed:1,curKey:null};
+  try{const saved=JSON.parse(localStorage.getItem(LS)||'null');if(saved&&typeof saved==='object')Object.assign(S,saved)}catch(e){}
+  if(!S.stats||typeof S.stats!=='object')S.stats={ok:0,ko:0,days:{}};if(!S.stats.days)S.stats.days={};
+  if(!S.records||typeof S.records!=='object')S.records={sprint:[],ten:[]};
+  if(!Array.isArray(S.records.sprint))S.records.sprint=[];if(!Array.isArray(S.records.ten))S.records.ten=[];
+  // partita a cronometro: ora 5 carte. I vecchi record da 10 restano salvati in records.ten10, fuori classifica.
+  const TEN=5;
+  function migrateRec(){
+    const old=S.records.ten.filter(r=>r.c!==TEN);if(!old.length)return;
+    S.records.ten10=(S.records.ten10||[]).concat(old);S.records.ten=S.records.ten.filter(r=>r.c===TEN);
+  }
+  migrateRec();
+  function fixSetup(){
+    if(!S.setup||typeof S.setup!=='object')S.setup={};
+    if(!Array.isArray(S.setup.off))S.setup.off=[];
+    S.setup.off=S.setup.off.filter(id=>TOPICS.some(t=>t.id===id));
+    if(!Array.isArray(S.setup.states))S.setup.states=ST_ORDER.slice();
+    S.setup.states=ST_ORDER.filter(k=>S.setup.states.includes(k));
+  }
+  if(!S.scope || !(S.scope.t==='topic' && DECK.some(c=>c.a===S.scope.v))) S.scope={t:'all'};
+  fixSetup();
+  const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+  const progress=()=>({app:'flashcard-mds',v:3,updated:S.updated,boxes:S.boxes,stats:S.stats,records:S.records,setup:S.setup});
+  function applyProgress(d){
+    if(!d||typeof d!=='object'||typeof d.boxes!=='object')return false;
+    S.boxes=d.boxes||{};S.stats=d.stats&&d.stats.days?d.stats:{ok:0,ko:0,days:{}};
+    if(d.records&&Array.isArray(d.records.sprint)&&Array.isArray(d.records.ten)){S.records=d.records;migrateRec()}
+    if(d.setup&&typeof d.setup==='object'){S.setup=d.setup;fixSetup()}
+    S.updated=d.updated||Date.now();return true;
+  }
+  const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  function changed(){S.updated=Date.now();save();writeSoon()}
+
+  const LABEL={new:'Nuova',bad:'Non la so',mid:'Da ripetere',good:'La so'};
+  const LEG={good:'La so',mid:'Da ripetere',bad:'Non la so',new:'Nuove'};
+  const state=c=>{const b=S.boxes[c.key];if(b===undefined)return'new';if(b===0)return'bad';if(b>=3)return'good';return'mid'};
+  function counts(list){const n={good:0,mid:0,bad:0,new:0};list.forEach(c=>n[state(c)]++);return n}
+  // g: 'ok' = La so · 'rep' = La so ma da ripetere · 'ko' = Non la so. Lo stato segue l'ultima risposta.
+  function grade(key,g){
+    const b=S.boxes[key];
+    S.boxes[key]=g==='ok'?Math.max(3,Math.min(5,(b===undefined?2:b)+1)):g==='rep'?1:0;
+    const d=today();S.stats.days[d]=S.stats.days[d]||{ok:0,ko:0,rep:0};
+    S.stats[g]=(S.stats[g]||0)+1;S.stats.days[d][g]=(S.stats.days[d][g]||0)+1;
+    changed();
+  }
+  function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function shuffled(arr,seed){const a=arr.slice(),r=rng(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+  // ---------- rendering carta ----------
+  function isFormula(l){if(l.length>150||!/[=≠∝⟹]/.test(l))return false;return(l.match(/[A-Za-zÀ-ÿ]{4,}/g)||[]).length<=2}
+  function renderRetro(text){
+    const L=text.split('\n');let h='',i=0;
+    while(i<L.length){
+      const l=L[i];
+      if(l.startsWith('|')){
+        const rows=[];while(i<L.length&&L[i].startsWith('|')){rows.push(L[i].slice(1).split('|').map(s=>s.trim()));i++}
+        const [head,...body]=rows;
+        h+='<div class="tbl"><table><thead><tr>'+head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+body.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+        continue;
+      }
+      if(l.startsWith('● ')){const items=[];while(i<L.length&&L[i].startsWith('● ')){items.push(L[i].slice(2));i++}h+='<ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';continue}
+      if(l.startsWith('⚠ Correzione:')){h+='<div class="fix"><b>⚠ Correzione</b>'+esc(l.slice(13).trim())+'</div>';i++;continue}
+      h+=isFormula(l)?'<div class="fx">'+esc(l)+'</div>':'<p>'+esc(l)+'</p>';i++;
+    }
+    return h;
+  }
+  function cardHTML(c,flipped){
+    const st=state(c);
+    return `<div class="card-top"><span class="eyebrow"><b>${c.g?'★ ':''}${esc(c.ps)}</b> · ${esc(c.a)}</span><span class="pill st-${st}">${LABEL[st]}</span></div>
+      <h2 class="front">${esc(c.f)}</h2>
+      ${flipped?'<div class="retro">'+renderRetro(c.r)+'</div>':'<button type="button" class="cover" data-act="flip"><span>Rispondi a voce, poi gira la carta</span></button>'}`;
+  }
+  // ---------- approfondimento ----------
+  const DEEP_TABS=[['fx','Formule'],['ap','Approfondimento'],['ln','Collegamenti']];
+  let backKey=null;
+  const fxItem=x=>`<div class="fxi${x.k?' key':''}"><div class="fxi-t">${esc(x.t)}</div><div class="math">${esc(x.f)}</div>${x.n?`<div class="fxi-n">${esc(x.n)}</div>`:''}</div>`;
+  const lnkItem=l=>l.to&&BYNAME.has(l.to)
+    ?`<button type="button" class="lnk" data-act="jump" data-to="${esc(l.to)}"><span class="arr">→</span><span class="to">${esc(l.to)}</span><span class="why">${esc(l.w)}</span></button>`
+    :`<div class="lnk ext"><span class="arr">◇</span><span class="to">${esc(l.x||l.to)}</span><span class="why">${esc(l.w)}</span></div>`;
+  function deepHTML(c){
+    const D=DEEP[nameOf(c)];
+    const back=backKey&&backKey!==c.key?BYKEY.get(backKey):null;
+    const backBtn=back?`<button type="button" class="btn small" data-act="back">↩ Torna a ${esc(nameOf(back))}</button>`:'';
+    if(!D)return backBtn?`<div class="deep-bar">${backBtn}</div>`:'';
+    const open=!!S.deepOpen;
+    let h=`<div class="deep-bar"><button type="button" class="btn small deep-btn" data-act="deep" aria-expanded="${open}">${open?'Chiudi approfondimento':'Approfondisci'} <kbd>A</kbd></button>${backBtn}${open?'':`<span class="deep-sum">${D.fx.length} formule · ${D.ap.length} approfondimenti · ${D.ln.length} collegamenti</span>`}</div>`;
+    if(!open)return h;
+    const tab=DEEP_TABS.some(t=>t[0]===S.deepTab)?S.deepTab:'fx';
+    const cnt={fx:D.fx.length,ap:D.ap.length,ln:D.ln.length};
+    h+=`<section class="deep" aria-label="Approfondimento"><div class="seg" role="tablist" aria-label="Sezioni dell'approfondimento">`+
+      DEEP_TABS.map(([k,l])=>`<button type="button" role="tab" data-act="dtab" data-tab="${k}" aria-selected="${k===tab}">${l}<span class="n">${cnt[k]}</span></button>`).join('')+
+      `</div><div class="deep-body" role="tabpanel">`;
+    if(tab==='fx'){
+      const key=D.fx.filter(x=>x.k),rel=D.fx.filter(x=>!x.k);
+      if(key.length)h+=`<h4 class="deep-h">Formule che definiscono il concetto</h4><div class="fx-list">${key.map(fxItem).join('')}</div>`;
+      if(rel.length)h+=`<h4 class="deep-h">Formule correlate</h4><div class="fx-list two">${rel.map(fxItem).join('')}</div>`;
+    }else if(tab==='ap'){
+      h+=D.ap.map(s=>`<div class="ap-sec"><h4 class="deep-h">${esc(s.h)}</h4><div class="retro flat">${renderRetro(s.t)}</div></div>`).join('');
+    }else{
+      const inDeck=D.ln.filter(l=>l.to&&BYNAME.has(l.to)),other=D.ln.filter(l=>!(l.to&&BYNAME.has(l.to)));
+      if(inDeck.length)h+=`<h4 class="deep-h">Collegamenti con le altre definizioni (clicca per aprirle)</h4><div class="links">${inDeck.map(lnkItem).join('')}</div>`;
+      if(other.length)h+=`<h4 class="deep-h">Altri argomenti del corso</h4><div class="links">${other.map(lnkItem).join('')}</div>`;
+    }
+    return h+'</div></section>';
+  }
+  function barHTML(n,total,keys){if(!total)return'';return(keys||['good','mid','bad','new']).map(k=>n[k]?`<i class="c-${k}" style="width:${(n[k]/total*100).toFixed(2)}%"></i>`:'').join('')}
+  function legendHTML(n){return['good','mid','bad','new'].map(k=>`<span class="c-${k}"><b></b><span style="color:var(--dim)">${LEG[k]} ${n[k]}</span></span>`).join('')}
+  function todayHTML(){
+    const t=S.stats.days[today()]||{ok:0,ko:0};const tn=t.ok+t.ko+(t.rep||0);const all=S.stats.ok+S.stats.ko+(S.stats.rep||0);
+    return `Oggi <b>${tn}</b> risposte${tn?`, <b>${Math.round(t.ok/tn*100)}%</b> La so`:''} · Totale <b>${all}</b>${all?`, <b>${Math.round(S.stats.ok/all*100)}%</b> La so`:''}`;
+  }
+
+  // ---------- formati tempo ----------
+  const fmtClock=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  const fmtT=ms=>{const t=Math.floor(ms/100);const d=t%10,s=Math.floor(t/10);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'.'+d};
+  const fmtDate=ts=>{const d=new Date(ts);return d.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})};
+
+  // ---------- schermate ----------
+  let screen='menu';
+  const SCR={exam:'#scrExam',menu:'#scrMenu',study:'#scrStudy',setup:'#scrSetup',game:'#scrGame',end:'#scrEnd'};
+  const TTL={exam:'Flashcard MdS — Simulazione orale',menu:'Flashcard MdS',study:'Flashcard MdS — Studio libero',setup:'Flashcard MdS — Scegli le carte',game:'',end:'Flashcard MdS — Risultato'};
+  function show(name){
+    screen=name;
+    for(const k in SCR)$(SCR[k]).hidden=k!==name;
+    $('#toMenu').hidden=name==='menu'||name==='game';
+    $('#ttl').textContent=name==='game'?'Flashcard MdS — '+(G.mode==='sprint'?'Sprint 5:00':'5 carte a cronometro'):TTL[name];
+    $('#sbLeft').textContent=name==='exam'?'Esc torna al menu':name==='menu'?'Pronto':name==='end'?'Invio rigioca · Esc menu':name==='setup'?'Invio inizia · Esc menu':name==='study'?'Spazio gira · A approfondisci · 1 Non la so · 2 Da ripetere · 3 La so · Esc menu':'Spazio gira · 1 Non la so · 2 Da ripetere · 3 La so · Esc menu';
+    if(name==='menu')renderMenu();
+    window.scrollTo(0,0);
+  }
+
+  // ---------- record ----------
+  const sortSprint=(a,b)=>b.s-a.s||(a.n-a.s)-(b.n-b.s)||a.d-b.d;
+  const sortTen=(a,b)=>a.t-b.t||a.d-b.d;
+  function recTable(mode,hl){
+    const list=S.records[mode].slice(0,5);
+    if(!list.length)return'<p class="empty">Nessuna partita ancora.</p>';
+    const deckTxt=r=>r.p===undefined?'—':r.p===DECK.length?'tutte':r.p;
+    return '<table class="rec-tbl"><thead><tr><th>#</th><th>'+(mode==='sprint'?'La so':'Tempo')+'</th><th>'+(mode==='sprint'?'Fatte':'Penalità')+'</th><th>Mazzo</th><th>Data</th></tr></thead><tbody>'+
+      list.map((r,i)=>`<tr class="${i===0?'top':''} ${hl&&r.d===hl?'me':''}"><td class="n">${i+1}</td><td class="v">${mode==='sprint'?r.s:fmtT(r.t)}</td><td>${mode==='sprint'?r.n:(r.w?'+'+(r.w*15)+' s':'—')}</td><td>${deckTxt(r)}</td><td class="d">${fmtDate(r.d)}</td></tr>`).join('')+'</tbody></table>';
+  }
+  function renderMenu(){
+    const n=counts(DECK);
+    $('#helloSub').textContent=DECK.length+" definizioni d'esame. Scegli come studiare.";
+    const gl=DECK.filter(c=>c.g);$('#recGold').textContent=counts(gl).good+' definizioni su '+gl.length+' segnate "La so"';
+    const bs=S.records.sprint[0],bt=S.records.ten[0];
+    $('#recSprint').textContent=bs?'Record: '+bs.s+' carte':'Nessun record ancora';
+    $('#recTen').textContent=bt?'Record: '+fmtT(bt.t):'Nessun record ancora';
+    $('#tblSprint').innerHTML=recTable('sprint');
+    $('#tblTen').innerHTML=recTable('ten');
+    $('#mBar').innerHTML=barHTML(n,DECK.length);
+    $('#mLegend').innerHTML=legendHTML(n);
+    $('#mToday').innerHTML=todayHTML();
+  }
+
+  // ---------- STUDIO ----------
+  const inScope=c=>S.scope.t==='all'||(S.scope.t==='part'&&c.p===S.scope.v)||(S.scope.t==='topic'&&c.a===S.scope.v);
+  let query='',Q=[],pos=0,flipped=false;
+  function build(keepKey){
+    let list=DECK.filter(c=>inScope(c)&&(!S.onlyReview||state(c)!=='good')&&(!query||c.hay.includes(query)));
+    if(S.order==='shuffle')list=shuffled(list,S.seed);
+    else if(S.order==='hard'){const rank={bad:0,new:1,mid:2,good:3};list=shuffled(list,S.seed).sort((a,b)=>rank[state(a)]-rank[state(b)])}
+    Q=list.map(c=>c.key);const k=Q.indexOf(keepKey);pos=k>=0?k:0;flipped=false;
+  }
+  const scopeName=()=>S.scope.t==='all'?'Tutto il mazzo':S.scope.v;
+  const nav=$('#topics');
+  const topicBtn=(t,v,name,cls)=>`<button type="button" class="topic ${cls||''}" data-t="${t}" data-v="${esc(v)}"><span class="name">${esc(name)}</span><span class="count"></span><span class="mini"></span></button>`;
+  nav.innerHTML=topicBtn('all','','Tutte le definizioni','part-btn gold')+TOPICS.map(t=>topicBtn('topic',t.a,t.a,'gold')).join('');
+  function renderSide(){
+    nav.querySelectorAll('.topic').forEach(b=>{
+      const t=b.dataset.t,v=b.dataset.v;
+      const list=DECK.filter(c=>t==='all'||(t==='part'&&c.p===v)||(t==='topic'&&c.a===v));
+      const n=counts(list);
+      b.querySelector('.count').textContent=n.good+'/'+list.length;
+      b.querySelector('.mini').innerHTML=barHTML(n,list.length,['good','mid','bad']);
+      b.setAttribute('aria-current',S.scope.t===t&&(t==='all'||S.scope.v===v)?'true':'false');
+    });
+    $('#scopeSide').textContent=scopeName();
+  }
+  function renderTop(){
+    const list=DECK.filter(inScope);const n=counts(list);
+    $('#scopeTop').textContent=scopeName();
+    $('#sBar').innerHTML=barHTML(n,list.length);
+    $('#sLegend').innerHTML=legendHTML(n);
+    $('#pos').textContent=Q.length?Math.min(pos+1,Q.length):0;$('#tot').textContent=Q.length;
+  }
+  const card=$('#card');
+  function setMode(m){$('#flip').hidden=m!=='front';$('#bad').hidden=m!=='back';$('#rep').hidden=m!=='back';$('#good').hidden=m!=='back'}
+  function renderCard(){
+    $('#prev').disabled=!Q.length||pos===0;$('#next').disabled=!Q.length||pos>=Q.length-1;card.classList.remove('gold');
+    if(!Q.length){card.innerHTML=`<div class="panel"><h2>Nessuna carta con questi filtri</h2><p>${S.onlyReview?'Hai segnato come sapute tutte le carte di questo gruppo, oppure la ricerca non trova niente.':'La ricerca non trova niente in questo gruppo di argomenti.'}</p><div class="row"><button class="btn" type="button" data-act="clear">Togli i filtri</button></div></div>`;setMode('none');return}
+    if(pos>=Q.length){
+      const n=counts(Q.map(k=>BYKEY.get(k)));
+      card.innerHTML=`<div class="panel"><h2>Giro finito</h2><p>Su ${Q.length} carte: ${n.good} le sai, ${n.mid} da ripetere, ${n.bad} non le sai, ${n.new} ancora nuove.</p><div class="row"><button class="btn primary" type="button" data-act="restart">Ricomincia il giro</button>${(n.bad+n.mid+n.new)?'<button class="btn" type="button" data-act="hardRound">Solo quelle che non so / da ripetere</button>':''}</div></div>`;
+      setMode('none');return;
+    }
+    const c=BYKEY.get(Q[pos]);S.curKey=c.key;
+    card.innerHTML=cardHTML(c,flipped)+(flipped?deepHTML(c):'');card.classList.toggle('gold',!!c.g);setMode(flipped?'back':'front');
+  }
+  function renderStudy(){renderTop();renderSide();renderCard();save()}
+  function go(d){if(!Q.length)return;pos=Math.max(0,Math.min(Q.length-1,pos+d));flipped=false;backKey=null;renderStudy()}
+  function flip(){if(!Q.length||pos>=Q.length)return;flipped=!flipped;renderStudy()}
+  function mark(g){if(!flipped||pos>=Q.length)return;grade(Q[pos],g);pos++;flipped=false;backKey=null;renderStudy()}
+  // Tasto "Approfondisci" (o A): se la carta è coperta la gira e apre il pannello; resta aperto passando alle carte successive.
+  function toggleDeep(){
+    if(screen!=='study'||!Q.length||pos>=Q.length)return;
+    if(!flipped){flipped=true;S.deepOpen=true}else S.deepOpen=!S.deepOpen;
+    renderStudy();
+    const b=card.querySelector('[data-act="deep"]');if(b)b.focus({preventScroll:true});
+    if(S.deepOpen){const d=card.querySelector('.deep');if(d)d.scrollIntoView({behavior:'smooth',block:'nearest'})}
+  }
+  function deepTab(t){S.deepTab=t;renderCard();save();const b=card.querySelector('[data-tab="'+t+'"]');if(b)b.focus({preventScroll:true})}
+  // Collegamento: apre la carta collegata già girata; se i filtri la nascondono, li allarga.
+  function jumpTo(name,keepBack){
+    const t=BYNAME.get(name);if(!t||screen!=='study')return;
+    const from=pos<Q.length?Q[pos]:null;
+    if(!Q.includes(t.key)){
+      S.scope={t:'all'};query='';$('#q').value='';
+      if(S.onlyReview&&state(t)==='good'){S.onlyReview=false;$('#onlyReview').checked=false}
+    }
+    build(t.key);flipped=true;backKey=keepBack?null:from;renderStudy();
+    card.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function goBack(){const c=backKey&&BYKEY.get(backKey);if(c)jumpTo(nameOf(c),true)}
+  function rebuild(keep){build(keep);renderStudy()}
+  function openStudy(){build(S.curKey);show('study');renderStudy()}
+
+  $('#flip').onclick=flip;$('#bad').onclick=()=>mark('ko');$('#rep').onclick=()=>mark('rep');$('#good').onclick=()=>mark('ok');
+  $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+  $('#order').onchange=e=>{S.order=e.target.value;S.seed++;rebuild(null)};
+  $('#reshuffle').onclick=()=>{if(S.order==='pdf'){S.order='shuffle';$('#order').value='shuffle'}S.seed++;rebuild(null)};
+  $('#onlyReview').onchange=e=>{S.onlyReview=e.target.checked;rebuild(S.curKey)};
+  let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{query=norm(e.target.value.trim());rebuild(null)},150)};
+  $('#anki').onclick=()=>{
+    const list=Q.map(k=>BYKEY.get(k));
+    const tsv=list.map(c=>[c.a+' · '+c.f,c.r.split('\n').map(esc).join('<br>')].map(x=>x.replace(/\t/g,' ')).join('\t')).join('\n');
+    const out=$('#ankiOut'),btn=$('#anki');
+    const fallback=()=>{out.hidden=false;out.value=tsv;out.focus();out.select();btn.textContent='Seleziona e copia il testo qui sotto'};
+    try{navigator.clipboard.writeText(tsv).then(()=>{out.hidden=true;btn.textContent='Copiate '+list.length+' carte';setTimeout(()=>btn.textContent='Copia per Anki',2200)},fallback)}catch(err){fallback()}
+  };
+  const wide=matchMedia('(min-width:960px)');
+  const syncSide=()=>{$('#topicsBox').open=wide.matches};
+  wide.addEventListener?wide.addEventListener('change',syncSide):wide.addListener(syncSide);syncSide();
+
+  // ---------- SCELTA CARTE (prima di Sprint / 10 carte) ----------
+  const SPRINT_MS=300000,PEN=15000;
+  const G={mode:null,q:[],i:0,flipped:false,t0:0,score:0,n:0,wrong:0,rep:0,last:new Map(),total:0,pool:0,timer:null,over:true,lastRec:null,cleared:false};
+  const pool=()=>{const off=new Set(S.setup.off),sts=new Set(S.setup.states);return DECK.filter(c=>!off.has(c.tid)&&sts.has(state(c)))};
+  function openSetup(mode){G.mode=mode;$('#suTitle').textContent=mode==='sprint'?'Sprint 5 minuti':'5 carte a cronometro';show('setup');renderSetup();$('#suGo').focus()}
+  function renderSetup(){
+    const ae=document.activeElement,fk=ae&&ae.dataset?(ae.dataset.tid?'[data-tid="'+CSS.escape(ae.dataset.tid)+'"]':ae.dataset.part!==undefined?'[data-part="'+CSS.escape(ae.dataset.part)+'"]':ae.dataset.st?'[data-st="'+ae.dataset.st+'"]':null):null;
+    const off=new Set(S.setup.off),sts=new Set(S.setup.states);
+    const match=c=>sts.has(state(c));
+    $('#suTopics').innerHTML=PARTS.map(p=>{
+      const ts=TOPICS.filter(t=>t.p===p);const on=ts.filter(t=>!off.has(t.id));
+      const m=on.reduce((s,t)=>s+t.cards.filter(match).length,0);
+      return `<label class="opt partopt"><input type="checkbox" data-part="${esc(p)}" ${on.length===ts.length?'checked':''} ${on.length&&on.length<ts.length?'data-ind="1"':''}><span class="name">${esc(p)}</span><span class="count">${m}</span></label>`+
+        ts.map(t=>`<label class="opt sub"><input type="checkbox" data-tid="${esc(t.id)}" ${off.has(t.id)?'':'checked'}><span class="name">${esc(t.a)}</span><span class="count">${t.cards.filter(match).length}/${t.cards.length}</span></label>`).join('');
+    }).join('');
+    $('#suTopics').querySelectorAll('[data-ind]').forEach(i=>i.indeterminate=true);
+    const n=counts(DECK.filter(c=>!off.has(c.tid)));
+    $('#suStates').innerHTML=ST_ORDER.map(k=>`<label class="opt"><input type="checkbox" data-st="${k}" ${sts.has(k)?'checked':''}><span class="name"><b class="sw c-${k}"></b>${LEG[k]}</span><span class="count">${n[k]}</span></label>`).join('');
+    const P=pool().length;
+    $('#suN').textContent=P;
+    const nT=TOPICS.length-off.size;
+    $('#suNtxt').textContent=G.mode==='sprint'?`carte nello sprint · ${nT} argomenti su ${TOPICS.length}`.replace('1 argomenti','1 argomento'):`carte disponibili · ne pesca ${Math.min(TEN,P)} · ${nT} argomenti su ${TOPICS.length}`;
+    $('#suHint').textContent=!P?'Nessuna carta con questa scelta: aggiungi argomenti o tipi di carta.':
+      G.mode==='sprint'?'Se finisci le carte prima dei 5 minuti, ripassano solo quelle che non hai segnato "La so". Il record segna quante carte aveva il mazzo.':
+      P<TEN?`Solo ${P} carte: partita da ${P}, senza record.`:'Il record segna quante carte aveva il mazzo.';
+    $('#suGo').disabled=!P;
+    if(fk){const el=$('#scrSetup').querySelector(fk);if(el)el.focus()}
+  }
+  $('#scrSetup').addEventListener('change',e=>{
+    const i=e.target;if(!i.matches('input[type=checkbox]'))return;
+    const off=new Set(S.setup.off);
+    if(i.dataset.tid)i.checked?off.delete(i.dataset.tid):off.add(i.dataset.tid);
+    else if(i.dataset.part!==undefined)TOPICS.filter(t=>t.p===i.dataset.part).forEach(t=>i.checked?off.delete(t.id):off.add(t.id));
+    else if(i.dataset.st){const s=new Set(S.setup.states);i.checked?s.add(i.dataset.st):s.delete(i.dataset.st);S.setup.states=ST_ORDER.filter(k=>s.has(k))}
+    S.setup.off=[...off];changed();renderSetup();
+  });
+  function setupAct(a){
+    if(a==='allT')S.setup.off=[];
+    if(a==='noneT')S.setup.off=TOPICS.map(t=>t.id);
+    if(a==='weak')S.setup.states=['bad','mid'];
+    if(a==='allS')S.setup.states=ST_ORDER.slice();
+    changed();renderSetup();
+  }
+  $('#suGo').onclick=()=>startGame(G.mode);
+
+  // ---------- GIOCO ----------
+  const now=()=>performance.now();
+  const rseed=()=>Math.floor(Math.random()*1e9);
+  function startGame(mode){
+    const P=pool().map(c=>c.key);
+    if(!P.length){openSetup(mode);return}
+    G.mode=mode;G.pool=P.length;G.total=mode==='ten'?Math.min(TEN,P.length):P.length;
+    G.q=shuffled(P,rseed()).slice(0,G.total);
+    G.i=0;G.flipped=false;G.score=0;G.n=0;G.wrong=0;G.rep=0;G.last=new Map();G.cleared=false;G.over=false;G.t0=now();
+    $('#modeTag').textContent=(mode==='sprint'?'Sprint 5:00':'5 carte')+' · mazzo '+(P.length>=DECK.length?'intero':P.length);
+    $('#hTimeLbl').textContent=mode==='sprint'?'Tempo rimasto':'Tempo';
+    $('#hScoreLbl').textContent=mode==='sprint'?'La so':'Carta';
+    disarm();show('game');renderGame();
+    clearInterval(G.timer);G.timer=setInterval(tick,100);tick();
+  }
+  function tick(){
+    if(G.over)return;
+    const e=now()-G.t0;
+    if(G.mode==='sprint'){
+      const left=Math.max(0,SPRINT_MS-e);
+      const lcd=$('#lcdTime');lcd.textContent=fmtClock(left);lcd.classList.toggle('warn',left<=30000);
+      $('#gBar').innerHTML=`<i class="${left<=30000?'c-bad':'c-good'}" style="width:${(left/SPRINT_MS*100).toFixed(2)}%"></i>`;
+      if(left<=0)endGame();
+    }else{
+      $('#lcdTime').textContent=fmtT(e+G.wrong*PEN);
+      $('#gBar').innerHTML=`<i class="c-good" style="width:${(G.i/G.total*100).toFixed(2)}%"></i>`;
+    }
+  }
+  function renderGame(){
+    if(G.mode==='sprint'){
+      $('#lcdScore').textContent=G.score;
+      $('#hScoreSub').textContent='Fatte: '+G.n+' · Da ripetere: '+G.rep+' · Non so: '+G.wrong;
+      const b=S.records.sprint[0];$('#hTimeSub').textContent=b?'Record: '+b.s+' carte':'Primo tentativo';
+    }else{
+      $('#lcdScore').textContent=Math.min(G.i+1,G.total)+'/'+G.total;
+      $('#hScoreSub').textContent=G.wrong?'Penalità: +'+(G.wrong*15)+' s':'Nessuna penalità';
+      const b=S.records.ten[0];$('#hTimeSub').textContent=b?'Record: '+fmtT(b.t):'Primo tentativo';
+    }
+    const c=BYKEY.get(G.q[G.i]);
+    $('#gCard').innerHTML=cardHTML(c,G.flipped);$('#gCard').classList.toggle('gold',!!c.g);
+    $('#gFlip').hidden=G.flipped;$('#gBad').hidden=!G.flipped;$('#gRep').hidden=!G.flipped;$('#gGood').hidden=!G.flipped;
+  }
+  function gFlip(){if(G.over)return;G.flipped=!G.flipped;renderGame()}
+  function gMark(g){
+    if(G.over||!G.flipped)return;
+    const k=G.q[G.i];grade(k,g);G.n++;G.last.delete(k);G.last.set(k,g);
+    if(g==='ok')G.score++;else if(g==='rep')G.rep++;else G.wrong++;
+    G.i++;G.flipped=false;
+    if(G.mode==='ten'&&G.i>=G.total)return endGame();
+    if(G.i>=G.q.length){
+      // sprint: mazzo finito prima del tempo → ripassano quelle non segnate "La so"
+      const again=[...G.last].filter(([,v])=>v!=='ok').map(([key])=>key);
+      if(!again.length){G.cleared=true;return endGame()}
+      let nx=shuffled(again,rseed());
+      if(nx.length>1&&nx[0]===k)nx.push(nx.shift());
+      G.q=G.q.concat(nx);
+    }
+    renderGame();tick();
+  }
+  function endGame(){
+    if(G.over)return;G.over=true;clearInterval(G.timer);G.el=now()-G.t0;
+    const d=Date.now();let res,prev,isRec;
+    if(G.mode==='sprint'){
+      prev=S.records.sprint[0];res={s:G.score,n:G.n,r:G.rep,p:G.pool,d};
+      isRec=G.score>0&&(!prev||G.score>prev.s);
+      if(G.n>0){S.records.sprint.push(res);S.records.sprint.sort(sortSprint);S.records.sprint=S.records.sprint.slice(0,10)}
+    }else{
+      const raw=now()-G.t0;prev=S.records.ten[0];res={t:Math.round(raw+G.wrong*PEN),raw:Math.round(raw),w:G.wrong,p:G.pool,d,c:TEN};
+      const full=G.total>=TEN;
+      isRec=full&&(!prev||res.t<prev.t);
+      if(full){S.records.ten.push(res);S.records.ten.sort(sortTen);S.records.ten=S.records.ten.slice(0,10)}
+    }
+    G.lastRec=d;changed();renderEnd(res,prev,isRec);show('end');
+    setTimeout(()=>{const b=$('#again');if(b)b.focus()},50);
+  }
+  function renderEnd(res,prev,isRec){
+    const sprint=G.mode==='sprint';
+    let h=`<h2>${sprint?(G.cleared?'Mazzo finito: tutte "La so"!':'Tempo scaduto!'):G.total+' carte fatte!'}</h2>`;
+    h+=`<span class="lcd">${sprint?res.s:fmtT(res.t)}</span>`;
+    if(isRec)h+=`<span class="newrec">★ NUOVO RECORD ★</span>`;
+    if(sprint){
+      h+=`<p>${res.s} "La so" · ${G.rep} da ripetere · ${G.wrong} non so — ${res.n} risposte${G.cleared?' in '+fmtT(G.el):' in 5 minuti'}, mazzo da ${G.pool} carte.</p>`;
+      h+=`<p style="color:var(--dim)">${prev?(isRec?'Record precedente: '+prev.s+' carte.':'Record da battere: '+prev.s+' carte.'):'Primo tentativo registrato.'}</p>`;
+    }else{
+      h+=`<p>Tempo puro ${fmtT(res.raw)}${res.w?` + ${res.w*15} s di penalità (${res.w} "Non la so")`:', nessuna penalità'}${G.rep?` · ${G.rep} da ripetere`:''}.</p>`;
+      if(G.total<TEN)h+=`<p style="color:var(--dim)">Partita da ${G.total} carte: non entra nei record.</p>`;
+      if(G.total>=TEN)h+=`<p style="color:var(--dim)">${prev?(isRec?'Record precedente: '+fmtT(prev.t)+'.':'Record da battere: '+fmtT(prev.t)+'.'):'Primo tentativo registrato.'}</p>`;
+    }
+    h+=`<div class="row" style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn primary" id="again" type="button">Rigioca <kbd>Invio</kbd></button><button class="btn" type="button" id="chg">Cambia carte</button><button class="btn" type="button" data-go="menu">Menu <kbd>Esc</kbd></button></div>`;
+    $('#endHero').innerHTML=h;
+    $('#endRecLegend').textContent=sprint?'Record Sprint 5:00':'Record 5 carte';
+    $('#endTbl').innerHTML=recTable(G.mode,G.lastRec);
+    const miss=[...G.last].filter(([,v])=>v!=='ok').sort((a,b)=>(a[1]==='ko'?0:1)-(b[1]==='ko'?0:1));
+    $('#endMissed').innerHTML=miss.length?'<ol class="missed">'+miss.map(([k,v])=>{const c=BYKEY.get(k);return`<li>${esc(c.f)} <span>· ${esc(c.a)}</span><span class="tag ${v==='ko'?'c-bad':'c-mid'}">${v==='ko'?'Non la so':'Da ripetere'}</span></li>`}).join('')+'</ol>':'<p class="empty">Tutte "La so" in questa partita.</p>';
+    $('#again').onclick=()=>startGame(G.mode);$('#chg').onclick=()=>openSetup(G.mode);
+  }
+  let quitArmed=null;
+  function disarm(){clearTimeout(quitArmed);quitArmed=null;const b=$('#quit');b.classList.remove('armed');b.textContent='Abbandona'}
+  function quit(){
+    const b=$('#quit');
+    if(!quitArmed){b.classList.add('armed');b.textContent='Conferma: esci senza record';quitArmed=setTimeout(disarm,3500);return}
+    disarm();G.over=true;clearInterval(G.timer);show('menu');
+  }
+  $('#gFlip').onclick=gFlip;$('#gBad').onclick=()=>gMark('ko');$('#gRep').onclick=()=>gMark('rep');$('#gGood').onclick=()=>gMark('ok');$('#quit').onclick=quit;
+
+  const oralCases = {
+    "Teorema di Menabrea": ["L’appoggio cede di 2 mm nel verso positivo della reazione incognita X. Quanto vale ∂U/∂X?", "Vale +2 mm. La derivata dà lo spostamento nella direzione di X, che deve coincidere con il cedimento imposto."],
+    "Teorema di Castigliano": ["Cerchi la rotazione di una sezione dove non agisce una coppia. Come imposti il calcolo?", "Introduci una coppia ausiliaria nella sezione, derivi U rispetto alla coppia e poi la poni uguale a zero."],
+    "Teorema di Betti": ["Hai due condizioni di carico. Quali forze e quali spostamenti abbini per calcolare i due lavori reciproci?", "Abbini le forze del primo sistema agli spostamenti del secondo, poi inverti i sistemi. I due lavori sono uguali."],
+    "Teorema di Maxwell": ["Una forza verticale unitaria in A produce in B uno spostamento orizzontale δ. Come puoi ritrovare δ scambiando i ruoli?", "Applichi in B una forza orizzontale unitaria e misuri in A lo spostamento verticale, rispettando i versi scelti."],
+    "Teorema di Clapeyron": ["Una molla lineare parte scarica. Perché nell’energia compare il fattore ½?", "Durante il caricamento quasi statico la forza cresce linearmente da zero a F. L’area sotto la curva forza-spostamento è un triangolo di area Fδ/2."],
+    "Principio dei Lavori Virtuali (PLV)": ["Per una struttura con un incastro fisso proponi uno spostamento virtuale che fa ruotare l’incastro. È ammissibile?", "No. Il campo cinematico deve rispettare i vincoli e l’incastro impone rotazione nulla."],
+    "Principio di minimo dell'energia potenziale totale": ["Una deformata di prova ha energia potenziale più bassa ma sposta un appoggio fisso nella direzione vincolata. Puoi sceglierla?", "È fuori dall’insieme dei campi ammissibili. Prima del confronto energetico occorre imporre i vincoli cinematici."],
+    "Principio di minimo dell'energia complementare": ["Un campo di tensioni di prova soddisfa l’equilibrio interno ma dà trazioni errate sul bordo caricato. Può entrare nel confronto?", "No. L’ammissibilità statica richiede anche le trazioni prescritte al contorno."],
+    "Teorema di unicità di Kirchhoff": ["Un corpo libero sottoposto a carichi equilibrati può traslare rigidamente. Che cosa resta unico?", "Tensioni e deformazioni. Gli spostamenti possono differire di un moto rigido ammesso dai vincoli."],
+    "Principio di De Saint-Venant": ["Due carichi di estremità hanno la stessa risultante ma momenti risultanti diversi. Puoi invocare il principio?", "No. L’equivalenza statica richiede anche lo stesso momento risultante rispetto allo stesso polo."],
+    "Teorema di Lévy": ["In un problema piano che soddisfa le ipotesi di Lévy, cambi E lasciando identiche le trazioni. Che cosa prevedi per tensioni e spostamenti?", "Le tensioni restano uguali. Gli spostamenti possono cambiare perché il legame fra tensioni e deformazioni dipende dal materiale."],
+    "Equazioni di compatibilità": ["Assegni le deformazioni punto per punto. Che cosa rischi se violi la compatibilità?", "Quelle deformazioni non possono derivare da un unico campo di spostamenti continuo: elementi vicini non si raccorderebbero."],
+    "Equazioni di Beltrami-Michell": ["Una soluzione in tensioni soddisfa già l’equilibrio. Perché verificare anche Beltrami-Michell?", "Occorre che le deformazioni ottenute con il legame elastico siano compatibili con un campo di spostamenti."],
+    "Funzione di Airy": ["Senza forze di volume, ricavi le tensioni da una funzione di Airy regolare. Quali equazioni hai già soddisfatto?", "Le equazioni di equilibrio nel piano sono soddisfatte per costruzione. Restano da imporre la compatibilità e le condizioni al contorno."],
+    "Equazione di Navier": ["Hai risolto Navier per il campo di spostamenti. Come ricavi le tensioni?", "Calcoli le deformazioni con il gradiente simmetrico degli spostamenti, poi applichi il legame costitutivo elastico."],
+    "Materiale iperelastico": ["Due percorsi portano dalla stessa configurazione iniziale alla stessa deformazione finale. Come confronti il lavoro interno per unità di volume?", "È uguale lungo entrambi i percorsi perché coincide con la variazione del potenziale di deformazione."],
+    "Equazione di Germain-Lagrange": ["Raddoppi il carico trasversale su una piastra di Kirchhoff lineare con vincoli omogenei. Come cambia l’abbassamento?", "Raddoppia. L’equazione e le condizioni al contorno sono lineari e la rigidezza della piastra resta la stessa."],
+    "Stato piano di tensione": ["Tiri nel proprio piano una lamina isotropa con coefficiente di Poisson positivo e facce libere. Lo spessore cambia?", "In trazione monoassiale lo spessore diminuisce per effetto Poisson. La tensione normale fuori piano è nulla, la deformazione può essere diversa da zero."],
+    "Stato piano di deformazione": ["Se la deformazione longitudinale è nulla, puoi porre a zero anche la tensione longitudinale?", "In generale no. Impedire la deformazione longitudinale può richiedere una tensione in quella direzione per effetto Poisson."],
+    "Ipotesi di Kirchhoff (piastra sottile)": ["Dopo la flessione una normale iniziale forma un angolo obliquo con il piano medio deformato. Quale ipotesi hai violato?", "La normale deve restare perpendicolare al piano medio deformato. L’angolo obliquo segnala deformazione da taglio trasversale."],
+    "Problema di De Saint-Venant": ["Applichi un carico distribuito sulla superficie laterale della trave. Rientri ancora nel problema classico?", "No. Nel problema classico la superficie laterale è scarica e le azioni sono applicate sulle basi."],
+    "Metodo semi-inverso": ["Ipotizzi una forma delle tensioni che soddisfa l’equilibrio. Quali verifiche mancano?", "Verifica la compatibilità delle deformazioni ottenute dal legame costitutivo e tutte le condizioni al contorno assegnate."],
+    "Taglio efficace di Kirchhoff": ["Sul bordo rettilineo il momento torcente varia lungo il bordo. Perché il solo taglio trasversale non basta?", "La variazione del momento torcente fornisce una forza trasversale distribuita equivalente, che contribuisce al taglio efficace del bordo."]
+  };
+  const examBody=$('#examBody'), examActions=$('#examActions');
+  let examCards=[], examResults=[];
+  const examName=c=>c.f.replace(/^Definizione — /,'');
+  function startExam(){
+    examCards=shuffled(DECK,rseed()).slice(0,3);
+    examResults=[];
+    show('exam');
+    renderExam('question');
+  }
+  function examButton(label,action){
+    const b=document.createElement('button');
+    b.type='button';b.className='btn';b.textContent=label;b.onclick=action;
+    examActions.appendChild(b);
+  }
+  function renderExam(step){
+    examActions.replaceChildren();
+    const i=examResults.length;
+    if(i===examCards.length){
+      examBody.innerHTML='<h2>Riepilogo dell’orale</h2><p>La tua autovalutazione per ciascuna domanda.</p><ul>'+examCards.map((c,j)=>'<li>'+esc(examName(c))+' — '+esc(examResults[j])+'</li>').join('')+'</ul>';
+      examButton('Nuova simulazione',startExam);
+      examButton('Menu',()=>show('menu'));
+    }else{
+      const c=examCards[i], name=examName(c), [question,answer]=oralCases[name];
+      examBody.innerHTML='<p>Domanda '+(i+1)+' di '+examCards.length+'</p><h2>'+esc(name)+'</h2>';
+      if(step==='question'){
+        examBody.innerHTML+='<p>Esponi la definizione a voce. Precisa quando vale e spiegane il significato fisico.</p>';
+        examButton('Passa alla domanda del docente',()=>renderExam('followup'));
+      }else{
+        examBody.innerHTML+='<h3>Domanda del docente</h3><p>'+esc(question)+'</p>';
+        if(step==='followup')examButton('Confronta le risposte',()=>renderExam('review'));
+        else{
+          examBody.innerHTML+='<h3>Risposta alla domanda</h3><p>'+esc(answer)+'</p><h3>Definizione di riferimento</h3><div class="retro">'+renderRetro(c.r)+'</div><p>Come hai risposto prima di leggere?</p>';
+          for(const label of ['Entrambe corrette','Risposta parziale','Da ripassare']){
+            examButton(label,()=>{examResults.push(label);renderExam('question')});
+          }
+        }
+      }
+    }
+    const heading=examBody.querySelector('h2');
+    heading.tabIndex=-1;heading.focus();
+  }
+  // ---------- click globali ----------
+  document.addEventListener('click',e=>{
+    const g=e.target.closest('[data-go]');
+    if(g){const t=g.dataset.go;if(t==='exam')startExam();else if(t==='study')openStudy();else if(t==='menu')show('menu');else openSetup(t);return}
+    const su=e.target.closest('[data-su]');if(su){setupAct(su.dataset.su);return}
+    const a=e.target.closest('[data-act]');
+    if(a){
+      const act=a.dataset.act;
+      if(act==='flip'){screen==='game'?gFlip():flip()}
+      if(act==='deep')toggleDeep();
+      if(act==='dtab')deepTab(a.dataset.tab);
+      if(act==='jump')jumpTo(a.dataset.to);
+      if(act==='back')goBack();
+      if(act==='restart'){if(S.order!=='pdf')S.seed=(S.seed*7+13)%100000;rebuild(null)}
+      if(act==='hardRound'){S.onlyReview=true;$('#onlyReview').checked=true;S.order='hard';$('#order').value='hard';S.seed++;rebuild(null)}
+      if(act==='clear'){query='';$('#q').value='';S.onlyReview=false;$('#onlyReview').checked=false;S.scope={t:'all'};rebuild(null)}
+      return;
+    }
+    const tb=e.target.closest('.topic');
+    if(tb){const t=tb.dataset.t;S.scope=t==='all'?{t:'all'}:{t,v:tb.dataset.v};rebuild(null);if(!wide.matches){$('#topicsBox').open=false;card.scrollIntoView({behavior:'smooth',block:'start'})}}
+  });
+  $('#toMenu').onclick=()=>show('menu');
+
+  document.addEventListener('keydown',e=>{
+    if(screen==='exam'&&e.key==='Escape'){show('menu');return}
+    if(screen==='setup'&&e.key==='Enter'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.closest('#scrSetup [data-go]')){e.preventDefault();if(pool().length)startGame(G.mode);return}
+    if(e.target.closest('input,select,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
+    const onBtn=!!e.target.closest('button');
+    if(screen==='study'){
+      if(e.key===' '||e.key==='Enter'){if(onBtn&&e.key==='Enter')return;e.preventDefault();flip()}
+      else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
+      else if(e.key==='1')mark('ko');else if(e.key==='2')mark('rep');else if(e.key==='3')mark('ok');
+      else if(e.key==='a'||e.key==='A')toggleDeep();
+      else if(e.key==='Escape')show('menu');
+    }else if(screen==='setup'){
+      if(e.key==='Escape')show('menu');
+    }else if(screen==='game'){
+      if(e.key===' '||e.key==='Enter'){if(onBtn&&e.key==='Enter')return;e.preventDefault();if(!G.flipped)gFlip()}
+      else if(e.key==='1')gMark('ko');else if(e.key==='2')gMark('rep');else if(e.key==='3')gMark('ok');
+      else if(e.key==='Escape')quit();
+    }else if(screen==='end'){
+      if(e.key==='Enter'&&!onBtn){e.preventDefault();startGame(G.mode)}
+      else if(e.key==='Escape')show('menu');
+    }
+  });
+
+  // ---------- reset ----------
+  let armed=null;
+  $('#reset').onclick=()=>{
+    const b=$('#reset');
+    if(!armed){b.classList.add('armed');b.textContent='Conferma: azzera tutto';armed=setTimeout(()=>{armed=null;b.classList.remove('armed');b.textContent='Azzera progressi e record'},4000);return}
+    clearTimeout(armed);armed=null;S.boxes={};S.stats={ok:0,ko:0,rep:0,days:{}};S.records={sprint:[],ten:[]};changed();
+    b.classList.remove('armed');b.textContent='Azzerato';setTimeout(()=>b.textContent='Azzera progressi e record',2000);renderMenu();
+  };
+
+  // ---------- salvataggio su file (solo file aperto dal PC, Chrome/Edge) ----------
+  const FS_OK=IS_LOCAL&&'showSaveFilePicker' in window&&'indexedDB' in window;
+  let fh=null,wt=null;
+  function setSt(kind,txt){$('#saveSt').className='save-st '+(kind||'');$('#saveTxt').textContent=txt;$('#sbSave').textContent=txt}
+  function idb(mode,fn){return new Promise((res,rej)=>{const r=indexedDB.open('mds-flashcard',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onerror=()=>rej(r.error);r.onsuccess=()=>{const tx=r.result.transaction('kv',mode);const q=fn(tx.objectStore('kv'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)}})}
+  const idbGet=k=>idb('readonly',s=>s.get(k)).catch(()=>null);
+  const idbSet=(k,v)=>idb('readwrite',s=>s.put(v,k)).catch(()=>null);
+  const hhmm=()=>new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+  async function writeNow(){
+    if(!fh)return;
+    try{const w=await fh.createWritable();await w.write(JSON.stringify(progress(),null,1));await w.close();setSt('ok','Salvato in '+fh.name+' alle '+hhmm())}
+    catch(e){setSt('err','Non riesco a scrivere il file: premi "Riprendi progressi dal file"');$('#resume').hidden=false}
+  }
+  function writeSoon(){if(!fh)return;clearTimeout(wt);wt=setTimeout(writeNow,400)}
+  function refresh(){if(screen==='menu')renderMenu();else if(screen==='study'){build(S.curKey);renderStudy()}}
+  async function readAndMerge(){
+    try{const txt=await(await fh.getFile()).text();const d=txt.trim()?JSON.parse(txt):null;
+      if(d&&d.updated>S.updated){applyProgress(d);save();refresh();setSt('ok','Progressi caricati da '+fh.name)}else await writeNow()}
+    catch(e){await writeNow()}
+  }
+  async function useHandle(h){fh=h;await idbSet('handle',h);$('#linkFile').hidden=true;$('#resume').hidden=true;await readAndMerge()}
+  $('#linkFile').onclick=async()=>{
+    try{const h=await window.showSaveFilePicker({suggestedName:'progressi-flashcard.json',types:[{description:'Progressi flashcard',accept:{'application/json':['.json']}}]});await useHandle(h)}
+    catch(e){if(e&&e.name!=='AbortError')setSt('err','Salvataggio su file non riuscito: usa Esporta')}
+  };
+  $('#resume').onclick=async()=>{
+    const h=fh||await idbGet('handle');if(!h){$('#resume').hidden=true;$('#linkFile').hidden=false;return}
+    try{if(await h.requestPermission({mode:'readwrite'})==='granted')await useHandle(h)}catch(e){$('#resume').hidden=true;$('#linkFile').hidden=false}
+  };
+  async function initFile(){
+    if(!IS_LOCAL){setSt('ok','Progressi e record salvati in questo browser');return}
+    $('#xferRow').hidden=false;
+    if(!FS_OK){setSt('warn','Salvati solo in questo browser. Usa Esporta ogni tanto');return}
+    const h=await idbGet('handle');
+    if(!h){$('#linkFile').hidden=false;setSt('warn','Salvati solo nel browser. Collega il file per tenerli nella cartella');return}
+    let p='prompt';try{p=await h.queryPermission({mode:'readwrite'})}catch(e){}
+    if(p==='granted')await useHandle(h);
+    else{fh=null;$('#resume').hidden=false;setSt('warn','File '+h.name+' trovato: premi "Riprendi" per ricollegarlo')}
+  }
+  $('#exportBtn').onclick=()=>{
+    const blob=new Blob([JSON.stringify(progress(),null,1)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='progressi-flashcard-'+today()+'.json';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  };
+  $('#importBtn').onclick=()=>$('#importFile').click();
+  $('#importFile').onchange=async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{const d=JSON.parse(await f.text());if(!applyProgress(d))throw 0;S.updated=Date.now();save();writeSoon();refresh();setSt('ok','Importati i progressi da '+f.name)}
+    catch(err){setSt('err','Questo file non contiene progressi delle flashcard')}
+    e.target.value='';
+  };
+
+  // ---------- orologio barra di stato ----------
+  const clock=()=>{$('#sbClock').textContent=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})};
+  clock();setInterval(clock,15000);
+
+  $('#order').value=S.order;$('#onlyReview').checked=!!S.onlyReview;
+  show('menu');initFile();
+})();
+</script>
+
+
+
+</body></html>
