@@ -217,6 +217,41 @@ body:not(.fc) #fc{display:none}
 body.fc-ask #pages{visibility:hidden}
 body.fc-ask .reader::after{content:"Il riassunto si apre quando giri la carta";position:absolute;left:0;right:0;top:55%;text-align:center;color:var(--mute);padding:0 20px}
 body.fc-ask .tools{visibility:hidden}
+/* esercizio 4 minuti */
+body.es :is(#tabs,.intro>p,main>.mem,main>.bar,main>.prog,#stage,main>.help){display:none}
+body:not(.es) #es{display:none}
+#es{--c1:#ff8a80;--c2:#ffd866;--c3:#6ee7a4;--c4:#7dd3fc}
+#es sub,#es sup{font-size:.72em;line-height:0}
+.es-t{font-size:24px;letter-spacing:-.02em;margin:4px 0 16px}
+.es-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.es-k button{padding:0 6px;min-height:48px;font-size:15px;border:1px solid var(--line);background:var(--card)}
+.es-k button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.es-l,.es-r{color:var(--mute);font-size:14px;margin:18px 0 0}
+.es-r{margin-top:0}
+#es .es-a{margin-top:8px}
+.es-go{position:sticky;bottom:0;z-index:1;padding:14px 0 12px;background:var(--bg)}
+.es-go button{width:100%;min-height:58px;font-size:18px;background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.es-go p{margin:8px 0 0;text-align:center;font-size:14px;color:var(--mute)}.es-go b{color:var(--ok)}
+.es-h{font-size:20px;margin:28px 0 4px}
+.es-log{list-style:none;margin:0;padding:0}
+.es-log li{display:flex;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.es-log li>b{flex:none;width:44px;text-align:right;font:700 24px "Space Grotesk",sans-serif;color:var(--ok)}
+.es-log small{display:block;color:var(--mute);font-size:13px}
+.es-log mark{background:#ffd866;color:#000;border-radius:5px;padding:1px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+/* durante la partita resta solo la domanda */
+body.es-on :is(.intro,.reader){display:none}
+body.es-on .study{grid-template-columns:minmax(0,760px);justify-content:center}
+.es-bar{display:flex;align-items:center;gap:16px}
+.es-bar b{font:700 38px/1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;min-width:86px}
+.es-bar .low{color:var(--ko)}
+.es-bar span{flex:1;color:var(--ok);font-weight:600}
+.es-bar button{min-height:40px;font-size:14px;border:1px solid var(--line)}
+#es .prog i{transition:none}
+#es h2{outline:none}
+#es .fc-card{min-height:250px}
+.es-over{margin:0}.es-rec{font-weight:600}.end .es-rec{color:var(--ok)}
+.es-see{min-height:36px;font-size:13px;padding:0 12px;margin-top:8px;border:1px solid var(--line)}
+#es .err h2{margin-bottom:12px}
 </style>
 <meta name="robots" content="noindex">
 </head>
@@ -226,7 +261,7 @@ body.fc-ask .tools{visibility:hidden}
 <header class="intro">
 <h1>Vero o falso — TdC2</h1>
 <p>225 affermazioni dalle dispense del prof. Raffaele</p>
-<div class="mode" role="group" aria-label="Modalità"><button id="mvf" aria-pressed="true">Vero o falso</button><button id="mfc" aria-pressed="false">Flashcard</button></div>
+<div class="mode" role="group" aria-label="Modalità"><button id="mvf" aria-pressed="true">Vero o falso</button><button id="mfc" aria-pressed="false">Flashcard</button><button id="mes" aria-pressed="false">4 minuti</button></div>
 <div class="tabs" id="tabs"></div>
 </header>
 <section class="mem" aria-label="Progressi salvati">
@@ -245,6 +280,7 @@ body.fc-ask .tools{visibility:hidden}
 <div class="fc-foot"><button id="fcundo" hidden>Annulla ultimo voto</button><button id="fcreset">Azzera flashcard</button></div>
 <p class="help"><span><kbd>Spazio</kbd> Gira</span><span><kbd>1</kbd>–<kbd>4</kbd> Voto</span></p>
 </section>
+<section id="es" aria-label="Esercizio 4 minuti"><div id="esbox"></div></section>
 <p class="help"><span><kbd>V</kbd> Vero</span><span><kbd>F</kbd> Falso</span><span><kbd>Invio</kbd> Avanti</span><br>
 I trattini indicano l’ultima risposta. Verde se corretta, rosso se sbagliata, scuro se mai data. I progressi si salvano in questo browser.</p>
 </main>
@@ -3264,7 +3300,7 @@ const pages=$("pages"), index=$("index"), find=$("find"), zoom=$("zoom");
 const positions={}, positionKey="tdc2vf_lettura_";
 let active="", article, headings, matches=[], matchNo=0;
 function savePosition(){
- if(!active)return;
+ if(!active||!pages.offsetParent)return;
  positions[active]=pages.scrollTop;
  try{localStorage.setItem(positionKey+active,pages.scrollTop)}catch{}
 }
@@ -3304,7 +3340,7 @@ index.onchange=()=>{
  pages.focus({preventScroll:true});
 };
 $("toQuiz").onclick=()=>{
- const st=$(document.body.classList.contains("fc")?"fcstage":"stage"),btn=st.querySelector("button:not(:disabled):not(.mobile)");
+ const st=$(document.body.classList.contains("fc")?"fcstage":document.body.classList.contains("es")?"esbox":"stage"),btn=st.querySelector("button:not(:disabled):not(.mobile)");
  if(btn)btn.focus({preventScroll:true});
  st.scrollIntoView({block:"start"});
 };
@@ -3396,11 +3432,12 @@ function show(){
  $("seeNotes").onclick=()=>{$("pages").focus({preventScroll:true});$("reader").scrollIntoView({block:"start"})};
  if($("stage").getBoundingClientRect().top<0) $("stage").scrollIntoView({block:"start"});
 }
+function remember(q,good){const m=mem[q.id]||{n:0,r:0};m.n++;if(good)m.r++;m.last=good?1:0;mem[q.id]=m;saveMem();drawMem()}
 function answer(a){
  if(done)return;done=true;
  const q=deck[k],good=a===q[2];
  if(good)ok++;else errs.push(q);
- const m=mem[q.id]||{n:0,r:0};m.n++;if(good)m.r++;m.last=good?1:0;mem[q.id]=m;saveMem();drawMem();
+ remember(q,good);
  const bs=$("stage").querySelectorAll(".vf button");
  bs.forEach(b=>{b.disabled=true;if(+b.dataset.a===q[2])b.classList.add("right");else if(+b.dataset.a===a)b.classList.add("wrong")});
  const ex=$("exp");ex.className="exp"+(good?"":" ko");
@@ -3421,7 +3458,7 @@ function end(){
 }
 document.addEventListener("keydown",e=>{
  if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||e.repeat||$("zoom").open||e.target.matches("input,select,textarea"))return;
- if(document.body.classList.contains("fc"))return;
+ if($("mvf").getAttribute("aria-pressed")!=="true")return;
  const c=e.key.toLowerCase();
  if(!done&&k<deck.length&&(c==="v"||c==="f"))answer(c==="v"?1:0);
  else if(done&&e.key==="Enter"&&!e.target.closest("button,a")){e.preventDefault();$("nx").click()}
@@ -3478,31 +3515,159 @@ function draw(focus){
  $("fcflip").onclick=flip;if(focus)$("fcflip").focus({preventScroll:true});
  if(box.getBoundingClientRect().top<0)box.scrollIntoView({block:"start"});
 }
+const RATE=["Male","Così così","Ok","Perfetto"];
+const backHtml=c=>`<div class="fc-back"><p><small>In breve</small>${c.a}</p><p><small>Perché</small>${c.w}</p>${c.f?`<div class="formula">${c.f}</div>`:""}${c.l?`<p class="leg">${c.l}</p>`:""}</div>`;
 function flip(){
  const c=queue[0];if(!c||back)return;back=true;body.remove("fc-ask");
  box.querySelector(".fc-hint").remove();$("fcflip").remove();
- box.firstElementChild.insertAdjacentHTML("beforeend",`<div class="fc-back"><p><small>In breve</small>${c.a}</p><p><small>Perché</small>${c.w}</p>${c.f?`<div class="formula">${c.f}</div>`:""}${c.l?`<p class="leg">${c.l}</p>`:""}</div>
- <div class="fc-rate">${["Male","Così così","Ok","Perfetto"].map((t,i)=>{const n=plan(c,i+1).due-today();return `<button class="v${i+1}" data-v="${i+1}">${t}<small>${i?days(n):"tra poco"}</small></button>`}).join("")}</div>
+ box.firstElementChild.insertAdjacentHTML("beforeend",backHtml(c)+`
+ <div class="fc-rate">${RATE.map((t,i)=>{const n=plan(c,i+1).due-today();return `<button class="v${i+1}" data-v="${i+1}">${t}<small>${i?days(n):"tra poco"}</small></button>`}).join("")}</div>
  <div class="fc-foot"><button class="mobile" id="fcread">Leggi nel riassunto ↓</button></div>`);
  box.querySelector(".fc-rate").onclick=e=>{const b=e.target.closest("button");if(b)rate(+b.dataset.v)};
  $("fcread").onclick=()=>$("reader").scrollIntoView({block:"start"});
  box.querySelector("h2").focus({preventScroll:true});
  const h=headings.find(h=>h.textContent===c.h);if(h)scrollToPart(h,18);
 }
+// first = giorno in cui la carta nuova conta nel limite giornaliero (0 = vista nei 4 minuti, non conta)
+function vote(c,v,first){fm[c.id]={...plan(c,v),last:v,n:((fm[c.id]||{}).n||0)+1,first:fm[c.id]?fm[c.id].first:first};saveFm()}
 function rate(v){
  if(!back)return;
  const c=queue[0];undo={id:c.id,old:fm[c.id],queue:[...queue]};
- fm[c.id]={...plan(c,v),last:v,n:((fm[c.id]||{}).n||0)+1,first:fm[c.id]?fm[c.id].first:today()};saveFm();
+ vote(c,v,today());
  queue.shift();if(v===1)queue.splice(3,0,c);
  draw(true);
 }
-function setMode(on){
- body.toggle("fc",on);if(!on)body.remove("fc-ask");
- $("mvf").setAttribute("aria-pressed",!on);$("mfc").setAttribute("aria-pressed",on);
- try{localStorage.setItem("tdc2vf_mode",on?"fc":"vf")}catch(e){}
- if(on)begin();else if(deck[k])openChapter(deck[k][0]);
+// Esercizio 4 minuti. opt.t vuoto = tutti gli argomenti. Lo storico contiene ogni partita finita.
+const EK="tdc2es_log",EO="tdc2es_opt",DUR=240,KIND={mix:"Misto",vf:"Vero o falso",fc:"Flashcard"},esb=$("esbox");
+let log=[],opt={k:"mix",t:[]},g=null,tick=0,auto=0,more=false;
+try{log=JSON.parse(localStorage.getItem(EK))||[]}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(EO));if(o&&KIND[o.k])opt={k:o.k,t:o.t.filter(t=>T[t])}}catch(e){}
+const store=(key,v)=>{try{localStorage.setItem(key,JSON.stringify(v))}catch(e){}};
+const combo=o=>o.k+"|"+o.t.join();
+const bestOf=o=>Math.max(0,...log.filter(x=>combo(x)===combo(o)).map(x=>x.p));
+const pts=n=>`${n} ${n===1?"punto":"punti"}`;
+const topics=t=>t.length===0?"Tutti gli argomenti":t.length===1?`${chapters[t[0]].no} · ${T[t[0]]}`:"Cap. "+t.map(x=>chapters[x].no).join(", ");
+function esStop(){clearInterval(tick);clearTimeout(auto);g=null;body.remove("es-on")}
+function esHome(){
+ esStop();
+ const best=bestOf(opt),rows=[...log].reverse(),rec={};
+ for(const x of log)if(x.p>0&&(!rec[combo(x)]||x.p>rec[combo(x)].p))rec[combo(x)]=x;
+ esb.innerHTML=`<h2 class="es-t">Quanti punti fai in 4 minuti?</h2>
+ <div class="es-k" role="group" aria-label="Tipo di esercizio">${Object.keys(KIND).map(v=>`<button data-k="${v}" aria-pressed="${v===opt.k}">${KIND[v]}</button>`).join("")}</div>
+ <p class="es-l">Argomenti: scegline uno o più</p>
+ <div class="tabs es-a" role="group" aria-label="Argomenti"><button data-t="" aria-pressed="${!opt.t.length}">Tutti</button>${Object.keys(T).map(t=>`<button data-t="${t}" aria-pressed="${opt.t.includes(t)}"><b>${chapters[t].no}</b> ${T[t]}</button>`).join("")}</div>
+ <div class="es-go"><button id="esgo">Inizia</button><p>${best?`Record con questa scelta: <b>${pts(best)}</b>`:"Nessun record con questa scelta"}</p></div>
+ <p class="es-r">${opt.k==="fc"?"":"Vero o falso: giusta +1, sbagliata −1. "}${opt.k==="vf"?"":"Flashcard: Ok o Perfetto +1, Male o Così così 0."}</p>
+ <h2 class="es-h">Storico</h2>
+ ${rows.length?`<ul class="es-log">${rows.slice(0,more?rows.length:10).map(x=>`<li><b>${x.p}</b><div>${topics(x.t)}${rec[combo(x)]===x?' <mark>Record</mark>':""}<small>${KIND[x.k]} · ${x.ok} su ${x.n} · ${new Date(x.d).toLocaleString("it-IT",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</small></div></li>`).join("")}</ul>
+ <div class="fc-foot">${rows.length>10&&!more?`<button id="esmore">Mostra tutte (${rows.length})</button>`:""}<button id="esclear">Azzera storico</button></div>`:'<p class="es-l">Le partite finite compaiono qui.</p>'}`;
+ $("esgo").onclick=esStart;
+ if($("esmore"))$("esmore").onclick=()=>{more=true;esHome()};
+ if($("esclear"))$("esclear").onclick=()=>{if(confirm("Azzerare storico e record dei 4 minuti?")){log=[];store(EK,log);esHome()}};
 }
-$("mvf").onclick=()=>setMode(false);$("mfc").onclick=()=>setMode(true);
+function choose(sel,f){f();store(EO,opt);esHome();const b=esb.querySelector(sel);if(b)b.focus({preventScroll:true})}
+esb.addEventListener("click",e=>{
+ const b=e.target.closest("[data-k],[data-t]");if(!b)return;
+ if("k" in b.dataset)choose(`[data-k="${b.dataset.k}"]`,()=>opt.k=b.dataset.k);
+ else choose(`[data-t="${b.dataset.t}"]`,()=>{
+  const t=b.dataset.t,s=!t?[]:opt.t.includes(t)?opt.t.filter(x=>x!==t):[...opt.t,t];
+  opt.t=s.length===Object.keys(T).length?[]:Object.keys(T).filter(x=>s.includes(x));
+ });
+});
+function esStart(){
+ esStop();savePosition();
+ const has=c=>!opt.t.length||opt.t.includes(c);
+ g={k:opt.k,t:[...opt.t],end:Date.now()+DUR*1e3,p:0,ok:0,n:0,vf:[0,0],fc:[0,0],bad:new Map(),turn:0,cur:null,
+  pool:{vf:Q.filter(q=>has(q[0])),fc:FC.filter(c=>has(c.ch))},left:{vf:[],fc:[]}};
+ body.add("es-on");
+ esb.innerHTML='<div class="es-bar"><b id="estime" role="timer"></b><span id="espts"></span><button id="esquit">Esci</button></div><div class="prog"><i id="espg"></i></div><div id="escard"></div>';
+ $("esquit").onclick=()=>{if(confirm("Uscire? Questa partita non viene salvata."))esHome()};
+ scrollTo(0,0);esTick();tick=setInterval(esTick,200);if(g)esNext();
+}
+function esTick(){
+ const ms=g.end-Date.now();if(ms<=0)return esEnd();
+ const s=Math.ceil(ms/1e3);
+ $("estime").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+ $("estime").classList.toggle("low",s<=15);$("espg").style.width=ms/DUR/10+"%";
+}
+function esNext(){
+ if(!g)return;
+ const w=g.k==="mix"?(g.turn++%2?"fc":"vf"):g.k,l=g.left;
+ // finito il mazzo si rimescola, senza ripetere subito la stessa domanda
+ if(!l[w].length){l[w]=shuffle([...g.pool[w]]);if(l[w][0]===g["last"+w]&&l[w].length>1)l[w].push(l[w].shift())}
+ const c=g["last"+w]=l[w].shift();g.cur={w,c,st:0};
+ $("espts").textContent=pts(Math.max(0,g.p));
+ const code=w==="vf"?c[0]:c.ch,top=`<div class="topic">${chapters[code].no} · ${T[code]}</div>`;
+ $("escard").innerHTML=w==="vf"
+  ?`<div class="q">${top}<h2 tabindex="-1">${c[1]}</h2><div class="vf"><button data-a="1">Vero</button><button data-a="0">Falso</button></div><div class="exp"></div><button class="next">Avanti →</button></div>`
+  :`<div class="q fc-card">${top}<h2 tabindex="-1">${c.q}</h2><button class="fc-flip">Gira la carta</button></div>`;
+ if(w==="vf"){$("escard").querySelector(".vf").onclick=e=>{const b=e.target.closest("button");if(b)esAnswer(+b.dataset.a)};$("escard").querySelector(".next").onclick=esNext}
+ else $("escard").querySelector(".fc-flip").onclick=esFlip;
+ $("escard").querySelector("h2").focus({preventScroll:true});
+ if($("escard").getBoundingClientRect().top<0)scrollTo(0,0);
+}
+function count(w,c,good,miss){
+ g.n++;g[w][1]++;g.cur.st=2;
+ if(good){g.p++;g.ok++;g[w][0]++}else{g.p-=miss;g.bad.set(c,w)}
+ $("espts").textContent=pts(Math.max(0,g.p));
+}
+function esAnswer(a){
+ if(!g||g.cur.w!=="vf"||g.cur.st)return;
+ const c=g.cur.c,good=a===c[2],box=$("escard");
+ remember(c,good);count("vf",c,good,1);
+ for(const b of box.querySelectorAll(".vf button")){b.disabled=true;if(+b.dataset.a===c[2])b.classList.add("right");else if(!good)b.classList.add("wrong")}
+ if(good){auto=setTimeout(esNext,600);return}
+ const ex=box.querySelector(".exp"),nx=box.querySelector(".next");
+ ex.className="exp ko";ex.innerHTML=`<b>Sbagliato — è ${c[2]?"VERO":"FALSO"}</b>${c[3]}`;ex.style.display=nx.style.display="block";nx.focus();
+}
+function esFlip(){
+ if(!g||g.cur.w!=="fc"||g.cur.st)return;g.cur.st=1;
+ const card=$("escard").firstElementChild;card.querySelector(".fc-flip").remove();
+ card.insertAdjacentHTML("beforeend",backHtml(g.cur.c)+`<div class="fc-rate">${RATE.map((t,i)=>`<button class="v${i+1}" data-v="${i+1}">${t}<small>${i>1?"+1":"0"}</small></button>`).join("")}</div>`);
+ card.querySelector(".fc-rate").onclick=e=>{const b=e.target.closest("button");if(b)esRate(+b.dataset.v)};
+ card.querySelector("h2").focus({preventScroll:true});
+}
+function esRate(v){
+ if(!g||g.cur.w!=="fc"||g.cur.st!==1)return;
+ vote(g.cur.c,v,0);count("fc",g.cur.c,v>2,0);esNext();
+}
+function esEnd(){
+ const r=g,old=bestOf(r),p=Math.max(0,r.p),first=!log.some(x=>combo(x)===combo(r));esStop();
+ if(r.n){log.push({d:Date.now(),k:r.k,t:r.t,p,ok:r.ok,n:r.n});store(EK,log)}
+ const bad=[...r.bad];
+ esb.innerHTML=`<div class="end"><p class="es-over">Tempo scaduto</p><div class="big">${p}</div><p>${p===1?"punto":"punti"}</p>
+ <p class="es-rec">${!r.n?"Nessuna risposta: partita non salvata.":first?"Prima partita con questa scelta: è il punteggio da battere.":p>old?`Nuovo record! Prima era ${old}.`:p===old?`Hai eguagliato il record: ${old}.`:`Record da battere: ${old}.`}</p>
+ <p>${[r.vf[1]?`Vero o falso: ${r.vf[0]} su ${r.vf[1]}`:"",r.fc[1]?`Flashcard: ${r.fc[0]} su ${r.fc[1]}`:""].filter(Boolean).join(" · ")}</p>
+ <div class="row"><button id="esagain" disabled>Rigioca</button><button id="eshome" disabled>Argomenti e storico</button></div>
+ ${bad.length?`<div class="err"><h2 style="font-size:22px">Da rivedere (${bad.length})</h2>${bad.map(([c,w],i)=>{const code=w==="vf"?c[0]:c.ch;return `<div><small>${chapters[code].no} · ${T[code]} · ${w==="vf"?"era "+(c[2]?"VERO":"FALSO"):"flashcard"}</small><br>${w==="vf"?c[1]:c.q}<br><small>${w==="vf"?c[3]:c.a}</small><br><button class="es-see" data-i="${i}">Apri nel riassunto</button></div>`}).join("")}</div>`:""}</div>`;
+ scrollTo(0,0);
+ // un tocco partito mentre scade il tempo non deve premere questi tasti
+ auto=setTimeout(()=>{for(const id of ["esagain","eshome"])if($(id))$(id).disabled=false},700);
+ $("esagain").onclick=esStart;$("eshome").onclick=()=>{esHome();scrollTo(0,0)};
+ for(const b of esb.querySelectorAll(".es-see"))b.onclick=()=>{
+  const [c,w]=bad[+b.dataset.i];openChapter(w==="vf"?c[0]:c.ch);
+  const h=w==="fc"&&headings.find(h=>h.textContent===c.h);if(h)scrollToPart(h,18);
+  if(getComputedStyle($("toQuiz")).display!=="none")$("reader").scrollIntoView({block:"start"});
+ };
+}
+document.addEventListener("keydown",e=>{
+ if(!g||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+ const c=e.key.toLowerCase(),{w,st}=g.cur,onBtn=e.target.closest("button,a");
+ if(w==="vf"&&!st&&(c==="v"||c==="f"))esAnswer(c==="v"?1:0);
+ else if(w==="fc"&&st===1&&/^[1-4]$/.test(c))esRate(+c);
+ else if(!onBtn&&(c==="enter"||c===" ")){
+  if(w==="fc"&&!st){e.preventDefault();esFlip()}
+  else if(w==="vf"&&st===2&&$("escard").querySelector(".exp.ko")){e.preventDefault();esNext()}
+ }
+});
+const MODES=["vf","fc","es"];
+function setMode(m){
+ esStop();body.toggle("fc",m==="fc");body.toggle("es",m==="es");body.remove("fc-ask");
+ for(const x of MODES)$("m"+x).setAttribute("aria-pressed",x===m);
+ try{localStorage.setItem("tdc2vf_mode",m)}catch(e){}
+ if(m==="fc")begin();else if(m==="es")esHome();else if(deck[k])openChapter(deck[k][0]);
+}
+for(const x of MODES)$("m"+x).onclick=()=>setMode(x);
 $("fcundo").onclick=()=>{if(!undo)return;if(undo.old)fm[undo.id]=undo.old;else delete fm[undo.id];saveFm();queue=undo.queue;undo=null;draw(true)};
 $("fcreset").onclick=()=>{if(!confirm(ch==="all"?"Azzerare le flashcard di tutti i capitoli?":`Azzerare le flashcard del Cap. ${chapters[ch].no}?`))return;for(const c of pool())delete fm[c.id];saveFm();begin()};
 const chs=[...new Set(FC.map(c=>c.ch))];
@@ -3517,7 +3682,7 @@ document.addEventListener("keydown",e=>{
  else if(!back&&queue[0]&&(e.key===" "||e.key==="Enter")&&!e.target.closest("button,a")){e.preventDefault();flip()}
 });
 let md;try{md=localStorage.getItem("tdc2vf_mode")}catch(e){}
-if(md==="fc")setMode(true);
+if(md==="fc"||md==="es")setMode(md);
 }
 }
 </script>
