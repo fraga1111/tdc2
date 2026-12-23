@@ -211,7 +211,8 @@ body:not(.fc) #fc{display:none}
 .fc-rate button:hover{filter:brightness(1.1)}
 .fc-rate small{display:block;font-size:12px;font-weight:500}
 .fc-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.fc-foot button{min-height:36px;font-size:13px;padding:0 12px;border:1px solid var(--line)}
+#fcread,#esread{width:100%;min-height:46px;font-size:15px}
+.fc-foot button:not(#fcread,#esread){min-height:36px;font-size:13px;padding:0 12px;border:1px solid var(--line)}
 /* il riassunto non deve suggerire la risposta */
 .reader{isolation:isolate}
 body.fc-ask #pages{visibility:hidden}
@@ -239,8 +240,9 @@ body:not(.es) #es{display:none}
 .es-log small{display:block;color:var(--mute);font-size:13px}
 .es-log mark{background:#ffd866;color:#000;border-radius:5px;padding:1px 7px;font-size:12px;font-weight:600;white-space:nowrap}
 /* durante la partita resta solo la domanda */
-body.es-on :is(.intro,.reader){display:none}
-body.es-on .study{grid-template-columns:minmax(0,760px);justify-content:center}
+body.es-on .intro,body.es-on:not(.es-read) .reader{display:none}
+#espause{margin:-8px 0 14px;color:#ffd866;font-weight:600;font-size:14px}
+body.es-on:not(.es-read) .study{grid-template-columns:minmax(0,760px);justify-content:center}
 .es-bar{display:flex;align-items:center;gap:16px}
 .es-bar b{font:700 38px/1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;min-width:86px}
 .es-bar .low{color:var(--ko)}
@@ -3340,7 +3342,7 @@ index.onchange=()=>{
  pages.focus({preventScroll:true});
 };
 $("toQuiz").onclick=()=>{
- const st=$(document.body.classList.contains("fc")?"fcstage":document.body.classList.contains("es")?"esbox":"stage"),btn=st.querySelector("button:not(:disabled):not(.mobile)");
+ const st=$(document.body.classList.contains("fc")?"fcstage":document.body.classList.contains("es")?"esbox":"stage"),btn=st.querySelector("button:not(:disabled):not(.mobile):not(#esquit)");
  if(btn)btn.focus({preventScroll:true});
  st.scrollIntoView({block:"start"});
 };
@@ -3522,7 +3524,7 @@ function flip(){
  box.querySelector(".fc-hint").remove();$("fcflip").remove();
  box.firstElementChild.insertAdjacentHTML("beforeend",backHtml(c)+`
  <div class="fc-rate">${RATE.map((t,i)=>{const n=plan(c,i+1).due-today();return `<button class="v${i+1}" data-v="${i+1}">${t}<small>${i?days(n):"tra poco"}</small></button>`}).join("")}</div>
- <div class="fc-foot"><button class="mobile" id="fcread">Leggi nel riassunto ↓</button></div>`);
+ <div class="fc-foot"><button class="mobile" id="fcread">Studia il paragrafo ↓</button></div>`);
  box.querySelector(".fc-rate").onclick=e=>{const b=e.target.closest("button");if(b)rate(+b.dataset.v)};
  $("fcread").onclick=()=>$("reader").scrollIntoView({block:"start"});
  box.querySelector("h2").focus({preventScroll:true});
@@ -3547,7 +3549,7 @@ const combo=o=>o.k+"|"+o.t.join();
 const bestOf=o=>Math.max(0,...log.filter(x=>combo(x)===combo(o)).map(x=>x.p));
 const pts=n=>`${n} ${n===1?"punto":"punti"}`;
 const topics=t=>t.length===0?"Tutti gli argomenti":t.length===1?`${chapters[t[0]].no} · ${T[t[0]]}`:"Cap. "+t.map(x=>chapters[x].no).join(", ");
-function esStop(){clearInterval(tick);clearTimeout(auto);g=null;body.remove("es-on")}
+function esStop(){clearInterval(tick);clearTimeout(auto);g=null;body.remove("es-on","es-read")}
 function esHome(){
  esStop();
  const best=bestOf(opt),rows=[...log].reverse(),rec={};
@@ -3580,11 +3582,25 @@ function esStart(){
  g={k:opt.k,t:[...opt.t],end:Date.now()+DUR*1e3,p:0,ok:0,n:0,vf:[0,0],fc:[0,0],bad:new Map(),turn:0,cur:null,
   pool:{vf:Q.filter(q=>has(q[0])),fc:FC.filter(c=>has(c.ch))},left:{vf:[],fc:[]}};
  body.add("es-on");
- esb.innerHTML='<div class="es-bar"><b id="estime" role="timer"></b><span id="espts"></span><button id="esquit">Esci</button></div><div class="prog"><i id="espg"></i></div><div id="escard"></div>';
+ esb.innerHTML='<div class="es-bar"><b id="estime" role="timer"></b><span id="espts"></span><button id="esquit">Esci</button></div><div class="prog"><i id="espg"></i></div><p id="espause" role="status" hidden>Tempo in pausa. Riparte quando dai il voto.</p><div id="escard"></div>';
  $("esquit").onclick=()=>{if(confirm("Uscire? Questa partita non viene salvata."))esHome()};
  scrollTo(0,0);esTick();tick=setInterval(esTick,200);if(g)esNext();
 }
+// il testo si apre al paragrafo della carta e ferma il tempo fino al voto
+function esRead(){
+ if(!g||g.cur.st!==1)return;
+ const c=g.cur.c;
+ if(!g.pause){g.pause=Date.now();body.add("es-read");$("espause").hidden=false}
+ openChapter(c.ch);
+ const h=headings.find(h=>h.textContent===c.h);if(h)scrollToPart(h,18);
+ if(getComputedStyle($("toQuiz")).display!=="none")$("reader").scrollIntoView({block:"start"});
+}
+function esResume(){
+ if(!g.pause)return;
+ g.end+=Date.now()-g.pause;g.pause=0;savePosition();body.remove("es-read");$("espause").hidden=true;
+}
 function esTick(){
+ if(g.pause)return;
  const ms=g.end-Date.now();if(ms<=0)return esEnd();
  const s=Math.ceil(ms/1e3);
  $("estime").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
@@ -3592,6 +3608,7 @@ function esTick(){
 }
 function esNext(){
  if(!g)return;
+ esResume();
  const w=g.k==="mix"?(g.turn++%2?"fc":"vf"):g.k,l=g.left;
  // finito il mazzo si rimescola, senza ripetere subito la stessa domanda
  if(!l[w].length){l[w]=shuffle([...g.pool[w]]);if(l[w][0]===g["last"+w]&&l[w].length>1)l[w].push(l[w].shift())}
@@ -3623,7 +3640,8 @@ function esAnswer(a){
 function esFlip(){
  if(!g||g.cur.w!=="fc"||g.cur.st)return;g.cur.st=1;
  const card=$("escard").firstElementChild;card.querySelector(".fc-flip").remove();
- card.insertAdjacentHTML("beforeend",backHtml(g.cur.c)+`<div class="fc-rate">${RATE.map((t,i)=>`<button class="v${i+1}" data-v="${i+1}">${t}<small>${i>1?"+1":"0"}</small></button>`).join("")}</div>`);
+ card.insertAdjacentHTML("beforeend",backHtml(g.cur.c)+`<div class="fc-rate">${RATE.map((t,i)=>`<button class="v${i+1}" data-v="${i+1}">${t}<small>${i>1?"+1":"0"}</small></button>`).join("")}</div><div class="fc-foot"><button id="esread">Studia il paragrafo</button></div>`);
+ $("esread").onclick=esRead;
  card.querySelector(".fc-rate").onclick=e=>{const b=e.target.closest("button");if(b)esRate(+b.dataset.v)};
  card.querySelector("h2").focus({preventScroll:true});
 }
@@ -3651,7 +3669,7 @@ function esEnd(){
  };
 }
 document.addEventListener("keydown",e=>{
- if(!g||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+ if(!g||e.ctrlKey||e.altKey||e.metaKey||e.repeat||$("zoom").open||e.target.closest(".reader"))return;
  const c=e.key.toLowerCase(),{w,st}=g.cur,onBtn=e.target.closest("button,a");
  if(w==="vf"&&!st&&(c==="v"||c==="f"))esAnswer(c==="v"?1:0);
  else if(w==="fc"&&st===1&&/^[1-4]$/.test(c))esRate(+c);
