@@ -321,7 +321,7 @@ body.at-home #stat{order:3}
 #stat{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
 body:not(.at-home,.es) #stat,body.es-on #stat{display:none}
 .st{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px;margin-top:12px}
-.st h3{margin:0 0 4px;font-size:16px}
+.st h3{margin:0 0 4px;font-size:16px;line-height:1.3}
 .st p{margin:8px 0 0;color:var(--mute);font-size:14px;line-height:1.45}
 #stinfo,#stday{color:var(--ink);min-height:41px}
 #stsel{width:100%;height:40px;margin:8px 0 2px;padding:0 10px;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid #354339;border-radius:10px}
@@ -340,6 +340,8 @@ body:not(.at-home,.es) #stat,body.es-on #stat{display:none}
 #stdays span{width:100%;border-top:1px solid #35423b;margin-top:2px;padding-top:4px;font-size:12px;line-height:1.25;min-height:34px;text-align:center}
 #stdays small{display:block;font-size:11px}#stdays .oggi span{color:var(--ok);font-weight:700}
 .st-nav{display:flex;gap:8px;margin-top:10px}.st-nav button{min-height:36px;font-size:13px;padding:0 12px;border:1px solid var(--line)}
+#syinfo{color:var(--ink)}#syinfo:empty{display:none}
+.st-sync{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.st-sync button{min-height:48px;padding:0 8px;font-size:15px}
 </style>
 <meta name="robots" content="noindex">
 </head>
@@ -373,6 +375,7 @@ I trattini indicano l’ultima risposta. Verde se corretta, rosso se sbagliata, 
 <div class="st"><h3>Punti nei 4 minuti, partita dopo partita</h3><select id="stsel" aria-label="Quali partite" hidden></select><div id="stline"></div><p id="stinfo" role="status"></p></div>
 <div class="st"><h3>Quanto hai fatto in tutto</h3><div class="pies" id="stpie"></div></div>
 <div class="st"><h3>Caselle nuove ogni giorno</h3><div id="stdays"></div><p id="stday" role="status"></p><p id="stkey"></p><div class="st-nav"><button id="stprev">← Prima</button><button id="stnext">Dopo →</button></div></div>
+<div class="st"><h3>Porta i progressi su un altro dispositivo</h3><p>Salva il file, mettilo su Google Drive e caricalo sull’altro dispositivo. I progressi si uniscono: non perdi niente.</p><div class="st-sync"><button id="sysave">Salva progressi</button><button id="syload">Carica progressi</button></div><input type="file" id="syfile" aria-label="File dei progressi" hidden><p id="syinfo" role="status"></p></div>
 </section>
 </main>
 <aside class="reader" id="reader" aria-labelledby="bookTitle">
@@ -3280,7 +3283,7 @@ function show(){
  $("seeNotes").onclick=()=>{$("pages").focus({preventScroll:true});$("reader").scrollIntoView({block:"start"})};
  if($("stage").getBoundingClientRect().top<0) $("stage").scrollIntoView({block:"start"});
 }
-function remember(q,good){const m=mem[q.id]||{n:0,r:0,d:today()};m.n++;if(good)m.r++;m.last=good?1:0;mem[q.id]=m;saveMem();drawMem()}
+function remember(q,good){const m=mem[q.id]||{n:0,r:0,d:today()};m.n++;if(good)m.r++;m.last=good?1:0;m.t=Date.now();mem[q.id]=m;saveMem();drawMem()}
 function answer(a){
  if(done)return;done=true;
  const q=deck[k],good=a===q[2];
@@ -3458,7 +3461,7 @@ function flip(){
  goToPart(c.h);
 }
 // first = giorno in cui la carta nuova conta nel limite giornaliero (0 = vista nei 4 minuti, non conta)
-function vote(c,v,first){fm[c.id]={...plan(c,v),last:v,n:((fm[c.id]||{}).n||0)+1,first:fm[c.id]?fm[c.id].first:first,d:fm[c.id]?fm[c.id].d:today()};saveFm()}
+function vote(c,v,first){fm[c.id]={...plan(c,v),last:v,n:((fm[c.id]||{}).n||0)+1,first:fm[c.id]?fm[c.id].first:first,d:fm[c.id]?fm[c.id].d:today(),t:Date.now()};saveFm()}
 function rate(v){
  if(!back)return;
  const c=queue[0];undo={id:c.id,old:fm[c.id],queue:[...queue]};
@@ -3665,6 +3668,70 @@ drawStats=()=>{pie($("stpie"));statPoints();statDays()};
 $("stsel").onchange=e=>{stSel=e.target.value;statPoints()};
 $("stprev").onclick=()=>{stBack++;statDays()};$("stnext").onclick=()=>{stBack--;statDays()};
 {let w=0;new ResizeObserver(([e])=>{const x=Math.round(e.contentRect.width);if(x&&x!==w){w=x;statPoints()}}).observe($("stline"))}
+// Progressi in un file, per portarli su un altro dispositivo. Il caricamento unisce: non cancella mai.
+const PF="progressi-tdc2.json",BK=["all",...Object.keys(T)].map(f=>"tdc2vf_"+f);
+const okNum=(x,a=0,b=1e15)=>Number.isFinite(x)&&x>=a&&x<=b,isObj=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
+function progress(){
+ const best={};for(const b of BK){let v=null;try{v=localStorage.getItem(b)}catch(e){}if(v!==null&&okNum(+v,0,100))best[b]=+v}
+ return {app:"tdc2",v:1,salvato:Date.now(),vf:mem,fc:fm,partite:log,best};
+}
+// tra due versioni della stessa domanda vince la risposta piu recente; se manca l'ora, quella con piu risposte
+function join(a,b,keep){
+ if(!a)return b;
+ const w=(b.t||0)>(a.t||0)||(!a.t&&!b.t&&b.n>a.n)?b:a,m=b.n>a.n?b:a,r={...w,n:m.n},da=a.d||a.first||0,db=b.d||b.first||0;
+ if(keep)r.r=m.r;
+ // il giorno vale solo se si sa per entrambe: altrimenti la prima volta e piu vecchia
+ delete r.d;if(da&&db&&(a.d||b.d))r.d=Math.min(da,db);
+ if("first" in w)r.first=da&&db?Math.min(...[a.first,b.first].filter(Boolean),1e9)%1e9:0;
+ return r;
+}
+function cleanRec(x,w){
+ if(!isObj(x)||!okNum(x.n,1,1e6)||!okNum(x.last,w==="vf"?0:1,w==="vf"?1:4))return null;
+ const r={n:x.n,last:Math.round(x.last)};
+ for(const f of w==="vf"?["d","t"]:["d","t","fail"])if(okNum(x[f],1))r[f]=x[f];
+ if(w==="vf"){r.r=okNum(x.r,0,x.n)?x.r:0;return r}
+ if(!okNum(x.iv)||!okNum(x.due))return null;
+ return {...r,iv:x.iv,due:x.due,first:okNum(x.first)?x.first:0};
+}
+const norm=x=>JSON.stringify(Object.entries(x).filter(([,v])=>v!==undefined).sort());
+function merge(o){
+ if(!isObj(o)||o.app!=="tdc2"||!isObj(o.vf)||!isObj(o.fc)||!Array.isArray(o.partite))return null;
+ const same=(a,b)=>norm(a||{})===norm(b),c={vf:0,fc:0,es:0};
+ for(const [w,src,dst,list] of [["vf",o.vf,mem,Q],["fc",o.fc,fm,FC]])for(const q of list){
+  const x=Object.hasOwn(src,q.id)&&cleanRec(src[q.id],w);if(!x)continue;
+  const y=join(dst[q.id],x,w==="vf");if(!same(dst[q.id],y)){dst[q.id]=y;c[w]++}
+ }
+ const key=x=>x.d+"|"+x.k+"|"+x.p,have=new Set(log.map(key));
+ for(const x of o.partite){
+  if(!isObj(x)||!KIND[x.k]||!Array.isArray(x.t)||!x.t.every(t=>typeof t==="string"&&Object.hasOwn(T,t))||![x.d,x.p,x.ok,x.n].every(v=>okNum(v))||have.has(key(x)))continue;
+  have.add(key(x));log.push({d:x.d,k:x.k,t:x.t,w:W4.includes(x.w)?x.w:"all",p:x.p,ok:x.ok,n:x.n,v:2});c.es++;
+ }
+ log.sort((a,b)=>a.d-b.d);
+ saveMem();saveFm();store(EK,log);
+ if(isObj(o.best))for(const b of BK)try{const v=o.best[b];if(okNum(v,0,100)&&v>+(localStorage.getItem(b)||-1))localStorage.setItem(b,v)}catch(e){}
+ return c;
+}
+$("sysave").onclick=async()=>{
+ const txt=JSON.stringify(progress()),say=t=>$("syinfo").textContent=t;
+ // sul telefono si apre "Condividi", da cui si sceglie Drive; altrimenti si scarica
+ if(matchMedia("(pointer:coarse)").matches&&navigator.canShare)try{
+  const f=new File([txt],PF,{type:"application/json"});
+  if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return say("File pronto. Se lo hai messo su Drive, aprilo dall’altro dispositivo con «Carica progressi».")}
+ }catch(e){if(e.name==="AbortError")return say("Salvataggio annullato.")}
+ const a=document.createElement("a"),u=URL.createObjectURL(new Blob([txt],{type:"application/json"}));
+ a.href=u;a.download=PF;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1e4);
+ say(`Scaricato ${PF}. Mettilo su Google Drive, poi sull’altro dispositivo tocca «Carica progressi».`);
+};
+$("syload").onclick=()=>$("syfile").click();
+$("syfile").onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;let c=null,o=null;
+ try{if(f.size<5e6){o=JSON.parse(await f.text());c=merge(o)}}catch(x){}
+ e.target.value="";
+ if(!c)return $("syinfo").textContent=`Questo file non va bene. Scegli ${PF}, creato con «Salva progressi».`;
+ if(mode==="es")esHome();else home(mode);
+ const when=okNum(o.salvato,1)?` (file del ${new Date(o.salvato).toLocaleString("it-IT",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})})`:"",n=(v,a,b)=>`${v} ${v===1?a:b}`;
+ $("syinfo").textContent=(c.vf+c.fc+c.es?`Fatto! Aggiornati: ${n(c.vf,"vero o falso","vero o falso")}, ${n(c.fc,"flashcard","flashcard")}, ${n(c.es,"partita","partite")}`:"Tutto già aggiornato: nel file non c’è niente di nuovo")+when+".";
+};
 const MODES=["vf","fc","es"];
 function setMode(m){
  mode=m;esStop();body.toggle("fc",m==="fc");body.toggle("es",m==="es");body.remove("fc-ask");
